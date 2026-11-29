@@ -239,6 +239,17 @@ bd9292d0b7222fcf9bde03f73865113ed8097712a5a102a92fe6d79c52bc478c     6298472  an
 75b34b877b41492bc904d195bb3add17c45dd1f10dbf51654d0fd09a55e1a6eb        3745  analysis/step6b/step6b_train.log
 b53e27e4471de7d896be0cbcd79b6152871ed7ff4a7dc301daf2f0122d60e069        4606  analysis/step6b/step6b_train.py
 de9d8c68741314d65d8abadd2be4af7b5b6d3b74bfdb96c10fabe475fb973ac1     2773861  analysis/step6b/step6b_train_rows.jsonl
+4d45f4ac1934304ccb915ff061971f0f818f74956a7ba87736c45e3228790d91        1807  analysis/step6b/timing_uncapped/README.md
+10c09ee9d1ed258dc1de2a0a6f85cc6bc2800b5bb32ff75f08564b6889043396        2046  analysis/step6b/timing_uncapped/bootstrap_block_length.py
+ae50ef68fb85649792e1b71997dad1fb98a45daf09019a203f80879acc5ead82         576  analysis/step6b/timing_uncapped/bootstrap_block_length_2026-11-29_2224.json
+a85855a040bd33d7e6e86153caad2dcf6f7eecf2c1999a42c9e7f19e44b4c46c        2541  analysis/step6b/timing_uncapped/ddpg_allocate_time.py
+aacec4fdcf5bd08452bb4cea38dde1c6d3390c80c78759200e40ae7051793a4e         611  analysis/step6b/timing_uncapped/ddpg_allocate_time_2026-11-29_2224.json
+db90d5771c7306d8311d9337c21a89d3f68fe9f68bb51f90536598efe271be2e         609  analysis/step6b/timing_uncapped/ddpg_allocate_time_2026-11-29_2231.json
+abc65ac00f2fde165d3ecdda838f808053ed0f44498a94cfbc3464f4001081ee        2544  analysis/step6b/timing_uncapped/m5o3_uncapped_published.py
+5e7eaebc5a036bed7ebbda28ce4c9a38de82150ec7aec7e2cadef8644355d7f9         315  analysis/step6b/timing_uncapped/m5o3_uncapped_published_2026-11-29_2225.json
+6a9ada4affea04651f9ff66a367b386aa2b981ba99c63a20488d53ca81f2a51c        2754  analysis/step6b/timing_uncapped/m5o3_uncapped_published_2026-11-29_2225.jsonl
+79a0d12759aede827edb28e4d4af1a9aa144771f1c77e31a23321ea175a5fe85        2401  analysis/step6b/timing_uncapped/scalability_uncapped.py
+b46d56a4ebe006b031901ac4736877295a6293428e7fc72b5f9c5925fe56e38f        3613  analysis/step6b/timing_uncapped/scalability_uncapped_2026-11-29_2230.json
 1d0adb1f2f5fb586f3d7ce7d0bc3e6beb84b173c68a8af6244899feb90a6bd17       45864  analysis/step6c/paper_numbers_v5.json
 4bdf8ac2418cdd4db8a1b6bd4fc1cb1803640878e03149cf920936b39240773d       11911  analysis/step6c/paper_tables_v5.md
 8aaadb7ce840d0a93e57ad9d16927ad6b81a1b4a27072509a0fd6559067bec76      107964  analysis/step6c/rep2/interrupted/step5b_l0_calls.jsonl
