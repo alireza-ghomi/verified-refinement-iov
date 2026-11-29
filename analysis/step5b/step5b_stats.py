@@ -125,8 +125,8 @@ for ev, HH in (("K20000 (LS)", H), ("E_erg (LS)", He)):
                       family="step5 D" if k in ("D1", "D2") else "step5b descriptive", model=MODEL_NOTE, previous=None, changed=False))
 json.dump(P, open(HERE / "paper_numbers_v2.json", "w", encoding="utf-8"), indent=1, default=float)
 base = (HERE.parent / "step5" / "paper_tables.md").read_text(encoding="utf-8")
-lines = [base.rstrip(), "", f"## مرحلهٔ ۵b — LLM واقعی (مدل: {MODEL_NOTE})", "",
-         "| id | مقایسه | ارزیاب | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm برای D1/D2) | رأی |", "|---|---|---|---|---|---|---|---|"]
+lines = [base.rstrip(), "", f"## Step 5b — real LLM (model: {MODEL_NOTE})", "",
+         "| id | Comparison | Evaluator | n | Difference (pp) | 95% CI | p (Holm for D1/D2) | Verdict |", "|---|---|---|---|---|---|---|---|"]
 for x in P:
     if x["step"] == "step5b":
         ph = x.get("p_holm")

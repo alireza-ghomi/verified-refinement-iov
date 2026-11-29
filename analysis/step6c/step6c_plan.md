@@ -1,29 +1,31 @@
-# برنامهٔ ثبت‌شدهٔ مرحلهٔ ۶c (پیش از اجرا)
+Translated from the original Persian record; content unchanged.
 
-تاریخ: 2026-11-15
+# Registered plan of step 6c (before the run)
 
-## هدف
-بازوهای L0 (لایهٔ LLM نویسندگان) و L1 (LLM درون راستی‌آزما) مرحلهٔ ۵b دو بار دیگر (تکرار ۲ و ۳) روی همان ۱۰۰ برش نویسندگان اجرا می‌شوند تا ببینیم نتیجهٔ مرحلهٔ ۵b (L1 ≈ C1، L0 − O0) به تصادف پاسخ‌های LLM (temperature 0.7، بدون seed) وابسته است یا نه.
+Date: 2026-11-15
 
-## تنظیمات (بدون هیچ تغییری نسبت به ۵b)
-- همان کد: `step5b_run.main` و `step5b_l0.main` بدون تغییر import و صدا زده می‌شوند؛ فقط پوشهٔ خروجی (`HERE` ماژول) به `step6c/repN/` تغییر می‌کند.
-- همان prompt، همان مدل `qwen/qwen3-235b-a22b-2507`، ارائه‌دهندهٔ سنجاق‌شده DeepInfra با `allow_fallbacks: false`، temperature 0.7، max_tokens 4096، بودجهٔ B=10، حداکثر ۴ فراخوانی در هر برش، زنجیرهٔ O با B_off=200.
-- کلید، URL، مدل و ارائه‌دهنده فقط از متغیرهای محیطی LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / LLM_PROVIDER خوانده می‌شوند (مثل ۵b، با پشتیبان رجیستری کاربر). هرگز چاپ، ثبت یا ذخیره نمی‌شوند.
-- همهٔ فراخوانی‌های شبکه در یک فرایند اصلی.
-- چون `step5b_run.main` کل خط لوله را اجرا می‌کند، O0، O3، L2، C1 (۵ بذر) و M3 هم دوباره ساخته می‌شوند. این‌ها قطعی‌اند و باید با ۵b یکسان باشند (بررسی یکسانی گزارش می‌شود).
-- تکرار ۱ = همان داده‌های مرحلهٔ ۵b (دوباره اجرا نمی‌شود).
+## Goal
+Arms L0 (the authors' LLM layer) and L1 (LLM inside the verifier) of step 5b are run twice more (repeats 2 and 3) on the same 100 authors' frames, to see whether the result of step 5b (L1 ≈ C1, L0 − O0) depends on the randomness of the LLM responses (temperature 0.7, no seed).
 
-## سقف‌ها و قاعدهٔ توقف
-- سقف کل مرحلهٔ ۶c: ۱۰۰۰ فراخوانی (هر تلاش یک فراخوانی) یا ۳ دلار. پیش از هر بازو، سقف `CAP_CALLS` / `CAP_USD` به باقی‌ماندهٔ بودجه تنظیم می‌شود.
-- اگر بیش از ۵٪ فراخوانی‌ها شکست بخورند، آن بازو متوقف می‌شود (قاعدهٔ ۵b)؛ ارائه‌دهنده عوض نمی‌شود. هیچ جایگزین بی‌صدا (پیشنهاددهندهٔ قاعده‌ای یا fallback_optimizer) استفاده نمی‌شود.
-- برآورد: هر تکرار حدود ۳۰۰ فراخوانی و ۰٫۲ دلار.
+## Settings (without any change relative to 5b)
+- The same code: `step5b_run.main` and `step5b_l0.main` are imported and called without change; only the output folder (the module's `HERE`) is changed to `step6c/repN/`.
+- The same prompt, the same model `qwen/qwen3-235b-a22b-2507`, the pinned provider DeepInfra with `allow_fallbacks: false`, temperature 0.7, max_tokens 4096, budget B=10, at most 4 calls per frame, the O chain with B_off=200.
+- The key, URL, model and provider are read only from the environment variables LLM_API_KEY / LLM_BASE_URL / LLM_MODEL / LLM_PROVIDER (as in 5b, with the user registry as backup). They are never printed, logged or saved.
+- All network calls in one main process.
+- Because `step5b_run.main` runs the whole pipeline, O0, O3, L2, C1 (5 seeds) and M3 are also rebuilt. These are deterministic and must be identical to 5b (the identity check is reported).
+- Repeat 1 = the data of step 5b (not run again).
 
-## تحلیل
-- برای هر تکرار (۱، ۲، ۳) و برای میانگین سه تکرار (میانگین هر برش روی تکرارها، سپس مقایسهٔ زوجی): L0 − O0 و L1 − C1 روی K20000 (تیتر) و E_erg، با CI ۹۵٪ بوت‌استرپ بلوکی دایره‌ای (بلوک ۵ × ۱۰٬۰۰۰ درون بار) و p ویلکاکسون دوطرفه؛ همان تابع‌های ۵b.
-- C1 = میانگین ۵ بذر تصادفی مرحلهٔ ۵b (قطعی، در هر تکرار یکسان).
-- پراکندگی بین تکرارها: کمینه، بیشینه، دامنه و انحراف معیار میانگین‌ها؛ و میانگین انحراف معیار هر برش روی تکرارها.
-- قاعدهٔ تفسیر: اگر دامنهٔ بین تکرارها < ۰٫۲ واحد درصد باشد «پایدار»؛ اگر علامت یا رأی ۵b (L1 − C1 در حد نویز) در هیچ تکراری عوض نشود «نتیجهٔ ۵b تکرارپذیر است». اختلاف < ۰٫۲ نویز، < ۰٫۵ «عملاً ناچیز».
-- آزمون فرضیهٔ جدید نیست؛ همه توصیفی‌اند.
+## Caps and stop rule
+- Cap for the whole of step 6c: 1000 calls (each attempt is one call) or 3 dollars. Before each arm, the caps `CAP_CALLS` / `CAP_USD` are set to the remaining budget.
+- If more than 5% of the calls fail, that arm is stopped (the 5b rule); the provider is not changed. No silent substitute (rule-based proposer or fallback_optimizer) is used.
+- Estimate: each repeat about 300 calls and 0.2 dollars.
 
-## پایان
-- `step6c_summary.md` (فارسی)، `step6c_results.json`، `paper_tables_v5.md` (= v4 + سطرهای جدید)، بررسی هش ۹۷۲ فایل و جست‌وجوی کلید.
+## Analysis
+- For each repeat (1, 2, 3) and for the mean of the three repeats (the mean of each frame over the repeats, then the paired comparison): L0 − O0 and L1 − C1 on K20000 (headline) and E_erg, with a 95% CI from the circular block bootstrap (block 5 × 10,000 within load) and the two-sided Wilcoxon p; the same functions as in 5b.
+- C1 = the mean of the 5 random seeds of step 5b (deterministic, identical in each repeat).
+- Spread between repeats: minimum, maximum, range and standard deviation of the means; and the mean standard deviation of each frame over the repeats.
+- Interpretation rule: if the range between repeats is < 0.2 pp, "stable"; if the sign or the 5b verdict (L1 − C1 within noise) does not change in any repeat, "the 5b result is reproducible". A difference < 0.2 is noise, < 0.5 "practically negligible".
+- No new hypothesis test; all are descriptive.
+
+## End
+- `step6c_summary.md` (Persian), `step6c_results.json`, `paper_tables_v5.md` (= v4 + new rows), check of the hashes of 972 files and key search.

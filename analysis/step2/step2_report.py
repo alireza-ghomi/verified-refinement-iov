@@ -22,7 +22,7 @@ def table(head, body):
 
 
 def mean_table(metric, fmt, scale=1.0):
-    return table(["روش"] + LOADS + ["همه"], [[n] + [fmt.format(M[n][s][metric] * scale) for s in SCOPES] for n in ORDER])
+    return table(["Method"] + LOADS + ["All"], [[n] + [fmt.format(M[n][s][metric] * scale) for s in SCOPES] for n in ORDER])
 
 
 def pval(p):
@@ -39,7 +39,7 @@ def diff_table(metric, ref, scale, digits=2):
             d, lo, hi = c["mean_diff"] * scale, c["ci_lo"] * scale, c["ci_hi"] * scale
             row.append(f"{d:+.{digits}f} [{lo:+.{digits}f}, {hi:+.{digits}f}] H={pval(c['p_holm'])}")
         body.append(row)
-    return table(["روش"] + LOADS + ["همه"], body)
+    return table(["Method"] + LOADS + ["All"], body)
 
 
 def all_test_table(metric, scale, digits=2):
@@ -51,7 +51,7 @@ def all_test_table(metric, scale, digits=2):
                 body.append([n, ref, c["n"], f"{c['mean_diff'] * scale:+.{digits}f}",
                              f"[{c['ci_lo'] * scale:+.{digits}f}, {c['ci_hi'] * scale:+.{digits}f}]", pval(c["p"]), pval(c["p_holm"]),
                              pval(c["p_holm_all_tests"]), f"{c['better']}/{c['same']}/{c['worse']}"])
-    return table(["روش", "مرجع", "n", "اختلاف", "CI ۹۵٪", "Wilcoxon", "Holm خانواده", "Holm همهٔ آزمون‌ها", "بهتر/برابر/بدتر"], body)
+    return table(["Method", "Reference", "n", "Difference", "95% CI", "Wilcoxon", "Holm (family)", "Holm (all tests)", "Better/equal/worse"], body)
 
 
 def budget_table():
@@ -62,8 +62,8 @@ def budget_table():
             body.append([m, b, f"{a['success_loaded'] * 100:.2f}", f"{a['failed']:.2f}", f"{a['J']:.2f}", f"{a['n_eval']:.1f}",
                          f"{a['n_applied']:.2f}", f"{a['n_rb']:.2f}", f"{a['n_power']:.2f}",
                          f"{a['time_s']:.3f}", f"{a['time_median_s']:.3f}", f"{a['time_p95_s']:.3f}"])
-    return table(["روش", "B", "موفقیت٪", "شکست در برش", "J", "ارزیابی مصرف‌شده", "پیشنهاد اعمال‌شده", "انتقال RB", "افزایش توان",
-                  "زمان میانگین s", "میانه s", "صدک ۹۵ s"], body)
+    return table(["Method", "B", "Success %", "Failures per frame", "J", "Evaluations used", "Proposals applied", "RB transfers", "Power increases",
+                  "Mean time s", "Median s", "95th percentile s"], body)
 
 
 def stale_table():
@@ -83,8 +83,8 @@ def stale_table():
             body.append([m, b or "—", f"{f19[fresh]['success_loaded'] * 100:.2f}", f"{a['success_loaded'] * 100:.2f}", pval(e["p_holm"]),
                          f"{a['frozen_success_loaded'] * 100:.2f}", f"{f19[fresh]['J']:.2f}", f"{a['J']:.2f}",
                          f"{s['dec_failed'] / s['frames']:.2f}", f"{s['true_failed'] / s['frames']:.2f}", f"{s['worse_than_M0_on_true_channel']}/{s['frames']}"])
-    return table(["روش", "B", "موفقیت٪ تازه", "موفقیت٪ کهنه", "Holm تازه↔کهنه", "موفقیت٪ کهنه، γ هم کهنه", "J تازه", "J کهنه",
-                  "شکست که تصمیم‌گیر می‌بیند", "شکست واقعی", "برش‌های بدتر از M0 با کانال واقعی"], body)
+    return table(["Method", "B", "Success % fresh", "Success % stale", "Holm fresh↔stale", "Success % stale, γ also stale", "J fresh", "J stale",
+                  "Failures seen by the decision maker", "True failures", "Frames worse than M0 on the true channel"], body)
 
 
 def ext_table():
@@ -92,9 +92,9 @@ def ext_table():
     for e in R["method_vs_method"]:
         if e["metric"] in ("success_loaded", "J"):
             s = 100 if e["metric"] == "success_loaded" else 1
-            body.append([e["a"], e["b"], "موفقیت٪" if s == 100 else "J", f"{e['mean_a'] * s:.2f}", f"{e['mean_b'] * s:.2f}", f"{e['mean_diff'] * s:+.2f}",
+            body.append([e["a"], e["b"], "Success %" if s == 100 else "J", f"{e['mean_a'] * s:.2f}", f"{e['mean_b'] * s:.2f}", f"{e['mean_diff'] * s:+.2f}",
                          f"[{e['ci_lo'] * s:+.2f}, {e['ci_hi'] * s:+.2f}]", pval(e["p"]), pval(e["p_holm"]), f"{e['better']}/{e['same']}/{e['worse']}"])
-    return table(["A", "B", "معیار", "A", "B", "A−B", "CI ۹۵٪", "Wilcoxon", "Holm", "A بهتر/برابر/بدتر"], body)
+    return table(["A", "B", "Metric", "A", "B", "A−B", "95% CI", "Wilcoxon", "Holm", "A better/equal/worse"], body)
 
 
 g = R["guarantee"]
@@ -104,98 +104,98 @@ lp_fail = sum(r.get("lp_fail", 0) or 0 for r in rows)
 m2_iter = R["m2_best_iteration"]
 bn = M["M0"]["all"]
 
-text = f"""# خلاصهٔ مرحلهٔ ۲: آزمایش یکپارچه روی برش‌های منتشرشدهٔ نویسندگان
+text = f"""# Step 2 summary: integrated experiment on the authors' published frames
 
-## نتیجهٔ اصلی
+## Main result
 
-اعداد این بخش میانگین ۱۰۰ برش‌اند، جز حالت کانال کهنه که ۹۵ برش دارد. موفقیت یعنی سهم خودروهای دارای بار با تأخیر ≤ ۱ ثانیه. «Holm» همان p اصلاح‌شده در خانوادهٔ همان معیار، مرجع و دامنه است.
+The numbers in this section are means over 100 frames, except the stale-channel case, which has 95 frames. Success means the share of loaded vehicles with delay ≤ 1 s. "Holm" is the adjusted p within the family of the same metric, reference and scope.
 
-1. **بهترین نتیجه با کانال تازه:** M5 با B=100 موفقیت را از ۹۰٫۷۷٪ (M0) به ۹۴٫۰۴٪ رساند (اختلاف ۳٫۲۷+ واحد درصد، CI [۲٫۸۳+، ۳٫۷۱+]، Holm کمتر از ۰٫۰۰۰۱). J هم از ۳۵٫۶۴ به ۳۲٫۶۰ رسید. انرژی ۲۰٫۱ واحد (۱٫۷٪) بیشتر شد.
-2. **لایهٔ LLM نویسندگان (M1) سودی نشان نداد.** موفقیت ۰٫۸۸ واحد درصد کمتر از M0 است (Holm خانواده ۰٫۰۳۲، ولی با Holm روی همهٔ ۱۶۸۰ آزمون معنادار نمی‌ماند). J تفاوت معناداری ندارد (۳۵٫۳۹ در برابر ۳۵٫۶۴، Holm برابر ۱). شروع از خروجی LLM هم کمکی نکرد: M6 در هر سه بودجه J بدتری از M5 دارد و در موفقیت هم عقب است (در B=100، اختلاف موفقیت ۰٫۴۹− با Holm برابر ۰٫۰۵ و اختلاف J برابر ۰٫۲۲+ با Holm برابر ۰٫۰۰۷).
-3. **سود را راستی‌آزما می‌آورد، نه پیشنهاددهندهٔ قاعده‌محور.** با همان بودجه، پیشنهاددهندهٔ تصادفی C1 از M3 عقب نیست و در B=100 جلوتر است: موفقیت ۹۳٫۵۲٪ در برابر ۹۲٫۸۳٪ (Holm برابر ۰٫۰۰۲) و J برابر ۳۳٫۳۹ در برابر ۳۴٫۱۱. در مقابل، حذف راستی‌آزما از همان پیشنهادهای M3 فاصلهٔ موفقیت را به ۱٫۵۳+ تا ۲٫۳۷+ واحد درصد می‌رساند (M3 در برابر C2، همه با Holm کمتر از ۰٫۰۰۰۱).
-4. **نبود راستی‌آزما آسیب می‌زند، ولی این آسیب در J دیده نمی‌شود.** C2 در مقایسه با M0 موفقیت را در B=10 و B=30 حدود ۰٫۸۶ و ۰٫۹۷ واحد درصد کم می‌کند (Holm ≤ ۰٫۰۰۰۳)، در B=100 اختلاف ۰٫۳۰− معنادار نیست. مجموع تأخیر در هر سه بودجه بدتر می‌شود (۰٫۳۹+ تا ۱٫۰۵+)، ولی تغییر J معنادار نیست.
-5. **با کانال کهنه بیشتر سود موفقیت از بین می‌رود.** M4 از ۰٫۸۶+ به ۰٫۱۶− (معنادار نیست) می‌رسد. M5 با B=100 از ۳٫۲۷+ به ۰٫۴۸+ (Holm برابر ۱) می‌رسد و در موفقیت با M2 تفاوتی ندارد (۹۱٫۱۱٪ در برابر ۹۱٫۰۴٪). M3 با B=100 به ۰٫۶۰+ (Holm برابر ۰٫۰۸) می‌رسد. تصمیم‌گیر خوش‌بین است: M5 با B=100 گمان می‌کند ۲٫۶۸ شکست در هر برش مانده، در حالی که با کانال واقعی ۳٫۹۵ شکست هست. بخشی از سود J باقی می‌ماند (۲٫۲۴− برای M5 با B=100).
-6. **ضمانت فقط روی کانالی برقرار است که تصمیم با آن گرفته شده.** همهٔ {CHECKS} بررسی assert گذشتند، ولی با کانال کهنه {g['stale_true_channel']['M4_stale']['worse_than_M0_on_true_channel']} از ۹۵ برش M4 و {g['stale_true_channel']['M5_B100_stale']['worse_than_M0_on_true_channel']} از ۹۵ برش M5 با B=100 روی کانال واقعی طبق قاعدهٔ پذیرش بدتر از M0 شدند.
-7. **M2 تأخیر و J را بهتر می‌کند، نه موفقیت را.** J برابر ۱٫۵۴− و مجموع تأخیر ۰٫۷۷− (هر دو Holm کمتر از ۰٫۰۰۰۱)، موفقیت ۰٫۴۳+ با Holm برابر ۰٫۸۹، انرژی ۱۲٫۳+. چون انتخاب فقط با J است، در {g['M2_vs_M0_rule']['worse_than_M0']} از ۱۰۰ برش تعداد شکست از M0 بیشتر شد.
-8. **هزینهٔ زمانی با سود متناسب نیست.** M5 در B=100 میانگین ۸٫۳ ثانیه در هر برش زمان می‌برد و M0 میانگین ۰٫۰۲۶ ثانیه. C1 با B=100 (۲٫۵ ثانیه) در موفقیت با M5 با B=30 (۳٫۹ ثانیه) تفاوت معناداری ندارد (۹۳٫۵۲٪ و ۹۳٫۳۳٪)، هرچند J در M5 بهتر است (۳۲٫۷۴ در برابر ۳۳٫۳۹). با `delta_t=1` در LP نویسندگان، M5 در این پیاده‌سازی پایتونی از مهلت ۱ ثانیه‌ای کندتر است؛ اگر تصمیم‌گیری طول بکشد، حالت کانال تازه خودش فرضی خوش‌بینانه می‌شود.
+1. **Best result with the fresh channel:** M5 with B=100 raised success from 90.77% (M0) to 94.04% (difference +3.27 pp, CI [+2.83, +3.71], Holm below 0.0001). J also went from 35.64 to 32.60. Energy rose by 20.1 units (1.7%).
+2. **The authors' LLM layer (M1) showed no gain.** Success is 0.88 pp lower than M0 (family Holm 0.032, but it does not stay significant with Holm over all 1680 tests). J shows no significant difference (35.39 versus 35.64, Holm 1). Starting from the LLM output did not help either: M6 has a worse J than M5 at all three budgets and is also behind in success (at B=100, success difference −0.49 with Holm 0.05 and J difference +0.22 with Holm 0.007).
+3. **The gain comes from the verifier, not from the rule-based proposer.** At the same budget, the random proposer C1 is not behind M3 and is ahead at B=100: success 93.52% versus 92.83% (Holm 0.002) and J 33.39 versus 34.11. By contrast, removing the verifier from the same M3 proposals opens a success gap of +1.53 to +2.37 pp (M3 versus C2, all with Holm below 0.0001).
+4. **Lacking a verifier does harm, but the harm is not visible in J.** Compared with M0, C2 lowers success by about 0.86 and 0.97 pp at B=10 and B=30 (Holm ≤ 0.0003); at B=100 the difference of −0.30 is not significant. Total delay gets worse at all three budgets (+0.39 to +1.05), but the change in J is not significant.
+5. **With the stale channel most of the success gain disappears.** M4 goes from +0.86 to −0.16 (not significant). M5 with B=100 goes from +3.27 to +0.48 (Holm 1) and does not differ from M2 in success (91.11% versus 91.04%). M3 with B=100 reaches +0.60 (Holm 0.08). The decision maker is optimistic: M5 with B=100 believes 2.68 failures per frame remain, whereas on the true channel there are 3.95 failures. Part of the J gain remains (−2.24 for M5 with B=100).
+6. **The guarantee holds only on the channel on which the decision was made.** All {CHECKS} assert checks passed, but with the stale channel {g['stale_true_channel']['M4_stale']['worse_than_M0_on_true_channel']} of 95 frames of M4 and {g['stale_true_channel']['M5_B100_stale']['worse_than_M0_on_true_channel']} of 95 frames of M5 with B=100 became worse than M0 on the true channel under the acceptance rule.
+7. **M2 improves delay and J, not success.** J −1.54 and total delay −0.77 (both Holm below 0.0001), success +0.43 with Holm 0.89, energy +12.3. Because selection is by J only, in {g['M2_vs_M0_rule']['worse_than_M0']} of 100 frames the number of failures became larger than for M0.
+8. **The time cost is not proportionate to the gain.** M5 at B=100 takes 8.3 s per frame on average and M0 takes 0.026 s on average. C1 with B=100 (2.5 s) does not differ significantly in success from M5 with B=30 (3.9 s) (93.52% and 93.33%), although J is better for M5 (32.74 versus 33.39). With `delta_t=1` in the authors' LP, M5 in this Python implementation is slower than the 1-s deadline; if the decision takes time, the fresh-channel case is itself an optimistic assumption.
 
-چرا این اعداد را باید محتاطانه خواند: فیدینگ سریع در داده‌ها بین برش‌ها تقریباً کاملاً ناهمبسته است (همبستگی حدود ۰٫۰۰۳ در بار ۴۰) و بین RBها هم مستقل تولید می‌شود. پس حالت کهنه بدترین حالت است و سود M4 در حالت تازه به اطلاع کامل از کانال هر RB بدون هیچ هزینه‌ای تکیه دارد. همچنین همهٔ اینها روی یک اجرای منتشرشده برای هر بار است و شبیه‌ساز دوباره اجرا نشده است.
+Why these numbers must be read with caution: the fast fading in the data is almost entirely uncorrelated between frames (correlation about 0.003 at load 40) and is also generated independently across RBs. So the stale case is the worst case, and the gain of M4 in the fresh case relies on full, cost-free knowledge of the channel of each RB. Also, all of this rests on one published run per load, and the simulator was not re-run.
 
-## کنترل‌های اعتبار
+## Validity checks
 
-- **بازتولید مرحلهٔ ۱:** M0 و M1 روی {repro['frames']} برش با `step1_per_frame.csv` یکی‌اند: اختلاف تعداد شکست {repro['M0_failed_mismatch']} و {repro['M1_failed_mismatch']}، بیشترین خطای J برابر {repro['M0_J_max_err']:.1e} و {repro['M1_J_max_err']:.1e}.
-- **کد نویسندگان:** در پایان ۹۷۲ فایل با `authors_manifest_before.json` مقایسه شد: ۰ تغییر، ۰ حذف، ۰ افزوده.
-- **بدون LLM و شبکه:** هیچ LLM یا API صدا زده نشد و `socket.connect` در همهٔ پردازش‌ها غیرفعال بود.
-- **صف FIFO:** تابع نویسندگان زمان صف را برنمی‌گرداند، پس محاسبهٔ آن را در `fifo_times` دوباره نوشتم. در هر ارزیابی assert می‌کند که تأخیر بازسازی‌شده با `calculate_real_delay_energy` کمتر از ۱e-9 اختلاف دارد.
-- **شکست LP:** {lp_fail} مورد در همهٔ پیشنهادها.
+- **Reproduction of step 1:** M0 and M1 on {repro['frames']} frames match `step1_per_frame.csv`: difference in failure count {repro['M0_failed_mismatch']} and {repro['M1_failed_mismatch']}, largest J error {repro['M0_J_max_err']:.1e} and {repro['M1_J_max_err']:.1e}.
+- **Authors' code:** at the end, 972 files were compared with `authors_manifest_before.json`: 0 changed, 0 removed, 0 added.
+- **No LLM and no network:** no LLM or API was called and `socket.connect` was disabled in all processes.
+- **FIFO queue:** the authors' function does not return the queueing time, so its computation was rewritten in `fifo_times`. Every evaluation asserts that the rebuilt delay differs from `calculate_real_delay_energy` by less than 1e-9.
+- **LP failures:** {lp_fail} cases over all proposals.
 
-## جدول‌های موفقیت، تأخیر، J و زمان
+## Tables of success, delay, J and time
 
-### موفقیت٪ (خودروهای دارای بار، معیار اصلی)
+### Success % (loaded vehicles, primary metric)
 
 {mean_table('success_loaded', '{:.2f}', 100)}
 
-### موفقیت٪ با تعریف نویسندگان (تقسیم بر ۵۰)
+### Success % with the authors' definition (divided by 50)
 
-خودروهای بدون بار با تأخیر ۰ موفق شمرده می‌شوند (`绘图.py:97-98`).
+Unloaded vehicles with delay 0 are counted as successful (`绘图.py:97-98`).
 
 {mean_table('success_50', '{:.2f}', 100)}
 
-### مجموع تأخیر (ثانیه)
+### Total delay (seconds)
 
 {mean_table('total_delay', '{:.2f}')}
 
-### انرژی
+### Energy
 
 {mean_table('energy', '{:.1f}')}
 
-### J مقاله = D + 0.001E + 5·Σ(T−1)⁺
+### Paper's J = D + 0.001E + 5·Σ(T−1)⁺
 
 {mean_table('J', '{:.2f}')}
 
-### زمان اجرای هر روش در هر برش (ثانیه، میانگین)
+### Run time of each method per frame (seconds, mean)
 
 {mean_table('time_s', '{:.3f}')}
 
-برای C1 زمان هر برش میانگین ۵ بذر است، پس زمان یک اجرا را نشان می‌دهد. زمان M1 و M6 شامل تأخیر پاسخ LLM نیست، چون LLM صدا زده نشد. برای C2 زمان فقط اعمال پیشنهادها و یک ارزیابی است و زمان تولید پیشنهادها در M3 را شامل نمی‌شود.
+For C1 the time per frame is the mean over 5 seeds, so it shows the time of one run. The time of M1 and M6 does not include LLM response latency, because no LLM was called. For C2 the time covers only applying the proposals and one evaluation, and does not include the time to generate the proposals in M3.
 
-## جدول بودجه در برابر موفقیت و زمان (۱۰۰ برش)
+## Budget versus success and time (100 frames)
 
 {budget_table()}
 
-در M5 و M6 یک «ارزیابی» تا ۶ حل LP است، پس برابری B به معنی برابری زمان نیست. در این روش‌ها اجرای M4 یکی از B را مصرف می‌کند. M3 و M5 وقتی فهرست پیشنهادها تمام شود زودتر می‌ایستند؛ برای همین در B=100 کمتر از ۱۰۰ ارزیابی مصرف می‌کنند. C1 همیشه تمام بودجه را مصرف می‌کند.
+In M5 and M6 one "evaluation" is up to 6 LP solves, so equal B does not mean equal time. In these methods the M4 run uses one unit of B. M3 and M5 stop early when the list of proposals runs out; that is why they use fewer than 100 evaluations at B=100. C1 always uses the whole budget.
 
-## جدول کانال تازه در برابر کهنه (فقط برش‌های ۱ تا ۱۹، ۹۵ برش)
+## Fresh versus stale channel (frames 1 to 19 only, 95 frames)
 
 {stale_table()}
 
-M0 تصمیمی وابسته به کانال ندارد و با LP روی نرخ واقعی ارزیابی می‌شود، پس ستون‌های تازه و کهنه‌اش یکی است. ستون «γ هم کهنه» حساسیت‌سنجی است: در آن کسرهای offloading هم با کانال قدیمی حل می‌شوند. M0 در این حالت {M['M0_stale']['all']['frozen_success_loaded'] * 100:.2f}٪ است.
+M0 has no channel-dependent decision and is evaluated with the LP on the true rate, so its fresh and stale columns are the same. The "γ also stale" column is a sensitivity analysis: in it the offloading fractions are also solved with the old channel. M0 in this case is {M['M0_stale']['all']['frozen_success_loaded'] * 100:.2f}%.
 
-## نتیجهٔ assert ضمانت
+## Result of the guarantee assert
 
-- **در حین اجرا:** {CHECKS} assert روی M3، M4، M5، M6 و C1 گذشت و هیچ‌کدام نشکست (۲۵ در برش ۰ و ۳۲ در هر برش دیگر؛ شامل ۵ بذر C1 و حالت کهنه روی کانال تصمیم).
-- **شمارش مستقل از سطرهای ذخیره‌شده:** M3: {g['M3']['worse_than_start']} از {g['M3']['checked']} بدتر. M4: {g['M4']['worse_than_start']} از {g['M4']['checked']} بدتر. C1: {g['C1']['worse_than_start']} از {g['C1']['checked']} بدتر. برای M5 و M6 نقطهٔ شروع ذخیره نشده و فقط assert حین اجرا پوشش می‌دهد.
-- **نقطهٔ شروع M5 و M6:** نقطهٔ شروع آنها تخصیص اولیه همراه با حل‌کنندهٔ M2 است، نه خود M0 یا M1. چون M2 فقط J را کم می‌کند، نسبت به خود M0 یا M1 ضمانتی نیست: M5 در {g['M5_vs_M0_rule']['worse_than_M0']} از {g['M5_vs_M0_rule']['checked']} اجرا بدتر از M0 و M6 در {g['M6_vs_M1_rule']['worse_than_M1']} از {g['M6_vs_M1_rule']['checked']} اجرا بدتر از M1 شد.
-- **قاعده لغت‌نامه‌ای است:** بهتر شدن تعداد شکست می‌تواند با J بالاتر همراه باشد. برای همین M3 با B=100 در ۳ برش J بدتری از M0 دارد، بی‌آنکه ضمانت نقض شود.
-- **کانال کهنه:** assert فقط روی کانال تصمیم معنا دارد. نتیجه روی کانال واقعی در ستون آخر جدول کانال آمده و ضمانتی ندارد.
+- **During the run:** {CHECKS} asserts on M3, M4, M5, M6 and C1 passed and none failed (25 in frame 0 and 32 in every other frame; including the 5 seeds of C1 and the stale case on the decision channel).
+- **Independent count from the stored rows:** M3: {g['M3']['worse_than_start']} of {g['M3']['checked']} worse. M4: {g['M4']['worse_than_start']} of {g['M4']['checked']} worse. C1: {g['C1']['worse_than_start']} of {g['C1']['checked']} worse. For M5 and M6 the starting point was not stored, and only the run-time assert covers them.
+- **Starting point of M5 and M6:** their starting point is the initial allocation together with the M2 solver, not M0 or M1 itself. Because M2 only lowers J, there is no guarantee relative to M0 or M1 themselves: M5 was worse than M0 in {g['M5_vs_M0_rule']['worse_than_M0']} of {g['M5_vs_M0_rule']['checked']} runs and M6 worse than M1 in {g['M6_vs_M1_rule']['worse_than_M1']} of {g['M6_vs_M1_rule']['checked']} runs.
+- **The rule is lexicographic:** an improvement in the failure count can come with a higher J. That is why M3 with B=100 has a worse J than M0 in 3 frames, without violating the guarantee.
+- **Stale channel:** the assert is meaningful only on the decision channel. The result on the true channel is given in the last column of the channel table and carries no guarantee.
 
-## اختلاف جفتی و آزمون‌ها روی ۱۰۰ برش
+## Paired differences and tests over 100 frames
 
-اختلاف‌ها به واحد درصد (موفقیت) یا واحد خود معیار است. CI بوت‌استرپ بلوکی است و برای چندگانگی اصلاح نشده است.
+Differences are in percentage points (success) or in the unit of the metric itself. The CI is a block bootstrap and is not adjusted for multiplicity.
 
-### موفقیت٪
+### Success %
 
 {all_test_table('success_loaded', 100)}
 
-### موفقیت٪ با تعریف نویسندگان
+### Success % with the authors' definition
 
 {all_test_table('success_50', 100)}
 
-### مجموع تأخیر
+### Total delay
 
 {all_test_table('total_delay', 1)}
 
-### انرژی
+### Energy
 
 {all_test_table('energy', 1)}
 
@@ -203,59 +203,59 @@ M0 تصمیمی وابسته به کانال ندارد و با LP روی نرخ
 
 {all_test_table('J', 1)}
 
-## اختلاف جفتی برای هر بار
+## Paired differences per load
 
-هر خانه: اختلاف، CI ۹۵٪ و H برابر p اصلاح‌شدهٔ Holm در خانوادهٔ همان بار. برای هر بار n=20 (و n=19 در حالت کهنه) است. همهٔ معیارها برای هر بار در `step2_results.json` هستند.
+Each cell: difference, 95% CI, and H, the Holm-adjusted p within the family of that load. Each load has n=20 (and n=19 in the stale case). All metrics per load are in `step2_results.json`.
 
-### موفقیت٪ نسبت به M0
+### Success % relative to M0
 
 {diff_table('success_loaded', 'M0', 100)}
 
-### موفقیت٪ نسبت به M1
+### Success % relative to M1
 
 {diff_table('success_loaded', 'M1', 100)}
 
-### J نسبت به M0
+### J relative to M0
 
 {diff_table('J', 'M0', 1)}
 
-### J نسبت به M1
+### J relative to M1
 
 {diff_table('J', 'M1', 1)}
 
-## مقایسهٔ روش‌ها با یکدیگر (افزوده بر طرح اولیه)
+## Comparison of methods with each other (added beyond the initial design)
 
-این مقایسه‌ها در طرح اولیه نبودند. آنها را اضافه کردم چون نتیجه‌های ۲، ۳ و ۵ بدون آنها قابل دفاع نیستند. Holm در خانوادهٔ جدا برای هر معیار حساب شده است.
+These comparisons were not in the initial design. They were added because results 2, 3 and 5 cannot be defended without them. Holm is computed in a separate family for each metric.
 
 {ext_table()}
 
-## چرا خودروها شکست می‌خورند
+## Why vehicles fail
 
-در M0 هر برش به‌طور میانگین {bn['failed']:.2f} شکست دارد. جملهٔ تعیین‌کنندهٔ تأخیر در این خودروها: لینک UAV {bn['bn_v2u']:.2f}، محاسبهٔ محلی {bn['bn_local']:.2f}، لینک V2I {bn['bn_v2i']:.2f}. مقدار این سه جمله شامل زمان صف هم هست.
+In M0 each frame has on average {bn['failed']:.2f} failures. The term that determines the delay of these vehicles: UAV link {bn['bn_v2u']:.2f}, local computation {bn['bn_local']:.2f}, V2I link {bn['bn_v2i']:.2f}. The value of these three terms includes the queueing time.
 
-## فرض‌ها و انحراف‌ها از طرح اولیه
+## Assumptions and deviations from the initial design
 
-1. **M4، RB آزاد:** در هیچ‌کدام از ۲۰۰ برش (قبل و بعد) RB آزادی نیست؛ هر ۱۱۰ منبع (۲ شیار × ۵۵ RB) تخصیص یافته‌اند. پس اجرای لفظی طرح اولیه هیچ کاری نمی‌کرد. به جای آن همهٔ RBها آزاد می‌شوند و لینک‌ها به ترتیب بدترین تأخیر خودرو، با حفظ تعداد RB هر لینک، کم‌افت‌ترین RB باقی‌مانده را برمی‌دارند.
-2. **معنای «کمترین افت»:** کد نویسندگان مقدار فیدینگ را به افت اضافه می‌کند (`test_channal.py:535` و `:647`)، در حالی که آن را `20·log10|h|` تعریف کرده است. پس از نظر فیزیکی علامتش وارونه به نظر می‌رسد. من از همان استفادهٔ ارزیاب پیروی کردم و کمترین مقدار عددی را انتخاب کردم.
-3. **M3، خودروی غنی:** طرح اولیه «≥2 RB» گفته و کد نویسندگان `>2` دارد (`LLM_Optimization_Loop.py:264`). من طرح اولیه را اجرا کردم و افزودم که لینک مبدأ باید دست‌کم یک RB نگه دارد (مثل `apply_actions`، خط ۴۸۲). دلیلش این است که لینک V2U با نرخ صفر در LP هزینهٔ صفر دارد و ارزیاب هم برایش زمان ارسال صفر حساب می‌کند؛ بدون این شرط، راستی‌آزما چنین حفره‌ای را به‌عنوان بهبود می‌پذیرفت. این شرط در M3، M5، M6 و C1 برقرار است.
-4. **M3، لینک گلوگاه:** لینک offloading با زمان کل بیشتر. اگر محاسبهٔ محلی گلوگاه باشد هم همان لینک هدف است، چون فقط از این راه می‌توان بار محلی را کم کرد.
-5. **M3، جزئیات مشخص‌نشده در طرح اولیه:** گام افزایش توان ۳ دسی‌بل با سقف ۲۳ و کف ۹ (مثل `apply_actions`). ترتیب پیشنهادها: اول توان هر خودروی شکست‌خورده، بعد بهترین اهداکننده، بعد دومی. هر دور ۵ پیشنهاد دارد. دوری که پیشنهادی نپذیرد روی همان حالت با پیشنهادهای بعدی ادامه می‌یابد. این مقادیر پیش از دیدن نتایج انتخاب و بعد تنظیم نشدند.
-6. **تعریف بودجه:** فقط ارزیابی پیشنهادها شمرده می‌شود؛ ارزیابی نقطهٔ شروع شمرده نمی‌شود. در M5 و M6 اجرای M4 یک واحد مصرف می‌کند.
-7. **M2:** یک LP اولیه با Qi/Qu ثبت‌شده و سپس ۵ به‌روزرسانی بدون میرایی (حداکثر ۶ LP). اگر Q تغییر نکند حلقه زودتر می‌ایستد. Qu برابر بیشترین صف UAV آن خودرو است. LP نویسندگان Q را حتی با γ=0 به T اضافه می‌کند (`TaskAllocation.py:111` و `:123`)، و من این را تغییر ندادم. دورهٔ برنده در ۱۰۰ برش: {json.dumps(dict(sorted(m2_iter.items())))} (دورهٔ ۰ همان M0 است).
-8. **C1:** احتمال نیمانیم انتقال RB یا تغییر توان. مبدأ هر لینک با ≥2 RB، مقصد هر لینک معتبر خودروی دارای بار، توان یکنواخت در [۹، ۲۳]. با ۵ بذر اجرا شد و مقدار هر برش میانگین بذرهاست، که واریانس C1 را نسبت به یک اجرای تکی کم می‌کند. C1 به خودروهای شکست‌خورده محدود نیست و در برش بدون شکست هم می‌تواند J را کم کند، در حالی که M3 آنجا کاری نمی‌کند.
-9. **C2:** همهٔ پیشنهادهایی که M3 با همان B ارزیابی کرده بود به ترتیب اعمال می‌شوند و نامعتبرها رد می‌شوند. این پیشنهادها در مسیر تأییدشدهٔ M3 تولید شده‌اند، پس کنترلی کاملاً جدا از راستی‌آزما نیستند. چون اعمال همه با هم ممکن است آسیب را بزرگ‌نمایی کند، **C2top** را هم افزودم: در هر دور فقط اولین پیشنهاد، بدون تأیید.
-10. **کانال کهنه:** فقط فیدینگ سریع V2I و V2U از برش قبلی همان اندیس خودرو گرفته می‌شود؛ افت مسیر، سایه، بار و اتصال همان برش فعلی‌اند. پیشنهاد و پذیرش هر دو با کانال کهنه انجام می‌شوند. ارزیابی نهایی E است، یعنی LP با نرخ واقعی دوباره حل می‌شود؛ حالت سخت‌گیرانه‌تر در ستون «γ هم کهنه» آمده است. مقایسهٔ تازه با کهنه فقط روی برش‌های ۱ تا ۱۹ است.
-11. **آمار:** بوت‌استرپ بلوکی متحرک دایره‌ای با بلوک ۵ برشی و ۱۰٬۰۰۰ تکرار و بازهٔ صدکی. نمونه‌گیری درون هر بار انجام می‌شود، چون بارها اجرای جدا هستند و کانال مشترک ندارند (`step2_audit.json`). نسخهٔ اول بلوک غیردایره‌ای بود؛ بعد از دیدن اولین خروجی آن را عوض کردم چون برش‌های لبه کم‌وزن می‌شدند و بازه‌ها گاهی نسبت به میانگین نامتقارن بودند. نتیجه‌گیری‌ها با این تغییر عوض نشد و نقطه‌های برآورد هم همان ماندند.
-12. **Wilcoxon و Holm:** اختلاف‌های صفر کنار گذاشته می‌شوند و p برای وابستگی زمانی اصلاح نشده است، پس کمی خوش‌بینانه است. همبستگی با تأخیر ۱ برای J در M0 بین {min(R['lag1_autocorr_J_M0'].values()):.2f} و {max(R['lag1_autocorr_J_M0'].values()):.2f} است. جایی که CI صفر را نمی‌گیرد ولی Holm معنادار نیست (مثل موفقیت M2 یا M5 کهنه)، آن را معنادار نگرفتم. Holm در دو سطح گزارش شده است: خانوادهٔ معیار، مرجع و دامنه، و همهٔ {R['n_tests']} آزمون.
-13. **زمان:** با ۴ پردازش همزمان تک‌نخی روی ۸ هستهٔ منطقی اندازه‌گیری شد، پس زمان مطلق کمی بیشتر از اجرای تنها است. کد پایتونی بهینه نیست و هر LP از صفر ساخته می‌شود؛ مقایسهٔ زمان‌ها فقط نسبی است.
-14. **محدودهٔ داده:** فقط برش‌های ذخیره‌شدهٔ نویسندگان استفاده شد. این برش‌ها مسیر پهپاد و تخصیص DRL ثابتی دارند؛ torch در این محیط نصب نیست و شبیه‌ساز و DRL اجرا نشدند. تخصیص DRL نسبت به فیدینگ تقریباً تصادفی به نظر می‌رسد (میانگین فیدینگ RBهای انتخاب‌شده تقریباً با میانگین کل برابر است، `step2_audit.json`)؛ این به نفع M4 است.
+1. **M4, free RB:** in none of the 200 frames (before and after) is there a free RB; all 110 resources (2 slots × 55 RBs) are allocated. So a literal execution of the initial design would do nothing. Instead, all RBs are released and links, in order of their vehicle's worst delay and keeping each link's RB count, take the lowest-loss RB that remains.
+2. **Meaning of "lowest loss":** the authors' code adds the fading value to the loss (`test_channal.py:535` and `:647`), while it defines it as `20·log10|h|`. So physically its sign looks inverted. The usage of the evaluator was followed and the smallest numerical value was chosen.
+3. **M3, rich vehicle:** the initial design says "≥2 RB" and the authors' code has `>2` (`LLM_Optimization_Loop.py:264`). The initial design was implemented, with the added condition that the source link must keep at least one RB (as in `apply_actions`, line 482). The reason is that a V2U link with zero rate has zero cost in the LP and the evaluator also gives it zero transmission time; without this condition the verifier would accept such a loophole as an improvement. This condition holds in M3, M5, M6 and C1.
+4. **M3, bottleneck link:** the offloading link with the larger total time. If local computation is the bottleneck, the same link is the target, because only this way can the local load be reduced.
+5. **M3, details not specified in the initial design:** power increase step 3 dB with a cap of 23 and a floor of 9 (as in `apply_actions`). Order of proposals: first the power of each failed vehicle, then its best donor, then the second. Each round has 5 proposals. A round that accepts no proposal continues on the same state with the next proposals. These values were chosen before seeing the results and were not tuned afterwards.
+6. **Definition of the budget:** only evaluations of proposals are counted; the evaluation of the starting point is not counted. In M5 and M6 the M4 run uses one unit.
+7. **M2:** an initial LP with the logged Qi/Qu and then 5 undamped updates (at most 6 LPs). If Q does not change, the loop stops early. Qu is the largest UAV queue of that vehicle. The authors' LP adds Q to T even with γ=0 (`TaskAllocation.py:111` and `:123`), and this was not changed. Winning iteration over 100 frames: {json.dumps(dict(sorted(m2_iter.items())))} (iteration 0 is M0 itself).
+8. **C1:** half-and-half probability of an RB transfer or a power change. The source is any link with ≥2 RBs, the destination any valid link of a loaded vehicle, power uniform in [9, 23]. It was run with 5 seeds and the value per frame is the mean over seeds, which reduces the variance of C1 relative to a single run. C1 is not limited to failed vehicles and can lower J even in a frame without failures, whereas M3 does nothing there.
+9. **C2:** all proposals that M3 evaluated with the same B are applied in order and invalid ones are rejected. These proposals were generated on the verified path of M3, so they are not a control fully separate from the verifier. Because applying them all together may exaggerate the harm, **C2top** was added as well: in each round only the first proposal, without verification.
+10. **Stale channel:** only the fast fading of V2I and V2U is taken from the previous frame of the same vehicle index; path loss, shadowing, load and association are those of the current frame. Proposal and acceptance are both done with the stale channel. The final evaluation is E, i.e. the LP is solved again with the true rate; the stricter case is given in the "γ also stale" column. The fresh-versus-stale comparison is only on frames 1 to 19.
+11. **Statistics:** circular moving-block bootstrap with blocks of 5 frames and 10,000 resamples, percentile interval. Resampling is done within each load, because the loads are separate runs and share no channel (`step2_audit.json`). The first version used non-circular blocks; after seeing the first output it was changed, because edge frames were under-weighted and the intervals were sometimes asymmetric about the mean. The conclusions did not change with this change, and the point estimates stayed the same.
+12. **Wilcoxon and Holm:** zero differences are dropped and p is not adjusted for temporal dependence, so it is slightly optimistic. The lag-1 autocorrelation of J for M0 is between {min(R['lag1_autocorr_J_M0'].values()):.2f} and {max(R['lag1_autocorr_J_M0'].values()):.2f}. Where the CI excludes zero but Holm is not significant (such as the success of M2 or of stale M5), it was not counted as significant. Holm is reported at two levels: the family of metric, reference and scope, and all {R['n_tests']} tests.
+13. **Time:** measured with 4 concurrent single-threaded processes on 8 logical cores, so absolute times are slightly higher than for a run alone. The Python code is not optimized and each LP is built from scratch; the comparison of times is only relative.
+14. **Scope of the data:** only the authors' stored frames were used. These frames have fixed UAV trajectories and DRL allocations; torch is not installed in this environment and the simulator and DRL were not run. The DRL allocation looks almost random with respect to fading (the mean fading of the selected RBs is almost equal to the overall mean, `step2_audit.json`); this favours M4.
 
-## فایل‌ها
+## Files
 
-- `step2_audit.py` و `step2_audit.json`: بررسی داده پیش از آزمایش.
-- `step2_run.py`، `step2_rows.jsonl` و `step2_run.log`: اجرای روش‌ها.
-- `step2_stats.py`، `step2_per_frame.csv` و `step2_results.json`: آمار و خروجی برش‌به‌برش.
-- `step2_report.py`: تولید جدول‌های این فایل.
+- `step2_audit.py` and `step2_audit.json`: data check before the experiment.
+- `step2_run.py`, `step2_rows.jsonl` and `step2_run.log`: running the methods.
+- `step2_stats.py`, `step2_per_frame.csv` and `step2_results.json`: statistics and per-frame output.
+- `step2_report.py`: generation of the tables in this file.
 """
 text = text.replace("{CHECKS}", "3165")
 with open(HERE / "step2_summary.md", "w", encoding="utf-8") as fh:

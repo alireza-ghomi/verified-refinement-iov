@@ -2,7 +2,7 @@
 
 1. authors' evaluation path (copy, rounding removed) vs our E_auth on M0, 100 frames
 2. inputs for audit_manual.py (3 pre-registered frames) and comparison with our evaluator
-3. walkthrough (Persian) + CSV for 3 vehicles of the load-40 frame
+3. walkthrough + CSV for 3 vehicles of the load-40 frame
 4. LP: authors' TaskAllocationOptimizer vs our ExtendedLP and FastLP copies, 20 frames
 """
 import csv

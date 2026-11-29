@@ -1,132 +1,134 @@
-# برنامهٔ ثبت‌شدهٔ مرحلهٔ ۶
+Translated from the original Persian record; content unchanged.
 
-این فایل پیش از هر اجرایی در مرحلهٔ ۶ نوشته شده است. هر تغییری بعد از این، در `step6_summary.md` به‌عنوان انحراف با دلیل ثبت می‌شود.
+# Registered plan of step 6
 
-## قواعد کلی
+This file was written before any run in step 6. Any change after this is recorded as a deviation with its reason in `step6_summary.md`.
 
-- کار در `analysis/step6/`. از `q1_v13_queue/` هیچ استفاده‌ای نمی‌شود. کد نویسندگان تغییر نمی‌کند و در پایان هش ۹۷۲ فایل بررسی می‌شود.
-- **تنظیم:** تصمیم LS (K=200، بذر ۳۰۰۰). ارزیاب داخلی E_erg. **تیتر** ارزیاب مستقل K20000 (بذر ۳۰۰۱، frozen). E_erg هم گزارش می‌شود.
-- **آمار:**
-  - برش‌های نویسندگان: جفتی برش‌به‌برش، بوت‌استرپ بلوکی دایره‌ای (بلوک ۵ × ۱۰٬۰۰۰ درون هر بار)، Wilcoxon، Holm در هر خانواده.
-  - شبیه‌ساز: واحد بذر، t جفتی روی بذرها.
-- **آستانه‌ها:** اختلاف کمتر از ۰٫۲ نویز است و کمتر از ۰٫۵ ناچیز.
-- **قاعدهٔ رأی:**
-  - تأیید: Holm < 0.05 و کران پایین یک‌طرفه > 0.
-  - رد: میانگین ≤ 0، یا Holm ≥ 0.05 و کران بالا < 0.2.
-  - در غیر این صورت: نامشخص.
-- **بدون تنظیم روی دادهٔ آزمون:** V در B1 و نسخهٔ O3+ فقط روی بذرهای آموزش (۱۰۰ تا ۱۰۷، `authors_like`) انتخاب و بعد ثابت می‌شوند. هر کدام فقط یک بار روی ۱۰۰ برش نویسندگان و ۱۰ بذر آزمون ارزیابی می‌شود.
-- **LP:** نسخهٔ گرم با برگشت به LP سرد (مثل مراحل ۵ و ۵b) برای همهٔ روش‌ها. بخش ۰ از LP سرد نویسندگان استفاده می‌کند.
-- **زمان:** همهٔ زمان‌های تصمیم در یک پردازش تنها اندازه‌گیری می‌شوند. CPU: Intel i7-4702MQ.
+## General rules
 
-## بخش ۰: بازرسی (اول؛ اگر شکست بخورد، توقف و گزارش)
+- Work in `analysis/step6/`. Nothing from `q1_v13_queue/` is used. The authors' code does not change and the hashes of 972 files are checked at the end.
+- **Setting:** LS decision (K=200, seed 3000). Internal evaluator E_erg. **Headline:** the independent evaluator K20000 (seed 3001, frozen). E_erg is also reported.
+- **Statistics:**
+  - Authors' frames: paired frame by frame, circular block bootstrap (block 5 × 10,000 within each load), Wilcoxon, Holm within each family.
+  - Simulator: unit = seed, paired t over the seeds.
+- **Thresholds:** a difference below 0.2 is noise and below 0.5 is negligible.
+- **Verdict rule:**
+  - Confirmed: Holm < 0.05 and one-sided lower bound > 0.
+  - Rejected: mean ≤ 0, or Holm ≥ 0.05 and upper bound < 0.2.
+  - Otherwise: inconclusive.
+- **No tuning on test data:** V in B1 and the O3+ variant are chosen only on the training seeds (100 to 107, `authors_like`) and then fixed. Each is evaluated only once on the 100 authors' frames and the 10 test seeds.
+- **LP:** the warm version with fallback to the cold LP (as in steps 5 and 5b) for all methods. Part 0 uses the authors' cold LP.
+- **Time:** all decision times are measured in a single process. CPU: Intel i7-4702MQ.
 
-1. **مسیر نویسندگان در برابر ارزیاب ما:** مسیر ارزیابی نویسندگان (`LLM_Optimization_Loop.main`، خطوط ۶۷۹ تا ۷۶۸) در `step6/authors_eval_copy.py` کپی می‌شود و گرد کردن خط ۷۷۴ حذف می‌شود. روی ۱۰۰ برش M0، تأخیر هر خودرو با E_auth ما مقایسه می‌شود.
-   - قبول: بیشینهٔ اختلاف < 1e-6 ثانیه و ۰ اختلاف در موفقیت یا شکست.
-2. **`audit_manual.py`:** پیاده‌سازی جدا با حلقه‌های ساده و بدون import از ارزیاب ما:
-   - نرخ از RBها و SNR (علامت نویسندگان، توان روی هر RB کامل، جمع سیگنال، تقسیم بر ۲ شیار).
-   - FIFO: رسیدن = پایان ارسال، شروع = max(رسیدن، پایان قبلی)، و سپس محاسبه.
-   - صف باقی‌ماندهٔ اولیه صفر است، چون ارزیاب نویسندگان backlog باقی‌مانده ندارد.
-   - تأخیر = بیشینهٔ شاخه‌ها.
-   - کسرهای offloading از LP سرد نویسندگان گرفته و در یک JSON ذخیره می‌شوند؛ `audit_manual.py` فقط همان JSON را می‌خواند.
-   - **برش‌ها:** برای بارهای ۳۰، ۴۰ و ۵۰، شمارهٔ برش با `numpy.random.default_rng(6).integers(0, 20, 3)` انتخاب می‌شود.
-   - قبول: بیشینهٔ اختلاف < 1e-6 ثانیه.
-3. **`audit_walkthrough_fa.md` و CSV:** برش بار ۴۰ از بند ۲، با سه خودرو: یکی با غلبهٔ محاسبهٔ محلی، یکی صف و یکی ارسال. انتخاب: اولین خودرو از هر نوع به ترتیب شماره.
-4. **بررسی LP:** ۲۰ برش (برش‌های ۰ تا ۳ هر بار). کلاس نویسندگان با import مستقیم، در برابر کپی ما (`ExtendedLP` مرحلهٔ ۳ و `FastLP`)، از نظر هدف و کسرها با تحمل 1e-6. تفاوت کسرها با هدف برابر به‌عنوان «جواب بهینهٔ چندگانه» گزارش می‌شود.
+## Part 0: audit (first; if it fails, stop and report)
 
-## بخش B: O3+ (پیش از A اجرا می‌شود، چون A و C از آن استفاده می‌کنند)
+1. **The authors' path versus our evaluator:** the authors' evaluation path (`LLM_Optimization_Loop.main`, lines 679 to 768) is copied into `step6/authors_eval_copy.py` and the rounding of line 774 is removed. On the 100 M0 frames, the delay of each vehicle is compared with our E_auth.
+   - Pass: largest difference < 1e-6 s and 0 differences in success or failure.
+2. **`audit_manual.py`:** a separate implementation with plain loops and no import from our evaluator:
+   - Rate from the RBs and SNR (the authors' sign, full power on each RB, summed signal, divided by 2 slots).
+   - FIFO: arrival = end of transmission, start = max(arrival, previous end), and then computation.
+   - The initial remaining queue is zero, because the authors' evaluator has no remaining backlog.
+   - Delay = maximum of the branches.
+   - The offloading fractions are taken from the authors' cold LP and saved in a JSON; `audit_manual.py` reads only that JSON.
+   - **Frames:** for loads 30, 40 and 50, the frame number is chosen with `numpy.random.default_rng(6).integers(0, 20, 3)`.
+   - Pass: largest difference < 1e-6 s.
+3. **`audit_walkthrough.md` and CSV:** the load-40 frame from item 2, with three vehicles: one dominated by local computation, one by queue and one by transmission. Choice: the first vehicle of each type in index order.
+4. **LP check:** 20 frames (frames 0 to 3 of each load). The authors' class by direct import, versus our copy (`ExtendedLP` of step 3 and `FastLP`), in objective and fractions with tolerance 1e-6. A difference in fractions with an equal objective is reported as "multiple optimal solutions".
 
-- **نسخه‌ها** (همه با بودجهٔ ۲۰۰ ارزیابی، δ∈{0.2، 0.1، 0.05}، و شروع از بهترینِ O0/O1/O2):
-  - **V1:** ترتیب حرکت‌ها اول BS↔UAV، بعد حرکت‌های با محلی.
-  - **V2:** بهترین بهبود برای هر خودرو (همهٔ حرکت‌های آن خودرو ارزیابی و بهترینِ بهبوددهنده پذیرفته می‌شود).
-  - **V3:** جست‌وجوی محلی تکراری. O3 با ۵۰ ارزیابی، بعد ۳ دور: ۲ تا ۳ خودروی تصادفی از بهترین حالت (بذر `[seed, load, slot, r]`) هر کدام δ=0.2 بین دو شاخهٔ تصادفی جابه‌جا می‌کنند (۱ ارزیابی)، بعد O3 با ۴۹ ارزیابی. بهترین نگه داشته می‌شود.
+## Part B: O3+ (run before A, because A and C use it)
+
+- **Variants** (all with a budget of 200 evaluations, δ∈{0.2, 0.1, 0.05}, and start from the best of O0/O1/O2):
+  - **V1:** move order first BS↔UAV, then moves with local.
+  - **V2:** best improvement for each vehicle (all moves of that vehicle are evaluated and the best improving one is accepted).
+  - **V3:** iterated local search. O3 with 50 evaluations, then 3 rounds: 2 to 3 random vehicles of the best state (seed `[seed, load, slot, r]`) each move δ=0.2 between two random branches (1 evaluation), then O3 with 49 evaluations. The best is kept.
   - **V4:** V1 + V2.
-- **انتخاب:** روی ۸۰۰ شیار آموزش (بذرهای ۱۰۰ تا ۱۰۷ × ۵ بار × ۲۰، تخصیص DDPG مرحلهٔ ۴)، در یک پردازش تنها.
-  - معیار: بیشترین میانگین موفقیت داخلی (E_erg)، به شرط صدک ۹۵ زمان ≤ ۱ ثانیه.
-  - در تساوی (اختلاف کمتر از ۰٫۰۵ واحد درصد)، J کمتر.
-- **H-6B1:** O3+ > O3، روی برش‌های نویسندگان (ارزیاب مستقل). ۱۰ بذر آزمون هم گزارش می‌شوند.
-- **بستن فاصله:** روی ۵۰ برش بخش C مرحلهٔ ۵، `(شکست O3 − شکست O3+) / (شکست O3 − شکست بهترین)`، با بهترین و کران همان مرحلهٔ ۵.
-- **M5O3+@1s:** M5O3_B30 با O3+ درون هر کاندید، قطع‌شده در ۱ ثانیه.
+- **Selection:** on 800 training slots (seeds 100 to 107 × 5 loads × 20, the DDPG allocation of step 4), in a single process.
+  - Criterion: highest mean internal success (E_erg), provided the 95th-percentile time is ≤ 1 s.
+  - On ties (difference below 0.05 pp), the lower J.
+- **H-6B1:** O3+ > O3, on the authors' frames (independent evaluator). The 10 test seeds are also reported.
+- **Gap closure:** on the 50 frames of Part C of step 5, `(failures O3 − failures O3+) / (failures O3 − failures best)`, with the best and the bound of step 5.
+- **M5O3+@1s:** M5O3_B30 with O3+ inside each candidate, cut at 1 s.
 
-## بخش A: مبناهای قوی (لایهٔ offloading، با همان تخصیص O0)
+## Part A: strong baselines (offloading layer, with the same O0 allocation)
 
 ### B1: Lyapunov drift-plus-penalty
 
-- **هر شیار:** LP نویسندگان (همان قیدها و Qi/Qu) با هدف `V·(هدف LP نویسندگان) + Σ_s Q_s·w_s`.
-  - w_s کار ارسالی به سرور s به ثانیه است (`D·γ·c/f_s`).
-  - صف مجازی Q_s برای هر سرور (BS و هر UAV) است، به ثانیه.
-- **به‌روزرسانی صف:** `Q_s ← max(Q_s + w_s − 1, 0)`، چون ظرفیت هر شیار ۱ ثانیه است.
-- **ترتیب شیارها:** شمارهٔ برش در هر بار، یا شمارهٔ شیار در هر (بذر، بار).
-- **صف اولیه:** Q_BS(0) = میانگین Qi ذخیره‌شده روی خودروهای دارای بار. Q_UAV_u(0) = میانگین Qu روی خودروهای متصل به u (یا ۰).
-- **انتخاب V** از {0.1، 1، 10، 100} روی ۸۰۰ شیار آموزش: بیشترین موفقیت داخلی، و در تساوی J کمتر.
+- **Each slot:** the authors' LP (the same constraints and Qi/Qu) with the objective `V·(objective of the authors' LP) + Σ_s Q_s·w_s`.
+  - w_s is the work sent to server s, in seconds (`D·γ·c/f_s`).
+  - The virtual queue Q_s is for each server (the BS and each UAV), in seconds.
+- **Queue update:** `Q_s ← max(Q_s + w_s − 1, 0)`, because the capacity of each slot is 1 s.
+- **Order of the slots:** the frame number within each load, or the slot number within each (seed, load).
+- **Initial queue:** Q_BS(0) = the mean stored Qi over the loaded vehicles. Q_UAV_u(0) = the mean Qu over the vehicles associated with u (or 0).
+- **Choice of V** from {0.1, 1, 10, 100} on 800 training slots: the highest internal success, and on ties the lower J.
 
-### B2: زمان‌بندی حریصانه با کمترین زمان پایان
+### B2: greedy schedule with the earliest finish time
 
-- خودروها به ترتیب کمترین slack (`1 − تأخیر O0`) مرتب می‌شوند.
-- هر خودرو تقسیم روی {محلی، BS، UAV خودش} را روی شبکهٔ 0.1 (۶۶ ترکیب) انتخاب می‌کند تا زمان تکمیل خودش، با صف‌هایی که خودروهای قبلاً جای‌گرفته ساخته‌اند، کمینه شود.
-- در تساوی: بار offload کمتر، و بعد ترتیب ثابت ترکیب‌ها.
-- در پایان ارزیاب دقیق FIFO.
+- Vehicles are sorted by the smallest slack (`1 − delay of O0`).
+- Each vehicle chooses its split over {local, BS, its own UAV} on the 0.1 grid (66 combinations) so as to minimize its own completion time, with the queues built by the vehicles already placed.
+- On ties: less offloaded load, then the fixed order of the combinations.
+- At the end, the exact FIFO evaluator.
 
-### B3: جواب دقیق روی نمونه‌های کوچک
+### B3: exact solution on small instances
 
-- **تولید:** شبیه‌ساز `authors_like`، بذرهای ۳۰۰ تا ۳۴۹ برای هر N (بذرهای جدا)، بار ۴۰، شیار ۰.
-  - N∈{6، 8} خودروی دارای بار با `default_rng(seed)` از میان خودروهای متصل به پرکاربردترین UAV انتخاب می‌شوند. اگر کافی نباشند، بقیه از خودروهای بدون اتصال پر می‌شوند و فقط BS دارند.
-  - ۱ BS و ۱ UAV. تخصیص RB و توان همان تخصیص DDPG برای آن خودروهاست.
-- **مسئله:** کسرها روی شبکهٔ 0.25 (۱۵ ترکیب برای هر خودروی دارای UAV).
-  - ۱۵⁶ بیش از ۲·۱۰⁶ است، پس برای هر دو N از MILP استفاده می‌شود: HiGHS در `scipy.optimize.milp`، با یک باینری برای هر ترکیب، باینری‌های ترتیب FIFO با big-M، و سقف ۶۰ ثانیه.
-  - **هدف:** `1000·Σ شکست + J`، یعنی همان قاعدهٔ لغت‌نامه‌ای.
-  - جواب MILP با ارزیاب دقیق دوباره سنجیده می‌شود.
-- **گزارش:** شکست و J برای O0، O3، O3+، B1 (V انتخاب‌شده، تک‌شیار، با صف اولیهٔ ۰) و B2 در برابر بهینهٔ شبکه‌ای. همچنین فاصله و سهم نمونه‌هایی که به بهینگی حل شدند.
-- **نکته:** روش‌های پیوسته ممکن است از بهینهٔ شبکهٔ 0.25 بهتر شوند. این صادقانه گزارش می‌شود.
+- **Generation:** the `authors_like` simulator, seeds 300 to 349 for each N (separate seeds), load 40, slot 0.
+  - N∈{6, 8} loaded vehicles are chosen with `default_rng(seed)` among the vehicles associated with the most used UAV. If there are not enough, the rest are filled from unassociated vehicles, which have only the BS.
+  - 1 BS and 1 UAV. The RB and power allocation is the DDPG allocation for those vehicles.
+- **Problem:** fractions on the 0.25 grid (15 combinations for each vehicle with a UAV).
+  - 15⁶ is more than 2·10⁶, so a MILP is used for both N: HiGHS in `scipy.optimize.milp`, with one binary per combination, FIFO order binaries with big-M, and a 60-s limit.
+  - **Objective:** `1000·Σ failures + J`, i.e. the same lexicographic rule.
+  - The MILP solution is re-scored with the exact evaluator.
+- **Report:** failures and J for O0, O3, O3+, B1 (chosen V, single slot, with initial queue 0) and B2 versus the grid optimum. Also the gap and the share of instances solved to optimality.
+- **Note:** continuous methods may be better than the 0.25-grid optimum. This is reported honestly.
 
-### اجرا و فرضیه‌ها
+### Runs and hypotheses
 
-- B1 و B2 روی ۱۰۰ برش نویسندگان و ۱۰ بذر آزمون اجرا و با O0، O3 و O3+ مقایسه می‌شوند.
-- **خانوادهٔ A** (یک‌طرفه، Holm، برش‌های نویسندگان، ارزیاب مستقل):
+- B1 and B2 are run on the 100 authors' frames and the 10 test seeds and compared with O0, O3 and O3+.
+- **Family A** (one-sided, Holm, authors' frames, independent evaluator):
   - H-6A1: O3 > B1.
   - H-6A2: O3 > B2.
-  - H-6A3: M5O3@1s > بیشینهٔ (B1، B2) در هر برش.
-- اثر روی شبیه‌ساز هم گزارش می‌شود.
+  - H-6A3: M5O3@1s > max(B1, B2) in each frame.
+- The effect on the simulator is also reported.
 
-## بخش C: مقیاس‌پذیری (شبیه‌ساز، `authors_like`)
+## Part C: scalability (simulator, `authors_like`)
 
-- **پیکربندی‌ها:** N∈{30، 50، 75، 100} و U∈{3، 5، 8}.
-  - ۵۵ RB و ۲ شیار ثابت می‌مانند.
-  - ناحیه و خیابان‌ها با ضریب √(N/50) بزرگ می‌شوند، همراه با جای BS و حلقهٔ شروع پهپادها.
-  - بار کل `0.8·N` مگابیت، همان توزیع وظیفه. Qi/Qu از جدول بار ۴۰.
-  - بذرها ۲۰۰ تا ۲۰۴، هر کدام ۲۰ شیار.
-- **پیاده‌سازی:** همهٔ آرایه‌ها به ۸ ستون UAV گسترش می‌یابند (`s2.N_UAV = 8` در این پردازش)؛ ستون‌های بی‌استفاده اتصال ندارند.
-- **تخصیص شروع:** برای همهٔ روش‌ها، ابتکاری.
-  - RB متناسب با اندازهٔ وظیفه و توان بیشینه: `action_to_alloc` با عمل [1، 1، w، w] و `w = D/max D`.
-  - اگر تعداد لینک‌ها از ۱۱۰ بیشتر باشد: هر خودروی دارای بار یک واحد V2I می‌گیرد (اول بزرگ‌ترین وظیفه) و بقیه به لینک‌های V2U بزرگ‌ترین وظیفه‌ها می‌رسد.
-  - برای N=50 و U=5 شروع DDPG هم اجرا می‌شود.
-- **روش‌ها:** O0، O3، O3+، B1، B2، M5O3@1s، M5O3+@1s.
-- **گزارش:** موفقیت، J، انرژی و زمان (میانه، صدک ۹۵، سهم ≤ ۱ ثانیه)، و نمودار موفقیت و زمان در برابر N.
+- **Configurations:** N∈{30, 50, 75, 100} and U∈{3, 5, 8}.
+  - 55 RBs and 2 slots stay fixed.
+  - The area and the streets are scaled by √(N/50), together with the BS position and the starting ring of the UAVs.
+  - Total load `0.8·N` Mbit, the same task distribution. Qi/Qu from the load-40 table.
+  - Seeds 200 to 204, each with 20 slots.
+- **Implementation:** all arrays are extended to 8 UAV columns (`s2.N_UAV = 8` in this process); unused columns have no association.
+- **Starting allocation:** for all methods, heuristic.
+  - RBs proportional to task size and maximum power: `action_to_alloc` with the action [1, 1, w, w] and `w = D/max D`.
+  - If the number of links is more than 110: each loaded vehicle gets one V2I unit (largest task first) and the rest go to the V2U links of the largest tasks.
+  - For N=50 and U=5 the DDPG start is also run.
+- **Methods:** O0, O3, O3+, B1, B2, M5O3@1s, M5O3+@1s.
+- **Report:** success, J, energy and time (median, 95th percentile, share ≤ 1 s), and plots of success and time versus N.
 
-## بخش E (اختیاری): تشخیص R4
+## Part E (optional): diagnosis of R4
 
-- همبستگی فیدینگ بین شیارها، و آمار افت، نرخ و تعداد لینک: `authors_like` در برابر برش‌های نویسندگان.
-- سود M5_B30 زیر fresh و LS برای هر بار، از ردیف‌های مرحلهٔ ۴ بخش ب.
-- فقط تشخیص است و هیچ تنظیمی ندارد.
+- Fading correlation between slots, and statistics of loss, rate and number of links: `authors_like` versus the authors' frames.
+- The gain of M5_B30 under fresh and LS for each load, from the step-4 Part B rows.
+- Diagnosis only, with no tuning.
 
-## بخش D (اختیاری): حساسیت LLM
+## Part D (optional): LLM sensitivity
 
-- **شرط:** فقط اگر هر چهار متغیر `LLM_*` تعریف شده باشند (خواندن از مخزن متغیرهای کاربر، مثل مرحلهٔ ۵b).
-- **زیرمجموعه:** ۵۰ برش زوج.
-- **روش‌ها:** L1 با B=30 (سقف ۸ فراخوانی در هر برش)، و L1-fewshot (prompt ما به‌علاوهٔ نمونه‌های few-shot نویسندگان از `llm_prompts/decision_sample.json`). هر دو در برابر C1 با B=30 (۵ بذر).
-- **سقف:** ۱۰۰۰ فراخوانی یا ۵ دلار.
+- **Condition:** only if all four `LLM_*` variables are defined (read from the user environment variable store, as in step 5b).
+- **Subset:** 50 even frames.
+- **Methods:** L1 with B=30 (cap of 8 calls per frame), and L1-fewshot (our prompt plus the authors' few-shot examples from `llm_prompts/decision_sample.json`). Both against C1 with B=30 (5 seeds).
+- **Cap:** 1000 calls or 5 dollars.
 
-## بودجهٔ زمان و ترتیب حذف
+## Time budget and order of dropping
 
-| بخش | زمان برآوردی |
+| Part | Estimated time |
 |---|---|
-| بخش ۰ | ۲۰ دقیقه |
-| بخش B (آموزش و آزمون) | ۴۰ دقیقه |
-| بخش A (به‌علاوهٔ B3) | ۶۰ دقیقه |
-| بخش C | ۹۰ دقیقه |
-| بخش E | ۱۵ دقیقه |
-| بخش D | ۶۰ دقیقه |
+| Part 0 | 20 minutes |
+| Part B (training and test) | 40 minutes |
+| Part A (plus B3) | 60 minutes |
+| Part C | 90 minutes |
+| Part E | 15 minutes |
+| Part D | 60 minutes |
 
-اگر وقت کم بیاید، به این ترتیب حذف می‌شود و در خلاصه نوشته می‌شود:
-1. بخش E.
-2. بخش D.
-3. پیکربندی‌های بزرگ C: اول N=100، بعد U=8.
+If time runs short, parts are dropped in this order and this is written in the summary:
+1. Part E.
+2. Part D.
+3. The large configurations of C: first N=100, then U=8.

@@ -190,7 +190,7 @@ for k, h in H.get("sim", {}).items():
                   mean_diff_pp=h["mean"], ci95=[h["ci_lo"], h["ci_hi"]], p=h["p"], p_holm=h["p_holm"], family="step6b sim"))
 json.dump(P, open(HERE / "paper_numbers_v4.json", "w", encoding="utf-8"), indent=1, default=float)
 base = (AN / "step6" / "paper_tables_v3.md").read_text(encoding="utf-8").rstrip()
-tl = [base, "", "## مرحلهٔ ۶b", "", "| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |", "|---|---|---|---|---|---|---|---|"]
+tl = [base, "", "## Step 6b", "", "| id | Comparison | Data | n | Difference (pp) | 95% CI | Holm | Verdict |", "|---|---|---|---|---|---|---|---|"]
 for x in P:
     if x["step"] == "step6b":
         ph = x.get("p_holm")

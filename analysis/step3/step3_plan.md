@@ -1,135 +1,137 @@
-# برنامهٔ ثبت‌شدهٔ مرحلهٔ ۳
+Translated from the original Persian record; content unchanged.
 
-این فایل پیش از هر اجرایی در مرحلهٔ ۳ نوشته شده است. تا این لحظه فقط کد نویسندگان خوانده شده و از داده‌ها فقط نتیجه‌های مرحلهٔ ۲ را می‌شناسم. هر تغییری بعد از این، در بخش «انحراف‌ها»ی `step3_summary.md` با دلیل ثبت می‌شود.
+# Registered plan of step 3
 
-## قواعد کلی
+This file was written before any run in step 3. Up to this moment only the authors' code has been read, and of the data only the results of step 2 are known. Any change after this is recorded with its reason in the "Deviations" section of `step3_summary.md`.
 
-- کار در `analysis/step3/`. کد نویسندگان تغییر نمی‌کند و در پایان هش ۹۷۲ فایل بررسی می‌شود.
-- هیچ LLM یا API صدا زده نمی‌شود و `socket.connect` در همهٔ پردازش‌ها غیرفعال است.
-- برش‌ها: همان ۱۰۰ برش مرحلهٔ ۲ (بارهای ۳۰، ۳۵، ۴۰، ۴۵، ۵۰ و از هر کدام ۲۰ برش).
-- موفقیت (معیار اصلی): سهم خودروهای دارای بار با تأخیر ≤ ۱ بدون گرد کردن. نسخهٔ نویسندگان (تقسیم بر ۵۰) هم گزارش می‌شود.
+## General rules
+
+- Work in `analysis/step3/`. The authors' code does not change and the hashes of 972 files are checked at the end.
+- No LLM or API is called and `socket.connect` is disabled in all processes.
+- Frames: the same 100 frames as in step 2 (loads 30, 35, 40, 45, 50, with 20 frames from each).
+- Success (primary metric): the share of loaded vehicles with delay ≤ 1 without rounding. The authors' version (divided by 50) is also reported.
 - J = D + 0.001E + 5·Σ(T−1)⁺.
-- هیچ پارامتری روی برش‌ها تنظیم نمی‌شود. پارامترهای مرحلهٔ ۲ ثابت می‌مانند: ۵ پیشنهاد در هر دور، گام توان ۳ دسی‌بل، بازهٔ توان [۹، ۲۳]، ۵ به‌روزرسانی M2، آستانهٔ غنی ۰٫۷، و شرط اینکه لینک مبدأ دست‌کم یک RB نگه دارد.
+- No parameter is tuned on the frames. The step-2 parameters stay fixed: 5 proposals per round, power step 3 dB, power range [9, 23], 5 M2 updates, rich threshold 0.7, and the condition that the source link keeps at least one RB.
 
-## بخش ۰: بازرسی
+## Part 0: audit
 
-1. **موجودی هر برش:** موقعیت، بار، خودروهای بدون بار، `v2i_abs`، `v2u_pathloss`، فیدینگ. جهت حرکت و سرعت ذخیره نشده‌اند، پس از جابه‌جایی بین برش‌ها استخراج می‌شوند. چرخهٔ CPU هر بیت (۱۰۰۰) و فرکانس محلی (0.5 GHz) ثابت‌های کد هستند.
-2. **جداسازی کانال:**
-   - `v2u_pathloss` از موقعیت‌ها با فرمول `test_channal.py` بازمحاسبه و بیشترین خطا گزارش می‌شود.
-   - `v2i_abs` برابر PathLoss + Shadow است و سایه جدا ذخیره نشده. PathLoss از موقعیت بازمحاسبه می‌شود و باقی‌مانده به‌عنوان سایه بررسی می‌شود (انتظار: میانگین نزدیک ۰، انحراف معیار نزدیک ۸ دسی‌بل).
-   - چون فقط جمع `v2i_abs` لازم است، این جداسازی روی نتیجه اثری ندارد.
-   - بازتولید نرخ ذخیره‌شده از «بازمحاسبه + فیدینگ ذخیره‌شده» هم گزارش می‌شود.
-3. **شمارش:** خودروهای بدون بار در هر برش و هر بار، و برای هر خودروی دارای بار تعداد خودروهای بدون بار هم‌جهت در شعاع ۵۰، ۱۰۰ و ۱۵۰ متر.
+1. **Inventory of each frame:** position, load, unloaded vehicles, `v2i_abs`, `v2u_pathloss`, fading. Direction of motion and speed are not stored, so they are inferred from the displacement between frames. CPU cycles per bit (1000) and the local frequency (0.5 GHz) are code constants.
+2. **Channel separation:**
+   - `v2u_pathloss` is recomputed from the positions with the formula of `test_channal.py` and the largest error is reported.
+   - `v2i_abs` equals PathLoss + Shadow and the shadowing is not stored separately. PathLoss is recomputed from the position and the residual is checked as shadowing (expected: mean near 0, standard deviation near 8 dB).
+   - Because only the sum `v2i_abs` is needed, this separation has no effect on the result.
+   - The reproduction of the stored rate from "recomputation + stored fading" is also reported.
+3. **Counts:** unloaded vehicles in each frame and each load, and for each loaded vehicle the number of unloaded vehicles in the same direction within radii of 50, 100 and 150 m.
 
-**جهت حرکت (تصمیم من):** از جابه‌جایی برش قبلی به برش فعلی. فقط اگر جابه‌جایی کاملاً روی یک محور و طولش بین ۵ تا ۲۰ متر باشد جهت معتبر است. بقیه (پیچ یا خروج از صحنه) جهت نامعلوم می‌گیرند و نه کمک‌کننده می‌شوند و نه درخواست‌کننده. برای برش ۰ که برش قبلی ندارد از جابه‌جایی به برش ۱ استفاده می‌شود و این فرض ثبت می‌شود. سرعت همان طول جابه‌جایی است.
+**Direction of motion (analyst's decision):** from the displacement from the previous frame to the current frame. The direction is valid only if the displacement lies entirely on one axis and its length is between 5 and 20 m. The rest (turn or leaving the scene) get an unknown direction and become neither helpers nor requesters. For frame 0, which has no previous frame, the displacement to frame 1 is used and this assumption is recorded. The speed is the length of the displacement.
 
-## بخش الف: اطلاعات واقعی کانال
+## Part A: real channel information
 
-### ارزیاب‌ها
+### Evaluators
 
-- `E_auth`: ارزیاب مرحلهٔ ۲ با یک نمونه فیدینگ ذخیره‌شده در هر برش.
-- `E_erg`: نرخ هر RB برابر `B·mean_k log2(1+SNR_k)` با K=200 نمونه و علامت نویسندگان: `SNR_k = P + G − loss − FF_k − N` با `FF = 20log10|h|`، `N = sig2 + 10log10(180 kHz)`. نرخ لینک برابر جمع نرخ RBهای آن تقسیم بر `N_TIMESLOTS` است. توان بین RBها تقسیم نمی‌شود، همان قرارداد نویسندگان.
-- `E_erg_phys`: همان با علامت فیزیکی `loss − FF_k`، فقط برای حساسیت‌سنجی.
+- `E_auth`: the step-2 evaluator with one stored fading sample per frame.
+- `E_erg`: the rate of each RB equals `B·mean_k log2(1+SNR_k)` with K=200 samples and the authors' sign: `SNR_k = P + G − loss − FF_k − N` with `FF = 20log10|h|`, `N = sig2 + 10log10(180 kHz)`. The link rate is the sum of its RB rates divided by `N_TIMESLOTS`. Power is not split between RBs, the same convention as the authors'.
+- `E_erg_phys`: the same with the physical sign `loss − FF_k`, for sensitivity analysis only.
 
-**تصمیم‌های من دربارهٔ نمونه‌ها:**
-- یک مجموعهٔ K تایی برای Rayleigh و یک مجموعهٔ K تایی برای Rician K=5 با بذر ثابت ۳۰۰۰ ساخته می‌شود و برای همهٔ خودروها، RBها و روش‌ها مشترک است. نمونه‌ها بین k مستقل‌اند. با این کار نویز مونت‌کارلو نمی‌تواند یک RB را بهتر از دیگری نشان دهد و راستی‌آزما آن را به‌عنوان بهبود نمی‌پذیرد.
-- خطای مونت‌کارلو با مقایسهٔ K=200 و K=20000 گزارش می‌شود، ولی K تغییر نمی‌کند.
+**Decisions about the samples:**
+- One set of K samples for Rayleigh and one set of K samples for Rician K=5 is generated with the fixed seed 3000 and is shared by all vehicles, RBs and methods. The samples are independent across k. This way Monte Carlo noise cannot make one RB look better than another, and the verifier does not accept it as an improvement.
+- The Monte Carlo error is reported by comparing K=200 and K=20000, but K does not change.
 
-### اطلاعات تصمیم
+### Decision information
 
-- `fresh`: ارزیاب داخلی `E_auth` با فیدینگ همان برش.
-- `LS`: ارزیاب داخلی `E_erg`. روش‌ها فقط افت مقیاس‌بزرگ را می‌بینند.
+- `fresh`: internal evaluator `E_auth` with the fading of the same frame.
+- `LS`: internal evaluator `E_erg`. The methods see only the large-scale loss.
 
-### روش‌ها
+### Methods
 
-M0، M1، M2، C1 (۵ بذر)، C2، M3 و M5 با B∈{10, 30}. M4 فقط زیر `fresh`. C2 برای H-A3 لازم است و همان تعریف مرحلهٔ ۲ را دارد.
+M0, M1, M2, C1 (5 seeds), C2, M3 and M5 with B∈{10, 30}. M4 only under `fresh`. C2 is needed for H-A3 and has the same definition as in step 2.
 
-**افزوده بر دستور:** M6 با B∈{10, 30} اجرا می‌شود، چون اصلاح ضمانت نام آن را آورده، ولی در فرضیه‌ها شرکت ندارد.
+**Added beyond the initial specification:** M6 is run with B∈{10, 30}, because the guarantee fix mentions it, but it does not take part in the hypotheses.
 
-**M5 زیر LS:** بدون گام M4، پس تمام B صرف پیشنهادها می‌شود. زیر `fresh` مثل مرحلهٔ ۲ گام M4 یکی از B را مصرف می‌کند.
+**M5 under LS:** without the M4 step, so the whole of B is spent on proposals. Under `fresh`, as in step 2, the M4 step uses one unit of B.
 
-**اصلاح ضمانت:** M5 و M6 در پایان نتیجهٔ جست‌وجو (با حل‌کنندهٔ M2) و تخصیص M0 (با LP نویسندگان) را زیر ارزیاب داخلی مقایسه می‌کنند و بهتر را طبق قاعدهٔ پذیرش برمی‌گردانند. روی هر برش assert می‌شود که نتیجه از M0 بدتر نیست.
+**Guarantee fix:** at the end, M5 and M6 compare the search result (with the M2 solver) and the M0 allocation (with the authors' LP) under the internal evaluator and return the better one according to the acceptance rule. On every frame it is asserted that the result is not worse than M0.
 
-### ارزیابی نهایی
+### Final evaluation
 
-هر حالت نهایی زیر هر سه ارزیاب سنجیده می‌شود. مثل مرحلهٔ ۲، LP (یا حل‌کنندهٔ M2) روی نرخ‌های همان ارزیاب دوباره حل می‌شود. برای حساسیت‌سنجی ستون `frozen` هم گزارش می‌شود: کسرهای offloading از تصمیم اصلی ثابت می‌مانند و فقط نرخ‌ها عوض می‌شوند.
+Each final state is scored under all three evaluators. As in step 2, the LP (or the M2 solver) is solved again on the rates of that evaluator. For sensitivity analysis a `frozen` column is also reported: the offloading fractions from the original decision stay fixed and only the rates change.
 
-### فرضیه‌ها (همه زیر تصمیم LS و ارزیابی E_erg، روی ۱۰۰ برش)
+### Hypotheses (all under the LS decision and the E_erg evaluation, on 100 frames)
 
-Holm روی این چهار آزمون یک‌طرفهٔ Wilcoxon اعمال می‌شود: A1، A2، A3 با B=10، A3 با B=30.
+Holm is applied to these four one-sided Wilcoxon tests: A1, A2, A3 with B=10, A3 with B=30.
 
-- **H-A1:** M5_B30 > M0 در موفقیت.
-  - تأیید: Holm < 0.05 و کران پایین یک‌طرفهٔ ۹۵٪ بوت‌استرپ > 0.
-  - رد: میانگین اختلاف ≤ 0، یا Holm ≥ 0.05 و کران بالای دوطرفهٔ ۹۵٪ < 0.5 واحد درصد.
-  - در غیر این صورت: نامشخص.
-  - اگر تأیید شود ولی اختلاف کمتر از ۰٫۵ باشد، «از نظر عملی ناچیز» نوشته می‌شود.
-- **H-A2:** M1 بهتر از M0 نیست.
-  - آزمون: M1 > M0 یک‌طرفه.
-  - تأیید: Holm ≥ 0.05 و کران بالای دوطرفهٔ ۹۵٪ < 0.5.
-  - رد: Holm < 0.05 و کران پایین یک‌طرفه > 0.
-  - در غیر این صورت: نامشخص.
-- **H-A3:** C1 > C2 با همان B، برای B=10 و B=30 جدا.
-  - قاعدهٔ تأیید و رد مثل H-A1.
-  - نتیجهٔ کلی فقط اگر هر دو تأیید شوند «تأیید» است، اگر هر دو رد شوند «رد» است، و در غیر این صورت «نامشخص».
+- **H-A1:** M5_B30 > M0 in success.
+  - Confirmed: Holm < 0.05 and the one-sided 95% bootstrap lower bound > 0.
+  - Rejected: mean difference ≤ 0, or Holm ≥ 0.05 and the two-sided 95% upper bound < 0.5 pp.
+  - Otherwise: inconclusive.
+  - If confirmed but the difference is below 0.5, "practically negligible" is written.
+- **H-A2:** M1 is not better than M0.
+  - Test: M1 > M0 one-sided.
+  - Confirmed: Holm ≥ 0.05 and the two-sided 95% upper bound < 0.5.
+  - Rejected: Holm < 0.05 and the one-sided lower bound > 0.
+  - Otherwise: inconclusive.
+- **H-A3:** C1 > C2 with the same B, for B=10 and B=30 separately.
+  - The confirm and reject rule is as for H-A1.
+  - The overall result is "confirmed" only if both are confirmed, "rejected" if both are rejected, and "inconclusive" otherwise.
 
-## بخش ب: خودروهای بدون بار (V2V)
+## Part B: unloaded vehicles (V2V)
 
-فقط اگر بخش ۰ موقعیت و خودروهای بدون بار را تأیید کند.
+Only if Part 0 confirms the positions and the unloaded vehicles.
 
-### مدل
+### Model
 
-- **کمک‌کننده:** خودروی بدون بار، هم‌جهت، با فاصلهٔ اقلیدسی ≤ R در ابتدای برش، R∈{100, 150}. فرکانس آن F_LOCAL است.
-- **بررسی تماس:** با سرعت‌های استخراج‌شده و فرض سرعت ثابت، فاصله در t=1 هم باید ≤ R باشد. پیچ احتمالی در طول برش مدل نمی‌شود.
-- **تطبیق:** خودروهای دارای بار به ترتیب تأخیر M0 زیر ارزیاب داخلی (بدترین اول). هر کدام نزدیک‌ترین کمک‌کنندهٔ آزاد را می‌گیرد.
-- **طیف:** یک RB سایدلینک یعنی یک RB فرکانسی در هر دو شیار، پس حذف k RB یعنی حذف 2k عنصر (t, r). این عناصر از همهٔ لینک‌ها برداشته می‌شوند.
-  - `random`: k عدد r تصادفی با بذر `[load, frame, k, seed]` و ۵ بذر.
-  - `least-damage`: حریصانه r با کمترین آسیب طبق قاعدهٔ پذیرش (تعداد شکست، سپس J) زیر ارزیاب داخلی، فقط با LP و بدون کمک‌کننده. در تساوی، r کوچک‌تر.
-- **لینک بدون RB:** نرخ صفر و کران `γ = 0` در LP، پس حفرهٔ نرخ صفر بسته است.
-- **نرخ سایدلینک:** سهم هر جفت `k/n` RB است که n تعداد جفت‌های فعال است. نرخ `(k/n)·B·C` با C زیر E_erg برابر `mean_k log2(1+SNR_k)`، و زیر E_auth برابر `log2(1+میانگین SNR روی k RB)` با یک نمونهٔ فیدینگ Rayleigh با بذر `[load, frame, 99]`. علامت همان علامت ارزیاب است. تقسیم بر N_TIMESLOTS لازم نیست چون RB در هر دو شیار گرفته شده است.
-- **افت مسیر:** `22.7·log10(max(d,3)) + 27 + 20·log10(2.4)` (f_v = 2.4 GHz). سایه با σ=3 دسی‌بل، یک مقدار متقارن برای هر جفت با بذر `[load, frame, 98]`. مقیاس‌بزرگ است، پس زیر LS هم دیده می‌شود.
-- **توان و نویز:** توان ۲۳ دسی‌بل‌میلی‌وات. بهرهٔ آنتن ۳+۳ دسی‌بل. نویز −174+9 دسی‌بل‌میلی‌وات بر هرتز (عدد نویز ۹ دسی‌بل، همان مقدار گیرندهٔ UAV در کد و مقدار معمول خودرو).
-- **offloading:** شاخهٔ چهارم h با زیرکلاس `TaskAllocationOptimizer`. قید `T ≥ h·(D/R_s + Dc/f_local)` و هزینهٔ `w2·h·(P·D/R_s + κ·f_local²·D·c)`. صف کمک‌کننده در ارزیاب وجود دارد ولی چون هر کمک‌کننده یک درخواست‌کننده دارد همیشه صفر است (assert). زمان بازگشت نتیجه نادیده گرفته می‌شود.
-- **انرژی:** ارسال `P·t` و محاسبه `κ·f_local³·t` به انرژی کل اضافه می‌شود.
-- **کنترل صحت:** LP گسترش‌یافته بدون کمک‌کننده باید هدف LP نویسندگان را بازتولید کند (assert روی برش‌های آزمایشی).
+- **Helper:** an unloaded vehicle, in the same direction, with Euclidean distance ≤ R at the start of the frame, R∈{100, 150}. Its frequency is F_LOCAL.
+- **Contact check:** with the inferred speeds and assuming constant velocity, the distance at t=1 must also be ≤ R. A possible turn during the frame is not modelled.
+- **Matching:** loaded vehicles in order of the M0 delay under the internal evaluator (worst first). Each takes the nearest free helper.
+- **Spectrum:** one sidelink RB means one frequency RB in both slots, so removing k RBs means removing 2k elements (t, r). These elements are taken from all links.
+  - `random`: k random values of r with seed `[load, frame, k, seed]` and 5 seeds.
+  - `least-damage`: greedily the r with the least damage under the acceptance rule (failure count, then J) under the internal evaluator, with the LP only and without helpers. On ties, the smaller r.
+- **Link without RBs:** zero rate and the bound `γ = 0` in the LP, so the zero-rate loophole is closed.
+- **Sidelink rate:** each pair's share is `k/n` RBs, where n is the number of active pairs. The rate is `(k/n)·B·C` with C under E_erg equal to `mean_k log2(1+SNR_k)`, and under E_auth equal to `log2(1 + mean SNR over the k RBs)` with one Rayleigh fading sample with seed `[load, frame, 99]`. The sign is the same as the evaluator's sign. Division by N_TIMESLOTS is not needed because the RB is taken in both slots.
+- **Path loss:** `22.7·log10(max(d,3)) + 27 + 20·log10(2.4)` (f_v = 2.4 GHz). Shadowing with σ=3 dB, one symmetric value per pair with seed `[load, frame, 98]`. It is large-scale, so it is also seen under LS.
+- **Power and noise:** power 23 dBm. Antenna gain 3+3 dB. Noise −174+9 dBm/Hz (noise figure 9 dB, the same value as the UAV receiver in the code and a typical value for a vehicle).
+- **offloading:** a fourth branch h with a subclass of `TaskAllocationOptimizer`. Constraint `T ≥ h·(D/R_s + Dc/f_local)` and cost `w2·h·(P·D/R_s + κ·f_local²·D·c)`. The helper queue exists in the evaluator but, because each helper has one requester, it is always zero (assert). The time to return the result is ignored.
+- **Energy:** transmission `P·t` and computation `κ·f_local³·t` are added to the total energy.
+- **Correctness check:** the extended LP without helpers must reproduce the objective of the authors' LP (assert on test frames).
 
-### راستی‌آزمایی
+### Verification
 
-1. حالت شروع S با ارزیاب داخلی سنجیده می‌شود.
-2. k RB حذف می‌شود.
-3. جفت‌ها به ترتیب تطبیق یکی‌یکی امتحان می‌شوند. هر جفت فقط اگر نسبت به حالت جاری (که هزینهٔ طیف را پرداخته) بهتر باشد می‌ماند.
-4. نتیجهٔ نهایی با S مقایسه می‌شود و اگر بهتر نبود، به S برمی‌گردد و هیچ RBی حذف نمی‌شود.
+1. The starting state S is scored with the internal evaluator.
+2. k RBs are removed.
+3. Pairs are tried one by one in matching order. Each pair stays only if it is better than the current state (which has paid the spectrum cost).
+4. The final result is compared with S and, if it is not better, it returns to S and no RB is removed.
 
-پس بدتر نشدن از S با ساخت برقرار است و روی هر برش assert می‌شود.
+So not being worse than S holds by construction and is asserted on every frame.
 
-### اجراها
+### Runs
 
-- شروع از M0 با LP گسترش‌یافته و شروع از M5_B30 با همان حل‌کننده‌ای که M5 برگردانده (M2 گسترش‌یافته یا LP).
-- `LS + E_erg` (اصلی) و `fresh + E_auth` (مرجع).
-- جدول: R × k × قاعدهٔ حذف. برای `random` میانگین ۵ بذر در هر برش.
-- گزارش: تعداد جفت فعال، تغییر انرژی، و جملهٔ تعیین‌کنندهٔ تأخیر خودروهای شکست‌خورده (محلی، V2I، UAV، V2V).
+- Start from M0 with the extended LP and start from M5_B30 with the same solver that M5 returned (extended M2 or LP).
+- `LS + E_erg` (main) and `fresh + E_auth` (reference).
+- Table: R × k × removal rule. For `random`, the mean of 5 seeds in each frame.
+- Report: number of active pairs, energy change, and the term that determines the delay of the failed vehicles (local, V2I, UAV, V2V).
 
-### فرضیه‌ها (سلول R=150، k=2، random)
+### Hypotheses (cell R=150, k=2, random)
 
-Holm روی H-B1 و H-B2، یک‌طرفه. قاعدهٔ تأیید و رد مثل H-A1.
+Holm over H-B1 and H-B2, one-sided. The confirm and reject rule is as for H-A1.
 
-- **H-B1:** M0+V2V > M0 زیر LS و E_erg.
-- **H-B2:** M5_B30+V2V > M5_B30 زیر LS و E_erg. نسبت سود روی M5 به سود روی M0 هم گزارش می‌شود.
-- **H-B3:** `G_LS ≥ 0.7·G_fresh` با G_LS سود موفقیت M0+V2V زیر LS و E_erg، و G_fresh سود آن زیر fresh و E_auth. بوت‌استرپ روی `G_LS − 0.7·G_fresh`.
-  - تأیید: کران پایین یک‌طرفهٔ ۹۵٪ > 0.
-  - رد: کران بالای یک‌طرفهٔ ۹۵٪ < 0.
-  - در غیر این صورت، یا اگر G_fresh ≤ 0 باشد: نامشخص.
+- **H-B1:** M0+V2V > M0 under LS and E_erg.
+- **H-B2:** M5_B30+V2V > M5_B30 under LS and E_erg. The ratio of the gain on M5 to the gain on M0 is also reported.
+- **H-B3:** `G_LS ≥ 0.7·G_fresh`, with G_LS the success gain of M0+V2V under LS and E_erg, and G_fresh its gain under fresh and E_auth. Bootstrap on `G_LS − 0.7·G_fresh`.
+  - Confirmed: one-sided 95% lower bound > 0.
+  - Rejected: one-sided 95% upper bound < 0.
+  - Otherwise, or if G_fresh ≤ 0: inconclusive.
 
-**نکته:** چون V2V راستی‌آزمایی می‌شود، H-B1 و H-B2 تا حدی با ساخت به نفع فرضیه‌اند. پس بزرگی اثر و آستانهٔ ۰٫۵ واحد درصد مهم‌تر از p است.
+**Note:** because V2V is verified, H-B1 and H-B2 are partly in favour of the hypothesis by construction. So the size of the effect and the 0.5 pp threshold matter more than p.
 
-## بخش ج: زمان واقعی
+## Part C: real time
 
-- **اندازه‌گیری:** یک پردازش تک‌نخی بدون کار موازی، روی ۲۵ برش (برش‌های ۰، ۴، ۸، ۱۲، ۱۶ هر بار). اجرای کامل تک‌پردازشی چند ساعت طول می‌کشد، پس این نمونه پیشاپیش انتخاب شده است. زمان اصلی از این اجرا می‌آید. زمان اجرای موازی فقط کنترلی است.
-- **انتخاب روش بهینه‌سازی:** بیشترین موفقیت زیر LS و E_erg در بخش‌های الف و ب، بدون کنترل‌های C1 و C2. در تساوی، روش سریع‌تر.
-- **نسخهٔ بهینه:** LP با شروع گرم در صورت امکان در HiGHS، ارزیاب برداری، توقف زودهنگام وقتی دوری چیزی نپذیرد.
-- **هدف:** حداکثر ۱ ثانیه در هر برش. میانه و صدک ۹۵ روی همهٔ ۱۰۰ برش گزارش می‌شود و موفقیت و J با نسخهٔ اصلی مقایسه می‌شود. اختلاف توضیح داده می‌شود.
+- **Measurement:** a single-threaded process without parallel work, on 25 frames (frames 0, 4, 8, 12, 16 of each load). A full single-process run takes several hours, so this sample is chosen in advance. The main time comes from this run. The time of the parallel run is only a control.
+- **Choice of the method to optimize:** the highest success under LS and E_erg in Parts A and B, without the C1 and C2 controls. On ties, the faster method.
+- **Optimized version:** LP with a warm start where possible in HiGHS, vectorized evaluator, early stop when a round accepts nothing.
+- **Target:** at most 1 s per frame. The median and the 95th percentile over all 100 frames are reported and success and J are compared with the original version. The difference is explained.
 
-## آمار
+## Statistics
 
-جفتی و برش‌به‌برش، بوت‌استرپ بلوکی دایره‌ای با بلوک ۵ و ۱۰٬۰۰۰ تکرار و نمونه‌گیری درون هر بار، Wilcoxon، Holm. برای هر بار و برای همه. آزمون‌های توصیفی هر روش در برابر M0 و M1 در خانواده‌های جدا (معیار، مرجع، ارزیاب و تصمیم، دامنه) قرار می‌گیرند. فقط فرضیه‌های بالا تأییدی‌اند.
+Paired and frame by frame, circular block bootstrap with block 5 and 10,000 resamples and resampling within each load, Wilcoxon, Holm. Per load and overall. The descriptive tests of each method against M0 and M1 are placed in separate families (metric, reference, evaluator and decision, scope). Only the hypotheses above are confirmatory.
 
-توابع آمار از `step2_stats.py` قابل import نیستند، چون آن فایل هنگام import کل اسکریپت را اجرا می‌کند و خروجی‌ها را بازنویسی می‌کند. پس همان تعریف‌ها در `step3_stats.py` تکرار می‌شوند. روش‌ها و ارزیاب از `step2_run.py` import می‌شوند.
+The statistics functions cannot be imported from `step2_stats.py`, because that file runs the whole script when imported and rewrites the outputs. So the same definitions are repeated in `step3_stats.py`. The methods and the evaluator are imported from `step2_run.py`.

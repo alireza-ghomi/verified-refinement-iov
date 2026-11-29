@@ -1,6 +1,6 @@
-# جدول‌های مقاله (از داده‌های برش‌به‌برش ذخیره‌شده دوباره حساب شده‌اند)
+# Paper tables (recomputed from the stored per-frame data)
 
-| id | روش | مرجع | ارزیاب | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm) | قبلی | تغییر > ۰٫۱ |
+| id | Method | Reference | Evaluator | Data | n | Difference (pp) | 95% CI | p (Holm) | Previous | Change > 0.1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | s2_M1 | M1 | M0 | E_auth (fresh) | authors | 100 | -0.88 | [-1.39, -0.35] | 0.0053 | -0.88 |  |
 | s2_M5100 | M5_B100 | M0 | E_auth (fresh) | authors | 100 | +3.27 | [+2.82, +3.71] | 8.2e-13 | +3.27 |  |
@@ -41,9 +41,9 @@
 | s5_E_O3_B25 | O3_B25 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +5.09 | [+4.78, +5.40] | 0.0029 |  |  |
 | s5_E_O3_eps0 | O3_eps0 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +1.70 | [+1.52, +1.89] | 0.0029 |  |  |
 
-## حساسیت ω3 = 20 (ارزیاب مستقل، بخش A مرحلهٔ ۵؛ موفقیت تغییر نمی‌کند)
+## ω3 = 20 sensitivity (independent evaluator, step 5 Part A; success does not change)
 
-| روش | J (ω3=5) | رتبه | J (ω3=20) | رتبه |
+| Method | J (ω3=5) | Rank | J (ω3=20) | Rank |
 |---|---|---|---|---|
 | M5O3_B30 | 29.92 | 1 | 34.83 | 1 |
 | M5O3e_B30_off200 | 30.17 | 2 | 35.67 | 2 |
@@ -58,9 +58,9 @@
 | O3_B25 | 32.38 | 11 | 41.26 | 11 |
 | O0 | 35.70 | 12 | 50.46 | 12 |
 
-## مرحلهٔ ۵b — LLM واقعی (مدل: qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) — not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026))
+## Step 5b — real LLM (model: qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) — not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026))
 
-| id | مقایسه | ارزیاب | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm برای D1/D2) | رأی |
+| id | Comparison | Evaluator | n | Difference (pp) | 95% CI | p (Holm for D1/D2) | Verdict |
 |---|---|---|---|---|---|---|---|
 | s5b_D1_K20000 | D1 | K20000 (LS) | 100 | +0.05 | [-0.18, +0.28] | 0.0026 | confirmed |
 | s5b_D2_K20000 | D2 | K20000 (LS) | 100 | +0.20 | [-0.09, +0.49] | 0.17 | inconclusive |
@@ -75,9 +75,9 @@
 | s5b_L0-O0_E_erg | L0-O0 | E_erg (LS) | 100 | -0.69 | [-1.12, -0.25] |  |  |
 | s5b_L1-O0_E_erg | L1-O0 | E_erg (LS) | 100 | +4.28 | [+3.82, +4.72] |  |  |
 
-## مرحلهٔ ۶
+## Step 6
 
-| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |
+| id | Comparison | Data | n | Difference (pp) | 95% CI | Holm | Verdict |
 |---|---|---|---|---|---|---|---|
 | s6_6A1 | 6A1 | authors | 100 | +3.89 | [+3.51, +4.29] | 2.7e-16 | confirmed |
 | s6_6A2 | 6A2 | authors | 100 | +29.10 | [+28.04, +30.14] | 5.8e-18 | confirmed |
@@ -103,9 +103,9 @@
 | s6_sim_M5p_M5 | M5p_M5 | simulator, 10 seeds | 10 | +1.14 | [+0.84, +1.44] |  |  |
 | s6_sim_A3 | A3 | simulator, 10 seeds | 10 | +10.06 | [+9.58, +10.54] | 0.0029 |  |
 
-## مرحلهٔ ۶b
+## Step 6b
 
-| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |
+| id | Comparison | Data | n | Difference (pp) | 95% CI | Holm | Verdict |
 |---|---|---|---|---|---|---|---|
 | s6b_6bA | 6bA | authors | 100 | +3.86 | [+3.48, +4.28] | 1.6e-15 | confirmed |
 | s6b_6bB | 6bB | authors | 100 | -1.61 | [-1.97, -1.27] | 1 | rejected |
@@ -124,9 +124,9 @@
 | s6b_sim_6bC | 6bC | simulator, 10 seeds | 10 | +5.56 | [+5.25, +5.87] | 0.0039 |  |
 | s6b_sim_6bD | 6bD | simulator, 10 seeds | 10 | -1.69 | [-2.01, -1.38] | 1 |  |
 
-## مرحلهٔ ۶c — سه تکرار L0 و L1 (همان ۱۰۰ برش نویسندگان، هر سه تکرار کامل روی ۱۰۰ برش)
+## Step 6c — three repeats of L0 and L1 (the same 100 authors' frames, all three repeats complete on 100 frames)
 
-| id | مقایسه | ارزیاب | بخش | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (دوطرفه، توصیفی) | یادداشت |
+| id | Comparison | Evaluator | Part | n | Difference (pp) | 95% CI | p (two-sided, descriptive) | Note |
 |---|---|---|---|---|---|---|---|---|
 | s6c_L0-O0_rep1_K20000 | L0-O0 | K20000 (LS) | repeat 1 | 100 | -0.60 | [-0.99, -0.19] | 0.02 | repeat 1 = step 5b |
 | s6c_L1-C1_rep1_K20000 | L1-C1 | K20000 (LS) | repeat 1 | 100 | +0.05 | [-0.18, +0.27] | 0.45 | repeat 1 = step 5b |
@@ -145,18 +145,18 @@
 | s6c_L0-O0_pooled_E_erg | L0-O0 | E_erg (LS) | pooled 3 repeats | 100 | -0.78 | [-1.20, -0.34] | 0.00089 | all 100 frames available in all 3 repeats |
 | s6c_L1-C1_pooled_E_erg | L1-C1 | E_erg (LS) | pooled 3 repeats | 100 | +0.13 | [+0.00, +0.28] | 0.055 | all 100 frames available in all 3 repeats |
 
-## مرحلهٔ ۷ — جست‌وجوی ساختاریافته در برابر عمومی (ارزیاب، قاعدهٔ پذیرش، شروع از O0 و بودجهٔ ۲۰۰ یکسان)
+## Step 7 — structured versus generic search (same evaluator, acceptance rule, start from O0 and budget of 200)
 
-SA روی بذرهای آموزشی ۱۰۰ تا ۱۰۷ تنظیم شد: T0=0.1، نسبت=0.1، روی 800 شیار. ارزیاب تیتر K20000 با تصمیم ثابت. ۵ تکرار برای روش‌های تصادفی.
+SA was tuned on the training seeds 100 to 107: T0=0.1, ratio=0.1, on 800 slots. Headline evaluator K20000 with a fixed decision. 5 repeats for the stochastic methods.
 
-| روش | برش‌ها: موفقیت٪ | J | شبیه‌ساز: موفقیت٪ | J | زمان میانه/صدک۹۵ (برش‌ها) |
+| Method | Frames: success % | J | Simulator: success % | J | Median/95th percentile time (frames) |
 |---|---|---|---|---|---|
 | O0 | 90.65 | 35.70 | 80.24 | 42.56 | 0.011 / 0.013 |
 | R-off | 94.47 | 31.90 | 86.51 | 35.66 | 0.077 / 0.087 |
 | SA | 94.44 | 32.34 | 86.62 | 36.03 | 0.079 / 0.089 |
 | O3-from-O0 | 94.77 | 31.07 | 88.51 | 30.92 | 0.083 / 0.089 |
 
-| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm برای H-7A..E) | رأی |
+| id | Comparison | Data | n | Difference (pp) | 95% CI | p (Holm for H-7A..E) | Verdict |
 |---|---|---|---|---|---|---|---|
 | s7_7A_auth | R-off > O0 | authors | 100 | +3.83 | [+3.29, +4.41] | 6.5e-17 | confirmed |
 | s7_7B_auth | SA > O0 | authors | 100 | +3.79 | [+3.25, +4.36] | 8.1e-17 | confirmed |
@@ -177,22 +177,22 @@ SA روی بذرهای آموزشی ۱۰۰ تا ۱۰۷ تنظیم شد: T0=0.1،
 | s7_O3-from-O0-R-off_sim | O3-from-O0 - R-off | simulator, 10 seeds | 10 | +2.00 | [+1.77, +2.24] |  | descriptive |
 | s7_O3-from-O0-SA_sim | O3-from-O0 - SA | simulator, 10 seeds | 10 | +1.89 | [+1.68, +2.11] |  | descriptive |
 
-### موفقیت به تفکیک بار (K20000)
+### Success by load (K20000)
 
-| داده | روش | L30 | L35 | L40 | L45 | L50 |
+| Data | Method | L30 | L35 | L40 | L45 | L50 |
 |---|---|---|---|---|---|---|
-| برش‌ها | O0 | 97.17 | 94.84 | 92.13 | 87.41 | 81.68 |
-| برش‌ها | R-off | 99.10 | 98.47 | 96.12 | 91.83 | 86.84 |
-| برش‌ها | SA | 99.18 | 98.42 | 96.14 | 91.81 | 86.63 |
-| برش‌ها | O3-from-O0 | 99.19 | 97.94 | 95.96 | 92.92 | 87.81 |
-| شبیه‌ساز | O0 | 94.57 | 90.61 | 85.38 | 71.03 | 59.63 |
-| شبیه‌ساز | R-off | 97.31 | 93.72 | 89.79 | 80.41 | 71.29 |
-| شبیه‌ساز | SA | 97.28 | 93.65 | 89.67 | 80.71 | 71.78 |
-| شبیه‌ساز | O3-from-O0 | 97.45 | 94.13 | 90.72 | 84.68 | 75.57 |
+| Frames | O0 | 97.17 | 94.84 | 92.13 | 87.41 | 81.68 |
+| Frames | R-off | 99.10 | 98.47 | 96.12 | 91.83 | 86.84 |
+| Frames | SA | 99.18 | 98.42 | 96.14 | 91.81 | 86.63 |
+| Frames | O3-from-O0 | 99.19 | 97.94 | 95.96 | 92.92 | 87.81 |
+| Simulator | O0 | 94.57 | 90.61 | 85.38 | 71.03 | 59.63 |
+| Simulator | R-off | 97.31 | 93.72 | 89.79 | 80.41 | 71.29 |
+| Simulator | SA | 97.28 | 93.65 | 89.67 | 80.71 | 71.78 |
+| Simulator | O3-from-O0 | 97.45 | 94.13 | 90.72 | 84.68 | 75.57 |
 
-### حساسیت اندازهٔ بلوک بوت‌استرپ (برش‌ها، فقط روی همین ردیف‌ها)
+### Sensitivity to the bootstrap block size (frames, on these rows only)
 
-| بلوک | R-off − O0 | SA − O0 | O3 − R-off |
+| Block | R-off − O0 | SA − O0 | O3 − R-off |
 |---|---|---|---|
 | 3 | +3.83 [+3.33, +4.34] | +3.79 [+3.27, +4.29] | +0.29 [-0.20, +0.83] |
 | 5 | +3.83 [+3.29, +4.41] | +3.79 [+3.25, +4.36] | +0.29 [-0.28, +0.88] |

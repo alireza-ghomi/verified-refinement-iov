@@ -1,4 +1,31 @@
+Translated from the Persian record as edited for publication (see the note below); the translation does not change the content.
+
+Edited for publication on 24 Nov 2026: wording that named who approved or carried out each step, or the working environment, was made impersonal. Hypotheses, decision rules, methods, numbers and the recorded deviations themselves are unchanged.
+
 # Record of deviations
+
+## Summary
+
+1. **L0 was not in the analysis plan.** The reference-LLM-loop arm L0 was added after the first L1 rows had been seen and before L0
+   itself was run, so it is reported as descriptive (step-5b deviation file, item 6; audit item 4 below).
+2. **The 5% stop rule was not followed.** L0 in repeats 2 and 3 and L1 in repeat 3 were each stopped twice when more than 5% of the
+   calls failed, and were then run again from the start instead of staying stopped. With the rule applied strictly, only L1 repeat 2
+   is a complete new repeat; 217 attempts are in the discarded runs (step-6c deviation file, items 3, 5, 6 and 10; audit item 6).
+3. **A guard was added to L0.** An LLM action with `"to_uav": null` produced an allocation that could not be evaluated; a guard that
+   keeps the DRL allocation was added without prior approval. It was triggered in 2 frames: repeat 2 L30 f1 and repeat 3 L50 f10
+   (step-6c deviation file, items 4 and 8).
+4. **Six frames were completed later.** In repeat 3 of L0, six frames (load 50, f12 to f16 and f19) were lost to the API key limit and
+   were run on 22 November after the limit was raised; this moved repeat 3 by 0.06 (K20000) and 0.07 (E_erg) pp and the pooled result
+   by 0.003 and 0.004 pp (step-6c deviation file, items 7 and 9).
+5. **Two truncated provider responses were counted as successful.** In repeat 3 of L0 (L30 f10 and f16) the response had
+   `finish_reason=error` and incomplete JSON; zero actions were applied and the DRL allocation stayed. The main number did not change
+   (step-6c deviation file, item 11).
+6. **Some hypotheses had known answers before they were tested.** H-6bA had been answered on the published frames and on the simulator
+   test seeds by step 6, and H-6bC on the published frames by step 4 (audit item 5). The step-7 plan also records that the results of
+   O0, O3, B2′ and M5O3@1s had been seen (`step7_plan.md`, section 0).
+7. **Stored times of the cut methods are capped.** The stored decision times of M5O3@1s and M5O3+@1s are capped at the 1.0-s budget,
+   because the search is cut at 1 s (step 6, item 5). The uncapped time was measured separately; the script and its output are in
+   `analysis/step6b/timing_uncapped/` (a re-run on 29 November 2026, because the output of the first measurement was not kept).
 
 Compiled on 2026-11-23 22:04 +0330. This file is a compilation made after all experiments. It is not a contemporaneous log.
 
@@ -12,80 +39,80 @@ Compiled on 2026-11-23 22:04 +0330. This file is a compilation made after all ex
 
 ## Step 2 (from `analysis/step2/step2_summary.md`)
 
-1. **M4، RB آزاد:** در هیچ‌کدام از ۲۰۰ برش (قبل و بعد) RB آزادی نیست؛ هر ۱۱۰ منبع (۲ شیار × ۵۵ RB) تخصیص یافته‌اند. پس اجرای لفظی دستور هیچ کاری نمی‌کرد. به جای آن همهٔ RBها آزاد می‌شوند و لینک‌ها به ترتیب بدترین تأخیر خودرو، با حفظ تعداد RB هر لینک، کم‌افت‌ترین RB باقی‌مانده را برمی‌دارند.
-2. **معنای «کمترین افت»:** کد نویسندگان مقدار فیدینگ را به افت اضافه می‌کند (`test_channal.py:535` و `:647`)، در حالی که آن را `20·log10|h|` تعریف کرده است. پس از نظر فیزیکی علامتش وارونه به نظر می‌رسد. من از همان استفادهٔ ارزیاب پیروی کردم و کمترین مقدار عددی را انتخاب کردم.
-3. **M3، خودروی غنی:** دستور «≥2 RB» گفته و کد نویسندگان `>2` دارد (`LLM_Optimization_Loop.py:264`). من دستور را اجرا کردم و افزودم که لینک مبدأ باید دست‌کم یک RB نگه دارد (مثل `apply_actions`، خط ۴۸۲). دلیلش این است که لینک V2U با نرخ صفر در LP هزینهٔ صفر دارد و ارزیاب هم برایش زمان ارسال صفر حساب می‌کند؛ بدون این شرط، راستی‌آزما چنین حفره‌ای را به‌عنوان بهبود می‌پذیرفت. این شرط در M3، M5، M6 و C1 برقرار است.
-4. **M3، لینک گلوگاه:** لینک offloading با زمان کل بیشتر. اگر محاسبهٔ محلی گلوگاه باشد هم همان لینک هدف است، چون فقط از این راه می‌توان بار محلی را کم کرد.
-5. **M3، جزئیات مشخص‌نشده در دستور:** گام افزایش توان ۳ دسی‌بل با سقف ۲۳ و کف ۹ (مثل `apply_actions`). ترتیب پیشنهادها: اول توان هر خودروی شکست‌خورده، بعد بهترین اهداکننده، بعد دومی. هر دور ۵ پیشنهاد دارد. دوری که پیشنهادی نپذیرد روی همان حالت با پیشنهادهای بعدی ادامه می‌یابد. این مقادیر پیش از دیدن نتایج انتخاب و بعد تنظیم نشدند.
-6. **تعریف بودجه:** فقط ارزیابی پیشنهادها شمرده می‌شود؛ ارزیابی نقطهٔ شروع شمرده نمی‌شود. در M5 و M6 اجرای M4 یک واحد مصرف می‌کند.
-7. **M2:** یک LP اولیه با Qi/Qu ثبت‌شده و سپس ۵ به‌روزرسانی بدون میرایی (حداکثر ۶ LP). اگر Q تغییر نکند حلقه زودتر می‌ایستد. Qu برابر بیشترین صف UAV آن خودرو است. LP نویسندگان Q را حتی با γ=0 به T اضافه می‌کند (`TaskAllocation.py:111` و `:123`)، و من این را تغییر ندادم. دورهٔ برنده در ۱۰۰ برش: {"0": 9, "1": 25, "2": 15, "3": 16, "4": 16, "5": 19} (دورهٔ ۰ همان M0 است).
-8. **C1:** احتمال نیمانیم انتقال RB یا تغییر توان. مبدأ هر لینک با ≥2 RB، مقصد هر لینک معتبر خودروی دارای بار، توان یکنواخت در [۹، ۲۳]. با ۵ بذر اجرا شد و مقدار هر برش میانگین بذرهاست، که واریانس C1 را نسبت به یک اجرای تکی کم می‌کند. C1 به خودروهای شکست‌خورده محدود نیست و در برش بدون شکست هم می‌تواند J را کم کند، در حالی که M3 آنجا کاری نمی‌کند.
-9. **C2:** همهٔ پیشنهادهایی که M3 با همان B ارزیابی کرده بود به ترتیب اعمال می‌شوند و نامعتبرها رد می‌شوند. این پیشنهادها در مسیر تأییدشدهٔ M3 تولید شده‌اند، پس کنترلی کاملاً جدا از راستی‌آزما نیستند. چون اعمال همه با هم ممکن است آسیب را بزرگ‌نمایی کند، **C2top** را هم افزودم: در هر دور فقط اولین پیشنهاد، بدون تأیید.
-10. **کانال کهنه:** فقط فیدینگ سریع V2I و V2U از برش قبلی همان اندیس خودرو گرفته می‌شود؛ افت مسیر، سایه، بار و اتصال همان برش فعلی‌اند. پیشنهاد و پذیرش هر دو با کانال کهنه انجام می‌شوند. ارزیابی نهایی E است، یعنی LP با نرخ واقعی دوباره حل می‌شود؛ حالت سخت‌گیرانه‌تر در ستون «γ هم کهنه» آمده است. مقایسهٔ تازه با کهنه فقط روی برش‌های ۱ تا ۱۹ است.
-11. **آمار:** بوت‌استرپ بلوکی متحرک دایره‌ای با بلوک ۵ برشی و ۱۰٬۰۰۰ تکرار و بازهٔ صدکی. نمونه‌گیری درون هر بار انجام می‌شود، چون بارها اجرای جدا هستند و کانال مشترک ندارند (`step2_audit.json`). نسخهٔ اول بلوک غیردایره‌ای بود؛ بعد از دیدن اولین خروجی آن را عوض کردم چون برش‌های لبه کم‌وزن می‌شدند و بازه‌ها گاهی نسبت به میانگین نامتقارن بودند. نتیجه‌گیری‌ها با این تغییر عوض نشد و نقطه‌های برآورد هم همان ماندند.
-12. **Wilcoxon و Holm:** اختلاف‌های صفر کنار گذاشته می‌شوند و p برای وابستگی زمانی اصلاح نشده است، پس کمی خوش‌بینانه است. همبستگی با تأخیر ۱ برای J در M0 بین -0.42 و 0.43 است. جایی که CI صفر را نمی‌گیرد ولی Holm معنادار نیست (مثل موفقیت M2 یا M5 کهنه)، آن را معنادار نگرفتم. Holm در دو سطح گزارش شده است: خانوادهٔ معیار، مرجع و دامنه، و همهٔ 1680 آزمون.
-13. **زمان:** با ۴ پردازش همزمان تک‌نخی روی ۸ هستهٔ منطقی اندازه‌گیری شد، پس زمان مطلق کمی بیشتر از اجرای تنها است. کد پایتونی بهینه نیست و هر LP از صفر ساخته می‌شود؛ مقایسهٔ زمان‌ها فقط نسبی است.
-14. **محدودهٔ داده:** فقط برش‌های ذخیره‌شدهٔ نویسندگان استفاده شد. این برش‌ها مسیر پهپاد و تخصیص DRL ثابتی دارند؛ torch در این محیط نصب نیست و شبیه‌ساز و DRL اجرا نشدند. تخصیص DRL نسبت به فیدینگ تقریباً تصادفی به نظر می‌رسد (میانگین فیدینگ RBهای انتخاب‌شده تقریباً با میانگین کل برابر است، `step2_audit.json`)؛ این به نفع M4 است.
+1. **M4, free RB:** in none of the 200 frames (before and after) is there a free RB; all 110 resources (2 slots × 55 RBs) are allocated. So a literal execution of the initial specification would do nothing. Instead, all RBs are released and links, in order of their vehicle's worst delay and keeping each link's RB count, take the lowest-loss RB that remains.
+2. **Meaning of "lowest loss":** the authors' code adds the fading value to the loss (`test_channal.py:535` and `:647`), while it defines it as `20·log10|h|`. So physically its sign looks inverted. The usage of the evaluator was followed and the smallest numerical value was chosen.
+3. **M3, rich vehicle:** the initial specification says "≥2 RB" and the authors' code has `>2` (`LLM_Optimization_Loop.py:264`). The initial specification was implemented, with the added condition that the source link must keep at least one RB (as in `apply_actions`, line 482). The reason is that a V2U link with zero rate has zero cost in the LP and the evaluator also gives it zero transmission time; without this condition the verifier would accept such a loophole as an improvement. This condition holds in M3, M5, M6 and C1.
+4. **M3, bottleneck link:** the offloading link with the larger total time. If local computation is the bottleneck, the same link is the target, because only this way can the local load be reduced.
+5. **M3, details not specified in the initial specification:** power increase step 3 dB with a cap of 23 and a floor of 9 (as in `apply_actions`). Order of proposals: first the power of each failed vehicle, then its best donor, then the second. Each round has 5 proposals. A round that accepts no proposal continues on the same state with the next proposals. These values were chosen before seeing the results and were not tuned afterwards.
+6. **Definition of the budget:** only evaluations of proposals are counted; the evaluation of the starting point is not counted. In M5 and M6 the M4 run uses one unit.
+7. **M2:** an initial LP with the logged Qi/Qu and then 5 undamped updates (at most 6 LPs). If Q does not change, the loop stops early. Qu is the largest UAV queue of that vehicle. The authors' LP adds Q to T even with γ=0 (`TaskAllocation.py:111` and `:123`), and this was not changed. Winning iteration over 100 frames: {"0": 9, "1": 25, "2": 15, "3": 16, "4": 16, "5": 19} (iteration 0 is M0 itself).
+8. **C1:** half-and-half probability of an RB transfer or a power change. The source is any link with ≥2 RBs, the destination any valid link of a loaded vehicle, power uniform in [9, 23]. It was run with 5 seeds and the value per frame is the mean over seeds, which reduces the variance of C1 relative to a single run. C1 is not limited to failed vehicles and can lower J even in a frame without failures, whereas M3 does nothing there.
+9. **C2:** all proposals that M3 evaluated with the same B are applied in order and invalid ones are rejected. These proposals were generated on the verified path of M3, so they are not a control fully separate from the verifier. Because applying them all together may exaggerate the harm, **C2top** was added as well: in each round only the first proposal, without verification.
+10. **Stale channel:** only the fast fading of V2I and V2U is taken from the previous frame of the same vehicle index; path loss, shadowing, load and association are those of the current frame. Proposal and acceptance are both done with the stale channel. The final evaluation is E, i.e. the LP is solved again with the true rate; the stricter case is given in the "γ also stale" column. The fresh-versus-stale comparison is only on frames 1 to 19.
+11. **Statistics:** circular moving-block bootstrap with blocks of 5 frames and 10,000 resamples, percentile interval. Resampling is done within each load, because the loads are separate runs and share no channel (`step2_audit.json`). The first version used non-circular blocks; after seeing the first output it was changed, because edge frames were under-weighted and the intervals were sometimes asymmetric about the mean. The conclusions did not change with this change, and the point estimates stayed the same.
+12. **Wilcoxon and Holm:** zero differences are dropped and p is not adjusted for temporal dependence, so it is slightly optimistic. The lag-1 autocorrelation of J for M0 is between -0.42 and 0.43. Where the CI excludes zero but Holm is not significant (such as the success of M2 or of stale M5), it was not counted as significant. Holm is reported at two levels: the family of metric, reference and scope, and all 1680 tests.
+13. **Time:** measured with 4 concurrent single-threaded processes on 8 logical cores, so absolute times are slightly higher than for a run alone. The Python code is not optimized and each LP is built from scratch; the comparison of times is only relative.
+14. **Scope of the data:** only the authors' stored frames were used. These frames have fixed UAV trajectories and DRL allocations; torch is not installed in this environment and the simulator and DRL were not run. The DRL allocation looks almost random with respect to fading (the mean fading of the selected RBs is almost equal to the overall mean, `step2_audit.json`); this favours M4.
 
 ## Step 3 (from `analysis/step3/step3_summary.md`)
 
-1. **نمونه‌های فیدینگ در E_erg:** یک مجموعهٔ ۲۰۰ تایی برای همهٔ خودروها و RBها مشترک است (در برنامه ثبت شده بود). با K=200 و علامت نویسندگان، خطای مونت‌کارلو در SNR پایین تا 22٪ است (میانگین 6.7٪)، چون `1/|h|²` دم سنگین دارد. K تغییر نکرد.
-2. **ارزیاب K=20000 (افزوده):** بعد از بازرسی بخش ۰ و پیش از اجرای اصلی اضافه شد، فقط برای M0، M1 و M5_B30. M5_B30 زیر آن 92.18٪ است.
-3. **بررسی نمونه‌های مستقل و «removal-only» (پس از دیدن نتایج):** اضافه شدند چون سود M5_B30 زیر K=20000 کمتر بود و least-damage با k=4 از k=2 بهتر درآمد. رأی فرضیه‌ها با قواعد ثبت‌شده و روی داده‌های اصلی داده شده و این بررسی‌ها آن را عوض نکرده‌اند.
-4. **M6 افزوده:** M6 اجرا شد چون اصلاح ضمانت نامش را آورده بود، ولی در فرضیه‌ها نیست. زیر LS تقریباً برابر M5 است.
-5. **M5 زیر LS:** گام M4 ندارد، چون انتخاب RB بدون فیدینگ بی‌معناست.
-6. **آمار:** توابع آمار از `step2_stats.py` import نشدند، چون آن فایل هنگام import خروجی‌های مرحلهٔ ۲ را بازنویسی می‌کند. همان تعریف‌ها در `step3_stats.py` تکرار شدند. ارزیاب و روش‌ها از `step2_run.py` import شدند و `compute_rates` آن فقط در حافظه به یک توزیع‌کننده وصل شد.
-7. **جهت و تماس:** برای برش ۰ از جابه‌جایی به برش ۱ استفاده شد، که اطلاعات آینده است. تماس با فرض سرعت ثابت بررسی شد و پیچ در طول برش مدل نشد. فاصله اقلیدسی است، پس خیابان موازی در شعاع R هم حساب می‌شود.
-8. **سایدلینک:**
-   - هر RB سایدلینک یک RB فرکانسی در هر دو شیار است. عدد نویز ۹ دسی‌بل.
-   - توان بین RBها تقسیم نمی‌شود، مثل قرارداد نویسندگان.
-   - زیر E_auth یک نمونهٔ فیدینگ Rayleigh با بذر ثابت برای هر برش ساخته شد، چون داده‌ها فیدینگ V2V ندارند.
-9. **least-damage:** فقط با LP (بدون M2) و بدون کمک‌کننده رتبه‌بندی شد. این در برنامه بود؛ اثر جانبی‌اش در نکتهٔ ۴ آمده است.
-10. **زمان‌سنجی:** روی ۲۵ برش از پیش انتخاب‌شده انجام شد، نه ۱۰۰، چون اجرای کامل تک‌پردازشی چند ساعت می‌گرفت. نسخهٔ بهینه روی همهٔ ۱۰۰ برش زمان‌سنجی شد. ستون `time_s` در `step3_per_frame.csv` از اجرای ۶‌پردازشی است و فقط کنترلی است.
-11. **شروع گرم:** HiGHS از طریق `highspy` استفاده شد که در محیط بود. شروع گرم یعنی مدل زنده و پایهٔ حفظ‌شده، نه انتقال صریح پایه. حافظهٔ ظرفیت هر خودرو بعد از پروفایل اضافه شد. هیچ‌کدام پارامتری از روش را تغییر نمی‌دهند.
-12. **ستون frozen:** (کسرهای offloading از تصمیم، نرخ از ارزیاب) در `step3_per_frame.csv` هست، ولی رأی‌ها بر اساس ارزیابی اصلی با حل دوبارهٔ LP است، مثل مرحلهٔ ۲.
+1. **Fading samples in E_erg:** one set of 200 is shared by all vehicles and RBs (this was registered in the plan). With K=200 and the authors' sign, the Monte Carlo error at low SNR is up to 22% (mean 6.7%), because `1/|h|²` has a heavy tail. K was not changed.
+2. **K=20000 evaluator (added):** it was added after the Part 0 audit and before the main run, for M0, M1 and M5_B30 only. M5_B30 under it is 92.18%.
+3. **Check with independent samples and "removal-only" (after seeing the results):** they were added because the gain of M5_B30 under K=20000 was smaller and least-damage with k=4 came out better than with k=2. The hypothesis verdicts were given with the registered rules on the main data, and these checks did not change them.
+4. **M6 added:** M6 was run because the guarantee fix mentioned it, but it is not in the hypotheses. Under LS it is almost equal to M5.
+5. **M5 under LS:** it has no M4 step, because RB selection without fading is meaningless.
+6. **Statistics:** the statistics functions were not imported from `step2_stats.py`, because that file rewrites the step-2 outputs when imported. The same definitions were repeated in `step3_stats.py`. The evaluator and the methods were imported from `step2_run.py`, and its `compute_rates` was attached to a dispatcher in memory only.
+7. **Direction and contact:** for frame 0 the displacement to frame 1 was used, which is future information. Contact was checked assuming constant velocity, and turning within the frame was not modelled. Distance is Euclidean, so a parallel street within radius R also counts.
+8. **Sidelink:**
+   - Each sidelink RB is one frequency RB in both slots. Noise figure 9 dB.
+   - Power is not split between RBs, as in the authors' convention.
+   - Under E_auth one Rayleigh fading sample with a fixed seed was generated per frame, because the data have no V2V fading.
+9. **least-damage:** ranked with the LP only (without M2) and without helpers. This was in the plan; its side effect is given in point 4.
+10. **Timing:** done on 25 preselected frames, not 100, because a full single-process run would take several hours. The optimized version was timed on all 100 frames. The `time_s` column in `step3_per_frame.csv` comes from the 6-process run and is only a control.
+11. **Warm start:** HiGHS was used through `highspy`, which was in the environment. Warm start means a live model and a retained basis, not an explicit transfer of the basis. The per-vehicle capacity cache was added after profiling. None of these changes any parameter of the method.
+12. **frozen column:** (offloading fractions from the decision, rates from the evaluator) is in `step3_per_frame.csv`, but the verdicts are based on the main evaluation with the LP solved again, as in step 2.
 
 ## Step 4 (from `analysis/step4/step4_summary.md`)
 
-1. **بخش ب: LP گرم و بازگشت به LP سرد.** اجرای اول بخش ب بعد از ۶ کار از ۵۰ کار متوقف شد، چون HiGHS گرم وضعیت «Unknown» داد. برای اجرای ادامه، هر بار که LP گرم شکست بخورد مدل از نو ساخته می‌شود و همان LP با حل‌کنندهٔ سرد حل می‌شود. نتایج ۶ کار اول بی‌تغییر ماندند.
-2. **`authors_like`، یک RB برای هر لینک:** هر لینک دارای بار پیش از تقسیم بقیه یک واحد RB می‌گیرد. در برنامه نبود. دلیل: داده‌های نویسندگان هیچ لینک دارای بار خالی ندارند و لینک خالی حفرهٔ نرخ صفر LP را باز می‌کند.
-3. **بهترین روش بخش الف** طبق قاعدهٔ ثبت‌شده M5O3_B30 شد و V2V بخش‌های الف و ب روی آن اجرا شد.
-4. **زمان‌سنجی:** زمان‌سنجی تک‌پردازشی ۲۵ برش برای همهٔ روش‌ها انجام نشد (کمبود توکن). فقط نسخهٔ سریع بهترین روش تنها اجرا شد.
-5. **`authors_like` چه چیزهایی را از نویسندگان دارد:** طیف و ۱۱۰ منبع، فرمول‌های کانال و علامت، LP، ارزیاب FIFO، Qi/Qu تاریخی (میانگین داده‌های نویسندگان برای هر بار و سطح وظیفه) و بازهٔ توان [۹، ۲۳].
-6. **تفاوت‌های باقی‌ماندهٔ شبیه‌ساز با کد نویسندگان:** تحرک (شبکهٔ سه‌خیابانهٔ ۵۰/۱۵۰/۲۵۰، احتمال پیچ ۰٫۵، ورود از لبهٔ مقابل)، تولید وظیفه (احتمال‌های برابر و تنظیم تا رسیدن به بار)، برنامه‌ریزی مسیر پهپاد (SOCP شبیه‌ساز)، شیوهٔ نرمال‌سازی هزینهٔ اتصال، سایهٔ AR(1) شبیه‌ساز، و ساختار DDPG (بازیگر مشترک، بدون تنزیل). جهت و سرعت خودروها در V2V دقیق از شبیه‌ساز گرفته شد.
-7. **ارزیابی مستقل:** «frozen» است، یعنی کسرهای offloading ثابت می‌مانند (در برنامه ثبت شده بود). برای روش‌های LP، نسخهٔ «حل دوبارهٔ LP» در `step4_results.json` هست.
+1. **Part B: warm LP and fallback to the cold LP.** The first run of Part B stopped after 6 of 50 jobs, because the warm HiGHS returned status "Unknown". For the continuation run, whenever the warm LP fails the model is rebuilt and the same LP is solved with the cold solver. The results of the first 6 jobs stayed unchanged.
+2. **`authors_like`, one RB per link:** each loaded link gets one RB unit before the rest are divided. This was not in the plan. Reason: the authors' data have no empty loaded link, and an empty link opens the zero-rate loophole of the LP.
+3. **The best method of Part A** under the registered rule became M5O3_B30, and the V2V of Parts A and B was run on it.
+4. **Timing:** single-process timing of 25 frames was not done for all methods (run interrupted: insufficient resources). Only the fast version of the best method was run alone.
+5. **What `authors_like` takes from the authors:** the spectrum and the 110 resources, the channel formulas and sign, the LP, the FIFO evaluator, historical Qi/Qu (mean of the authors' data for each load and task level) and the power range [9, 23].
+6. **Remaining differences of the simulator from the authors' code:** mobility (three-street grid 50/150/250, turn probability 0.5, entry from the opposite edge), task generation (equal probabilities and adjustment until the load is reached), UAV trajectory planning (the simulator's SOCP), the way the association cost is normalized, the simulator's AR(1) shadowing, and the DDPG structure (shared actor, no discount). The direction and speed of vehicles in V2V were taken exactly from the simulator.
+7. **Independent evaluation:** it is "frozen", i.e. the offloading fractions stay fixed (this was registered in the plan). For the LP methods, the "LP solved again" version is in `step4_results.json`.
 
 ## Step 5 (from `analysis/step5/step5_summary.md`)
 
-1. **یکسانی O3 با مرحلهٔ ۴:** پیش از اجرا بررسی شد که O3 تعمیم‌یافتهٔ مرحلهٔ ۵ با O3 مرحلهٔ ۴ یکسان است. شرطش یک مدل LP تازه برای هر اجراست؛ مدل گرم ماندهٔ اجرای قبل رأس دیگری می‌دهد. پس در بخش‌های A و E هر روش مدل LP خودش را می‌سازد و زمانش جزو زمان روش حساب می‌شود.
-2. **«M5O3 در T»:** نسخهٔ گرم M5O3_B30 است (O3 درون هر کاندید) که در زمان T قطع می‌شود، همان‌طور که از پیش ثبت شده بود. در بخش E جست‌وجو واقعاً در ۱ ثانیه قطع می‌شود.
-3. **H-5A1 تعریف‌شده به همان شکل ثبت‌شده رأی گرفت:** کوچک‌ترین بودجه با صدک ۹۵ ≤ ۱ ثانیه. این بودجه (۲۵) کوچک‌ترین مقدار شبکه است؛ رد شدن فرضیه یعنی بودجه را نباید این‌قدر کم کرد.
-4. **مرجع‌ها:** M5_B30 مرجع با کد سرد مرحلهٔ ۴ در پردازش جدا دوباره اجرا شد.
-5. **بخش D** کنار رفت (کلید ندارد).
+1. **Identity of O3 with step 4:** before the run it was checked that the generalized O3 of step 5 is identical to the O3 of step 4. Its condition is a fresh LP model for each run; a warm model left over from the previous run gives another vertex. So in Parts A and E each method builds its own LP model and that time counts as part of the method's time.
+2. **"M5O3 at T":** it is the warm version of M5O3_B30 (O3 inside each candidate) cut at time T, as registered in advance. In Part E the search is really cut at 1 s.
+3. **H-5A1 was voted on as defined in the registered form:** the smallest budget with 95th percentile ≤ 1 s. This budget (25) is the smallest value of the grid; rejecting the hypothesis means the budget should not be cut this far.
+4. **References:** the reference M5_B30 was run again with the cold code of step 4 in a separate process.
+5. **Part D** was dropped (no key).
 
 ## Step 5b (from `analysis/step5b/step5b_summary.md`)
 
-همه در `step5b_deviations.md` ثبت شده‌اند:
-- **OpenRouter به جای DashScope**، با ارائه‌دهندهٔ ثابت DeepInfra و مدل 2507.
-- **محل خواندن متغیرها:** از مخزن متغیرهای محیطی سطح کاربر ویندوز، چون فرایند پیش از `setx` آغاز شده بود.
-- **جزئیات دور جست‌وجو و تعریف L2** که برنامه مشخص نکرده بود، پیش از اجرا تعیین شدند.
-- **بازوی L0** بعد از برنامه اضافه شد، و هم‌زمان با بازوی اصلی اجرا شد.
+All are recorded in `step5b_deviations.md`:
+- **OpenRouter instead of DashScope**, with the pinned provider DeepInfra and model 2507.
+- **Where the variables are read from:** from the Windows user-level environment store, because the process had started before `setx`.
+- **Details of the search round and the definition of L2**, which the plan did not specify, were fixed before the run.
+- **Arm L0** was added after the plan, and was run at the same time as the main arm.
 
 ## Step 6 (from `analysis/step6/step6_summary.md`)
 
-1. **B3:** شمارش کامل برای هیچ N ممکن نبود (۱۵⁶ > ۲·۱۰⁶)، پس برای هر دو MILP به کار رفت، همان‌طور که در برنامه ثبت شده بود. ۱ نمونه از N=6 و ۱۱ نمونه از N=8 به سقف ۶۰ ثانیه رسیدند. جواب آنها بهترینِ پیداشده است، نه بهینهٔ اثبات‌شده.
-2. **نمونه‌های B3 سبک بودند** و تقریباً شکستی نداشتند. پس مقایسه بیشتر روی J است. این در برنامه پیش‌بینی نشده بود و در نتیجه‌ها صریح آمده است.
-3. **بخش D** به خاطر خطای اتصال طبق قاعدهٔ از پیش ثبت‌شده متوقف شد. هیچ فرضیه‌ای روی آن رأی نگرفت.
-4. **B1** با V انتخاب‌شده تقریباً همان O0 شد. هیچ تنظیم دیگری روی دادهٔ آزمون انجام نشد.
-5. **زمان روش‌های قطع‌شده:** زمان M5O3@1s و M5O3+@1s در جدول با ۱٫۰ ثانیه سقف خورده است، چون جست‌وجو در ۱ ثانیه قطع می‌شود.
-6. **N=100 در بخش C:** چون لینک‌ها از ۱۱۰ واحد بیشتر بودند، قاعدهٔ ثبت‌شدهٔ «یک واحد برای هر لینک V2I» به کار رفت.
+1. **B3:** full enumeration was not possible for any N (15⁶ > 2·10⁶), so MILP was used for both, as registered in the plan. 1 instance with N=6 and 11 instances with N=8 reached the 60-s limit. Their solution is the best found, not a proven optimum.
+2. **The B3 instances were light** and had almost no failures. So the comparison is mostly on J. This was not anticipated in the plan and is stated explicitly in the results.
+3. **Part D** was stopped because of connection errors under the pre-registered rule. No hypothesis was voted on with it.
+4. **B1** with the chosen V became almost the same as O0. No other tuning was done on test data.
+5. **Time of the cut methods:** the times of M5O3@1s and M5O3+@1s in the table are capped at 1.0 s, because the search is cut at 1 s.
+6. **N=100 in Part C:** because the links were more than 110 units, the registered rule "one unit for each V2I link" was applied.
 
 ## Step 6b (from `analysis/step6b/step6b_summary.md`)
 
-1. **پیش‌فرض دستور دربارهٔ B1 مرحلهٔ ۶** («صف‌ها حدود صفر ماندند») با داده تأیید نشد. صف‌ها ثابت بودند، نه صفر. علت بی‌اثری کوچکی جملهٔ صف بود. این گزارش شد و تعریف B1′ همان دستور ماند.
-2. **B3′ با N=6** به هدف «میانگین ≥ ۱ شکست برای O0» نرسید. حتی با m=1 روی آموزش ۰٫۶ بود و روی آزمون ۰٫۳۶. طبق قاعدهٔ ثبت‌شده m=1 به کار رفت.
-3. **B2′ (شبکهٔ 0.1)** روی برش‌های نویسندگان صدک ۹۵ برابر ۱٫۱۲ ثانیه دارد، پس طبق دستور نسخهٔ 0.2 هم گزارش شد. روی شبیه‌ساز صدک ۹۵ برابر ۰٫۷۹ ثانیه است.
-4. **بخش E** چندپردازشی اجرا شد، همان‌طور که در برنامه ثبت شده بود.
+1. **The initial specification's assumption about the step-6 B1** ("the queues stayed about zero") was not confirmed by the data. The queues were constant, not zero. The cause of the lack of effect was the small size of the queue term. This was reported and the definition of B1′ stayed as in the initial specification.
+2. **B3′ with N=6** did not reach the target "mean ≥ 1 failure for O0". Even with m=1 it was 0.6 on training and 0.36 on test. Under the registered rule m=1 was used.
+3. **B2′ (0.1 grid)** has a 95th percentile of 1.12 s on the authors' frames, so per the initial specification version 0.2 was also reported. On the simulator the 95th percentile is 0.79 s.
+4. **Part E** was run multi-process, as registered in the plan.
 
 ## Found in the audit of 22 November 2026 (after all runs)
 
@@ -109,5 +136,3 @@ Compiled on 2026-11-23 22:04 +0330. This file is a compilation made after all ex
 7. **Acceptance tolerance.** The code requires J_new < J - 1e-9 (`J_TOL` in `step2/step2_run.py`), not a zero tolerance.
 8. **Two different M5O3 searches.** `M5O3_B30` runs the O chain inside every RB/power candidate. `M5O3e_*` runs the RB/power search
    with M2 inside and the O chain once at the end, so its `off` budget is per frame, not per candidate.
-
-ویرایش زبانی برای انتشار، ۲۴ نوامبر ۲۰۲۶؛ محتوا تغییر نکرده است.

@@ -1,6 +1,6 @@
-# جدول‌های مقاله (از داده‌های برش‌به‌برش ذخیره‌شده دوباره حساب شده‌اند)
+# Paper tables (recomputed from the stored per-frame data)
 
-| id | روش | مرجع | ارزیاب | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm) | قبلی | تغییر > ۰٫۱ |
+| id | Method | Reference | Evaluator | Data | n | Difference (pp) | 95% CI | p (Holm) | Previous | Change > 0.1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | s2_M1 | M1 | M0 | E_auth (fresh) | authors | 100 | -0.88 | [-1.39, -0.35] | 0.0053 | -0.88 |  |
 | s2_M5100 | M5_B100 | M0 | E_auth (fresh) | authors | 100 | +3.27 | [+2.82, +3.71] | 8.2e-13 | +3.27 |  |
@@ -41,9 +41,9 @@
 | s5_E_O3_B25 | O3_B25 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +5.09 | [+4.78, +5.40] | 0.0029 |  |  |
 | s5_E_O3_eps0 | O3_eps0 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +1.70 | [+1.52, +1.89] | 0.0029 |  |  |
 
-## حساسیت ω3 = 20 (ارزیاب مستقل، بخش A مرحلهٔ ۵؛ موفقیت تغییر نمی‌کند)
+## ω3 = 20 sensitivity (independent evaluator, step 5 Part A; success does not change)
 
-| روش | J (ω3=5) | رتبه | J (ω3=20) | رتبه |
+| Method | J (ω3=5) | Rank | J (ω3=20) | Rank |
 |---|---|---|---|---|
 | M5O3_B30 | 29.92 | 1 | 34.83 | 1 |
 | M5O3e_B30_off200 | 30.17 | 2 | 35.67 | 2 |

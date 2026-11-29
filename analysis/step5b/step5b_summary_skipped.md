@@ -1,29 +1,29 @@
-# خلاصهٔ مرحلهٔ ۵b: پیشنهاددهندهٔ LLM واقعی درون راستی‌آزما
+# Step 5b summary: real LLM proposer inside the verifier
 
-## نتیجه
+## Result
 
-**هیچ‌کدام از دو بازو اجرا نشد. پس هیچ عدد تازه‌ای وجود ندارد و هیچ فرضیه‌ای رأی نگرفت.**
+**Neither of the two arms was run. So there are no new numbers and no hypothesis was voted on.**
 
-| بازو | وضعیت | دلیل |
+| Arm | Status | Reason |
 |---|---|---|
-| D-large (`qwen3-235b-a22b`، DashScope) | کنار رفت | `DASHSCOPE_API_KEY` و `DASHSCOPE_BASE_URL` تعریف نشده‌اند |
-| D-small (`qwen3:4b`، Ollama) | کنار رفت | Ollama نصب نیست: دستور `ollama` وجود ندارد و `localhost:11434` پاسخ نمی‌دهد |
+| D-large (`qwen3-235b-a22b`, DashScope) | dropped | `DASHSCOPE_API_KEY` and `DASHSCOPE_BASE_URL` are not defined |
+| D-small (`qwen3:4b`, Ollama) | dropped | Ollama is not installed: there is no `ollama` command and `localhost:11434` does not respond |
 
-- **فرضیه‌ها:** H-5D1 و H-5D2 «اجرا نشد» هستند، نه تأیید و نه رد. «ارزش افزودهٔ LLM» (L1 − C1 و L1 − M3) با این داده قابل اندازه‌گیری نیست.
-- **فراخوانی‌ها:** صفر فراخوانی LLM و صفر فراخوانی شبکه. پس خطا، توکن و هزینه‌ای هم وجود ندارد.
-- **برنامه:** متن دقیق prompt، تنظیم‌ها، زیرمجموعه، سقف‌ها و فرضیه‌ها پیش از هر کاری در `step5b_plan.md` ثبت شده‌اند. اگر یکی از دو بازو در دسترس شود، همان برنامه بی‌تغییر اجرا می‌شود.
+- **Hypotheses:** H-5D1 and H-5D2 are "not run", neither confirmed nor rejected. The "added value of the LLM" (L1 − C1 and L1 − M3) cannot be measured with these data.
+- **Calls:** zero LLM calls and zero network calls. So there are also no errors, tokens or cost.
+- **Plan:** the exact prompt text, settings, subset, caps and hypotheses were registered in `step5b_plan.md` before anything else. If one of the two arms becomes available, the same plan is run unchanged.
 
-## فایل‌ها
+## Files
 
-- `step5b_results.json`: وضعیت کنار رفتن هر دو بازو.
-- `paper_numbers_v2.json` و `paper_tables_v2.md`: کپی فایل‌های مرحلهٔ ۵، با یک یادداشت دربارهٔ مرحلهٔ ۵b. هیچ عدد تازه‌ای ندارند و فایل‌های مرحلهٔ ۵ دست نخورده‌اند.
-- فایل CSV برش‌به‌برش و لاگ فراخوانی‌ها ساخته نشد، چون هیچ اجرایی انجام نشد.
+- `step5b_results.json`: the dropped status of both arms.
+- `paper_numbers_v2.json` and `paper_tables_v2.md`: copies of the step-5 files, with a note about step 5b. They contain no new numbers and the step-5 files are untouched.
+- The per-frame CSV and the call log were not created, because no run was made.
 
-## بررسی‌ها
+## Checks
 
-- هش ۹۷۲ فایل نویسندگان: ۰ تغییر، ۰ حذف، ۰ افزوده.
-- جست‌وجوی رمز در `analysis/step5b/`: چیزی پیدا نشد.
+- Hashes of the 972 authors' files: 0 changed, 0 removed, 0 added.
+- Secret search in `analysis/step5b/`: nothing found.
 
-## انحراف‌ها
+## Deviations
 
-ندارد. کنار رفتن هر دو بازو همان رفتاری است که برنامه برای این حالت خواسته بود.
+None. Dropping both arms is the behaviour that the plan required for this case.

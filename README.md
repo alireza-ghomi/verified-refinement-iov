@@ -32,6 +32,8 @@ Ji et al. (arXiv:2605.04436) in steps 1 to 7.
 Each step folder holds its run scripts (`stepN_*.py`), its plan and summary, logs and the stored per-frame rows.
 The `*_stats.py` scripts read only the stored rows, so every table can be rebuilt without re-running the methods.
 
+Analysis plans and deviation logs were originally written in Persian and are provided here in English translation.
+
 ## Reproducing the tables
 
 | table | run | statistics |

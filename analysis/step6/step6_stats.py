@@ -227,40 +227,40 @@ for name, rows, keys in (("step6_authors_per_frame.csv", RA, ["load", "frame"]),
             for r in rows:
                 w.writerow([r[k] for k in keys] + [r["method"], r["time_s"]] + [r[ev][k] for ev in ("K20000", "E_erg", "E_auth") for k in ("success_loaded", "J", "energy", "failed")])
 
-# walkthrough (Persian)
+# walkthrough
 wt = json.load(open(HERE / "audit_walkthrough_rows.json", encoding="utf-8"))
-lab = {"local": "غلبهٔ محاسبهٔ محلی", "queue": "غلبهٔ صف", "transmission": "غلبهٔ ارسال"}
-lines = ["# گام‌به‌گام ارزیاب برای سه خودرو", "",
-         f"برش {audit['walkthrough']['frame']} از داده‌های نویسندگان، با تخصیص M0، فیدینگ همان برش (E_auth) و کسرهای offloading از LP نویسندگان. "
-         "همهٔ عددها را `audit_manual.py` حساب کرده است، یک پیاده‌سازی جدا با حلقه‌های ساده. با ارزیاب ما تا 1e-15 یکی‌اند.", "",
-         "**قاعده‌ها:**",
-         "- نرخ هر لینک: `n·180kHz·log2(1+S/N)/2`.",
-         "  - S جمع توان دریافتی روی RBهای لینک است، با توان کامل روی هر RB.",
-         "  - N نویز روی همهٔ آن RBهاست.",
-         "  - تقسیم بر ۲ به خاطر دو شیار است.",
-         "- زمان ارسال = بار ÷ نرخ.",
-         "- **رسیدن** به سرور = پایان ارسال.",
-         "- **شروع** = بیشینهٔ (رسیدن، پایان کار قبلی در صف FIFO).",
-         "- **انتظار** = شروع − رسیدن.",
-         "- **محاسبه** = بار × ۱۰۰۰ چرخه ÷ فرکانس. فرکانس محلی 0.5 GHz، UAV 5 GHz و BS 9 GHz است.",
-         "- **تأخیر** = بیشینهٔ سه شاخه. **مهلت** ۱ ثانیه است.", ""]
+lab = {"local": "local computation dominates", "queue": "queue dominates", "transmission": "transmission dominates"}
+lines = ["# Step-by-step evaluator for three vehicles", "",
+         f"Frame {audit['walkthrough']['frame']} of the authors' data, with the M0 allocation, the fading of the same frame (E_auth) and the offloading fractions from the authors' LP. "
+         "All numbers were computed by `audit_manual.py`, a separate implementation with plain loops. They agree with our evaluator to 1e-15.", "",
+         "**Rules:**",
+         "- Rate of each link: `n·180kHz·log2(1+S/N)/2`.",
+         "  - S is the sum of the received power over the link's RBs, with full power on each RB.",
+         "  - N is the noise over all those RBs.",
+         "  - The division by 2 is because of the two slots.",
+         "- Transmission time = load ÷ rate.",
+         "- **Arrival** at the server = end of transmission.",
+         "- **Start** = max(arrival, end of the previous job in the FIFO queue).",
+         "- **Wait** = start − arrival.",
+         "- **Computation** = load × 1000 cycles ÷ frequency. The local frequency is 0.5 GHz, the UAV 5 GHz and the BS 9 GHz.",
+         "- **Delay** = maximum of the three branches. The **deadline** is 1 s.", ""]
 for k in ("local", "queue", "transmission"):
     x = wt.get(k)
     if not x:
         continue
-    lines += [f"## خودروی {x['veh']} — {lab[k]}", "",
-              f"- **بار:** {x['load_mb']} مگابیت. سهم محلی {x['g_local']:.3f}، سهم BS {x['g_bs']:.3f}، سهم UAV {x['g_uav']:.3f} (UAV شمارهٔ {x['uav']}).",
-              f"- **محلی:** {x['load_mb'] * x['g_local']:.3f} مگابیت × ۱۰۰۰ ÷ 0.5 GHz = **{x['local']:.4f} ثانیه**.",
+    lines += [f"## Vehicle {x['veh']} — {lab[k]}", "",
+              f"- **Load:** {x['load_mb']} Mbit. Local share {x['g_local']:.3f}, BS share {x['g_bs']:.3f}, UAV share {x['g_uav']:.3f} (UAV number {x['uav']}).",
+              f"- **Local:** {x['load_mb'] * x['g_local']:.3f} Mbit × 1000 ÷ 0.5 GHz = **{x['local']:.4f} s**.",
               f"- **BS:**",
-              f"  - {x['rbs_v2i']} RB، نرخ {x['rate_v2i_mbps']:.4f} Mb/s.",
-              f"  - ارسال {x['tx_bs']:.4f} ثانیه. رسیدن {x['arrival_bs']:.4f}، شروع {x['start_bs']:.4f}، انتظار {x['wait_bs']:.4f}.",
-              f"  - محاسبه {x['comp_bs']:.4f} ثانیه. جمع **{x['total_bs']:.4f} ثانیه**.",
+              f"  - {x['rbs_v2i']} RB, rate {x['rate_v2i_mbps']:.4f} Mb/s.",
+              f"  - Transmission {x['tx_bs']:.4f} s. Arrival {x['arrival_bs']:.4f}, start {x['start_bs']:.4f}, wait {x['wait_bs']:.4f}.",
+              f"  - Computation {x['comp_bs']:.4f} s. Total **{x['total_bs']:.4f} s**.",
               f"- **UAV:**",
-              f"  - {x['rbs_v2u']} RB، نرخ {x['rate_v2u_mbps']:.4f} Mb/s.",
-              f"  - ارسال {x['tx_uav']:.4f}، انتظار {x['wait_uav']:.4f}، محاسبه {x['comp_uav']:.4f}. جمع **{x['total_uav']:.4f} ثانیه**.",
-              f"- **تأخیر** = بیشینه = **{x['delay']:.4f} ثانیه**. مهلت ۱ ثانیه: {'رعایت شد' if x['deadline_met'] else '**رعایت نشد**'}.", ""]
-lines.append("همین عددها در `audit_walkthrough.csv` هستند.")
-(HERE / "audit_walkthrough_fa.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+              f"  - {x['rbs_v2u']} RB, rate {x['rate_v2u_mbps']:.4f} Mb/s.",
+              f"  - Transmission {x['tx_uav']:.4f}, wait {x['wait_uav']:.4f}, computation {x['comp_uav']:.4f}. Total **{x['total_uav']:.4f} s**.",
+              f"- **Delay** = maximum = **{x['delay']:.4f} s**. Deadline 1 s: {'met' if x['deadline_met'] else '**not met**'}.", ""]
+lines.append("The same numbers are in `audit_walkthrough.csv`.")
+(HERE / "audit_walkthrough.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 # paper numbers v3
 P = json.load(open(AN / "step5b" / "paper_numbers_v2.json", encoding="utf-8"))
@@ -277,7 +277,7 @@ for k, h in HS.items():
                   mean_diff_pp=h["mean"], ci95=[h["ci_lo"], h["ci_hi"]], p=h["p"], p_holm=h.get("p_holm"), family="step6 sim"))
 json.dump(P, open(HERE / "paper_numbers_v3.json", "w", encoding="utf-8"), indent=1, default=float)
 base = (AN / "step5b" / "paper_tables_v2.md").read_text(encoding="utf-8").rstrip()
-tl = [base, "", "## مرحلهٔ ۶", "", "| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |", "|---|---|---|---|---|---|---|---|"]
+tl = [base, "", "## Step 6", "", "| id | Comparison | Data | n | Difference (pp) | 95% CI | Holm | Verdict |", "|---|---|---|---|---|---|---|---|"]
 for x in P:
     if x["step"] == "step6":
         ph = x.get("p_holm")

@@ -1,14 +1,16 @@
-# انحراف‌های مرحلهٔ ۷
+Translated from the Persian record as edited for publication (see the note below); the translation does not change the content.
 
-برنامهٔ تأییدشده: `step7_plan.md` (تأییدشده ۲۳ نوامبر ۲۰۲۶، نهایی‌شده ساعت ۱۹:۰۳ پیش از هر اجرا).
+Edited for publication on 24 Nov 2026: wording that named who approved or carried out each step was made impersonal. Hypotheses, decision rules, methods, numbers and the recorded deviations themselves are unchanged.
 
-1. **هیچ انحراف ماهوی رخ نداد.** تنظیم SA روی هر ۸۰۰ شیار بذرهای آموزشی ۱۰۰ تا ۱۰۷ انجام شد، پس زیرمجموعه‌گیری بند ۹ لازم نشد. Tabu و ۳۰ بذر طبق تصمیم پروژه اجرا نشدند. حساسیت اندازهٔ بلوک فقط روی همین ردیف‌های ذخیره‌شده حساب شد و اجرای تازه‌ای نداشت.
-2. **جزئیاتی که برنامه مشخص نکرده بود** (پیش از دیدن هر نتیجه‌ای تعیین شدند):
-   - در R-off و SA، قرعه‌ای که حرکت نامعتبر بدهد (سهم مبدأ صفر) یک واحد از بودجهٔ ۲۰۰ را مصرف می‌کند. این سخت‌گیرانه‌تر است و بودجه را برای همهٔ روش‌ها برابر نگه می‌دارد.
-   - انرژی SA برابر `1000×شکست + J` است، ولی خروجی همیشه با قاعدهٔ پذیرش مشترک به‌روز می‌شود، پس ضمانت «بدتر از O0 نشدن» برقرار می‌ماند.
-   - بذر تصادفی: `[load, frame, 700+k]` روی برش‌ها و `[seed, load, slot, 700+k]` روی شبیه‌ساز، با k از ۰ تا ۴.
-3. **O3-from-O0 قطعی است**، پس یک بار اجرا شد و تکرار ندارد. O0 هم همین‌طور.
-4. **اجرا تک‌فرایندی بود** و زمان‌ها واقعی‌اند: تنظیم ۵۷۲ ثانیه، برش‌های منتشرشده ۳۶۸ ثانیه، شبیه‌ساز ۲۹۵۳ ثانیه.
-5. **هیچ API یا شبکه‌ای صدا زده نشد.** هش ۹۷۲ فایل نویسندگان در پایان بدون تغییر بود و جست‌وجوی کلید در `step7/` چیزی پیدا نکرد.
+# Deviations of step 7
 
-ویرایش زبانی برای انتشار، ۲۴ نوامبر ۲۰۲۶؛ محتوا تغییر نکرده است.
+Approved plan: `step7_plan.md` (approved 23 November 2026, finalized at 19:03 before any run).
+
+1. **No substantive deviation occurred.** SA tuning was done on all 800 slots of the training seeds 100 to 107, so the subsetting of item 9 was not needed. Tabu and the 30 seeds were not run, by project decision. The block-size sensitivity was computed only on these stored rows and had no new run.
+2. **Details that the plan did not specify** (fixed before seeing any result):
+   - In R-off and SA, a draw that gives an invalid move (zero source share) uses one unit of the budget of 200. This is stricter and keeps the budget equal for all methods.
+   - The SA energy is `1000×failures + J`, but the output is always updated under the common acceptance rule, so the guarantee of "not becoming worse than O0" holds.
+   - Random seed: `[load, frame, 700+k]` on the frames and `[seed, load, slot, 700+k]` on the simulator, with k from 0 to 4.
+3. **O3-from-O0 is deterministic**, so it was run once and has no repeats. O0 likewise.
+4. **The run was single-process** and the times are real: tuning 572 s, published frames 368 s, simulator 2953 s.
+5. **No API or network was called.** The hashes of the 972 authors' files were unchanged at the end and the key search in `step7/` found nothing.

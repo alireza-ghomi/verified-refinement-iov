@@ -1,79 +1,81 @@
-# برنامهٔ نهایی مرحلهٔ ۷
+Translated from the Persian record as edited for publication (see the note below); the translation does not change the content.
 
-نوشته‌شده: 2026-11-22 23:41 +0330. **تأییدشده: 2026-11-23.** نهایی‌شده: 2026-11-23 19:03 +0330، پیش از هر اجرا.
-این فایل از این پس ثابت است و هر انحراف در `step7_deviations.md` ثبت می‌شود.
+Edited for publication on 24 Nov 2026, after hashing: wording that named who approved or carried out each step was made impersonal. Hypotheses, decision rules, methods, numbers and the recorded deviations themselves are unchanged.
 
-## تصمیم‌ها (23 نوامبر 2026)
-| مورد | تصمیم |
+# Final plan of step 7
+
+Written: 2026-11-22 23:41 +0330. **Approved: 2026-11-23.** Finalized: 2026-11-23 19:03 +0330, before any run.
+From now on this file is fixed and any deviation is recorded in `step7_deviations.md`.
+
+## Decisions (23 November 2026)
+| Item | Decision |
 |---|---|
-| همسایگی مشترک و شبکهٔ SA | طبق پیش‌فرض همین برنامه، تنظیم فقط روی بذرهای آموزشی |
-| مقایسهٔ اصلی با O3-from-O0 | تأیید؛ همهٔ روش‌ها از یک نقطه شروع می‌کنند |
-| Tabu | **اجرا نمی‌شود** |
-| ۳۰ بذر شبیه‌ساز | **اجرا نمی‌شود** |
-| حساسیت اندازهٔ بلوک (۳، ۵، ۱۰) | فقط روی همین خروجی‌ها، بدون اجرای تازه |
+| Shared neighbourhood and SA grid | as defaulted in this plan, tuning only on the training seeds |
+| Main comparison with O3-from-O0 | approved; all methods start from one point |
+| Tabu | **not run** |
+| 30 simulator seeds | **not run** |
+| Block-size sensitivity (3, 5, 10) | only on these outputs, without a new run |
 
-## ۰. آنچه از قبل می‌دانیم
-- نتایج O0، O3، B2′ و M5O3@1s روی همین 100 برش و همین 10 بذر دیده شده‌اند. پس این مرحله آزمون کور نیست. نتیجهٔ R-off، SA و Tabu دیده نشده است.
-- C1 (تصادفی روی RB و توان) با M3 هم‌تراز بود. این می‌تواند انتظار ما از R-off را شکل داده باشد.
+## 0. What we already know
+- The results of O0, O3, B2′ and M5O3@1s on these same 100 frames and these same 10 seeds have been seen. So this step is not a blind test. The results of R-off, SA and Tabu have not been seen.
+- C1 (random over RB and power) was on par with M3. This may have shaped our expectation of R-off.
 
-## ۱. دادهٔ ثابت
-- 100 برش منتشرشده (بارهای 30 تا 50) و 10 بذر آزمون شبیه‌ساز (0 تا 9، پنج بار، 20 شیار) با همان DDPG.
-- تنظیم فقط روی بذرهای آموزشی 100 تا 107. هیچ تنظیمی روی دادهٔ آزمون.
-- تصمیم با E_erg (K=200، بذر 3000). تیتر با K20000 (بذر 3001) و تصمیم ثابت: تخصیص و نسبت‌ها عوض نمی‌شوند و LP دوباره حل نمی‌شود.
+## 1. Fixed data
+- 100 published frames (loads 30 to 50) and 10 simulator test seeds (0 to 9, five loads, 20 slots) with the same DDPG.
+- Tuning only on the training seeds 100 to 107. No tuning on the test data.
+- Decision with E_erg (K=200, seed 3000). Headline with K20000 (seed 3001) and a fixed decision: the allocation and the ratios do not change and the LP is not solved again.
 
-## ۲. روش‌ها
-مشترک: شروع از O0، فقط نسبت‌های offloading، ارزیاب دقیق FIFO، **200 ارزیابی برای هر برش** (ارزیابی شروع حساب نمی‌شود)، و خروجی = بهترین حالت با قاعدهٔ موجود کد: شکست کمتر، یا شکست مساوی و J کمتر به اندازهٔ بیش از 1e-9.
+## 2. Methods
+Common: start from O0, offloading ratios only, the exact FIFO evaluator, **200 evaluations per frame** (the evaluation of the start is not counted), and output = the best state under the existing rule of the code: fewer failures, or equal failures and J lower by more than 1e-9.
 
-همسایگی مشترک: یک خودروی باردار، یک جفت شاخهٔ (مبدأ، مقصد) با نرخ مثبت و مبدأ ناصفر، و δ از {0.2, 0.1, 0.05}. مقدار جابه‌جایی min(δ, سهم مبدأ).
+Shared neighbourhood: one loaded vehicle, one pair of branches (source, destination) with a positive rate and a nonzero source, and δ from {0.2, 0.1, 0.05}. Amount moved min(δ, source share).
 
-- **R-off:** در هر ارزیابی یک حرکت با توزیع یکنواخت (خودرو، سپس جفت معتبر، سپس δ). فقط بهبود پذیرفته می‌شود.
-- **SA:** همان حرکت تصادفی. انرژی = 1000×F + J. حرکت بدتر با احتمال exp(−Δ/T) حالت جاری می‌شود، ولی خروجی فقط با قاعدهٔ مشترک به‌روز می‌شود. دما هندسی از T0 تا T0×r در 200 گام. شبکهٔ آموزش: T0 از {0.03, 0.1, 0.3, 1, 3} و r از {0.1, 0.01}.
-- **Tabu:** طبق تصمیم پروژه اجرا نمی‌شود.
-- **O3-from-O0:** همان O3 با شروع از O0 برای مقایسهٔ منصفانه، چون O3 مقاله از بهترینِ O0، O1 و O2 شروع می‌شود.
-- **مرجع:** O0، O3، B2′-0.2 و M5O3@1s. دو مورد آخر بودجهٔ 200 ندارند و فقط توصیفی مقایسه می‌شوند.
+- **R-off:** in each evaluation one move drawn uniformly (vehicle, then a valid pair, then δ). Only improvements are accepted.
+- **SA:** the same random move. Energy = 1000×F + J. A worse move becomes the current state with probability exp(−Δ/T), but the output is updated only under the common rule. Geometric temperature from T0 to T0×r over 200 steps. Training grid: T0 from {0.03, 0.1, 0.3, 1, 3} and r from {0.1, 0.01}.
+- **Tabu:** not run, by project decision.
+- **O3-from-O0:** the same O3 starting from O0 for a fair comparison, because the O3 of the paper starts from the best of O0, O1 and O2.
+- **Reference:** O0, O3, B2′-0.2 and M5O3@1s. The last two do not have a budget of 200 and are compared only descriptively.
 
-انتخاب پارامتر: بیشترین موفقیت آموزشی روی E_erg، سپس J کمتر، سپس T0 یا L کوچک‌تر. انتخاب پیش از هر اجرای آزمون در `step7_choice.json` ثبت می‌شود.
+Parameter choice: highest training success on E_erg, then lower J, then smaller T0 or L. The choice is recorded in `step7_choice.json` before any test run.
 
-تصادف: پنج تکرار با بذر [load, frame, 700+k]. روی شبیه‌ساز [seed, load, slot, 700+k]. واحد تحلیل = میانگین پنج تکرار.
+Randomness: five repeats with seed [load, frame, 700+k]. On the simulator [seed, load, slot, 700+k]. Unit of analysis = mean of the five repeats.
 
-## ۳. فرضیه‌ها
-خانوادهٔ اصلی F7 (پنج آزمون، Holm، برش‌های منتشرشده، K20000):
+## 3. Hypotheses
+Main family F7 (five tests, Holm, published frames, K20000):
 
-| فرضیه | جهت | نوع |
+| Hypothesis | Direction | Type |
 |---|---|---|
-| H-7A | R-off > O0 | برتری |
-| H-7B | SA > O0 | برتری |
-| H-7C | O3-from-O0 ≥ R-off − 0.2 | بدتر نبودن |
-| H-7D | O3-from-O0 ≥ SA − 0.2 | بدتر نبودن |
-| H-7E | SA ≥ R-off − 0.2 | بدتر نبودن |
+| H-7A | R-off > O0 | superiority |
+| H-7B | SA > O0 | superiority |
+| H-7C | O3-from-O0 ≥ R-off − 0.2 | non-inferiority |
+| H-7D | O3-from-O0 ≥ SA − 0.2 | non-inferiority |
+| H-7E | SA ≥ R-off − 0.2 | non-inferiority |
 
-خانوادهٔ تکرار S7: همان پنج فرضیه روی شبیه‌ساز، با Holm جدا. خانوادهٔ Tabu اجرا نمی‌شود.
+Replication family S7: the same five hypotheses on the simulator, with a separate Holm. The Tabu family is not run.
 
-## ۴. قاعدهٔ تصمیم
-- برتری تأیید: p یک‌طرفهٔ Holm < 0.05، حد پایین CI 95٪ > 0 و میانگین ≥ 0.2 واحد درصد.
-- بدتر نبودن تأیید: p یک‌طرفهٔ Holm برای d+0.2 کمتر از 0.05 و حد پایین CI 95٪ بزرگ‌تر از -0.2.
-- رد: حد بالای CI 95٪ زیر آستانه (0.2 برای برتری، -0.2 برای بدتر نبودن). غیر از این: نامشخص.
-- «برابر» فقط اگر کل CI داخل ±0.2 باشد.
-- برش‌ها: Wilcoxon زوجی و بوت‌استرپ بلوکی دایره‌ای (بلوک 5، 10000 بار، درون هر بار). شبیه‌ساز: واحد = بذر، بازهٔ t و Wilcoxon.
+## 4. Decision rule
+- Superiority confirmed: one-sided Holm p < 0.05, lower bound of the 95% CI > 0 and mean ≥ 0.2 pp.
+- Non-inferiority confirmed: one-sided Holm p for d+0.2 below 0.05 and lower bound of the 95% CI greater than -0.2.
+- Rejected: upper bound of the 95% CI below the threshold (0.2 for superiority, -0.2 for non-inferiority). Otherwise: inconclusive.
+- "Equal" only if the whole CI is within ±0.2.
+- Frames: paired Wilcoxon and circular block bootstrap (block 5, 10000 times, within each load). Simulator: unit = seed, t interval and Wilcoxon.
 
-## ۵. زمان
-یک فرایند، بدون کار هم‌زمان. میانه، صدک 95 و سهم ≤ 1 ثانیه. بودجه تعداد ارزیابی است و زمان قطع نمی‌شود.
+## 5. Time
+One process, without concurrent work. Median, 95th percentile and share ≤ 1 s. The budget is a number of evaluations and the time is not cut.
 
-## ۶. خروجی (فقط داده)
-- موفقیت به تفکیک بار.
-- تأخیر هر خودروی باردار برای CDF.
-- سود برش‌به‌برش O3 و M5O3@1s نسبت به O0.
-- زمان تصمیم هر روش.
-- ردیف‌های خام، خلاصهٔ فارسی، فایل انحراف، بررسی هش 972 فایل و جست‌وجوی کلید. هیچ متن مقاله‌ای نوشته نمی‌شود.
+## 6. Output (data only)
+- Success by load.
+- Delay of each loaded vehicle for the CDF.
+- Frame-by-frame gain of O3 and M5O3@1s relative to O0.
+- Decision time of each method.
+- Raw rows, Persian summary, deviation file, check of the hashes of 972 files and key search. No paper text is written.
 
-## ۷. توقف
-هیچ API یا شبکه‌ای. با نقض «خروجی بدتر از O0 روی E_erg» یا هر خطای اجرا، اجرا متوقف می‌شود و فقط پس از بررسی ادامه پیدا می‌کند.
+## 7. Stop
+No API or network. On a violation of "output worse than O0 on E_erg" or any run error, the run stops and continues only after review.
 
-## ۸. توصیفی
-- **حساسیت اندازهٔ بلوک بوت‌استرپ (3، 5، 10):** فقط روی همان ردیف‌های ذخیره‌شدهٔ این مرحله، بدون هیچ اجرای تازه. رأی فرضیه‌ها با بلوک 5 می‌ماند.
-- 30 بذر شبیه‌ساز اجرا نمی‌شود.
+## 8. Descriptive
+- **Sensitivity to the bootstrap block size (3, 5, 10):** only on the stored rows of this step, without any new run. The hypothesis verdicts stay with block 5.
+- 30 simulator seeds are not run.
 
-## ۹. یادداشت اجرا
-تنظیم SA روی بذرهای آموزشی 100 تا 107 انجام می‌شود. اگر برای ماندن در زمان معقول لازم شود که تنظیم روی زیرمجموعه‌ای از شیارهای آموزشی انجام شود، همان زیرمجموعه پیش از دیدن هر نتیجه‌ای تعیین و در `step7_deviations.md` ثبت می‌شود. هیچ تنظیمی روی دادهٔ آزمون انجام نمی‌شود.
-
-ویرایش زبانی برای انتشار، ۲۴ نوامبر ۲۰۲۶؛ محتوا تغییر نکرده است.
+## 9. Run note
+SA tuning is done on the training seeds 100 to 107. If, to stay within a reasonable time, tuning has to be done on a subset of the training slots, that subset is fixed before seeing any result and recorded in `step7_deviations.md`. No tuning is done on the test data.

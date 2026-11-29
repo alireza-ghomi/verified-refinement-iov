@@ -1,25 +1,27 @@
-# انحراف‌های مرحلهٔ ۵b از `step5b_plan.md`
+Translated from the Persian record as edited for publication (see the note below); the translation does not change the content.
 
-این فهرست پیش از اجرا نوشته شده است.
+Edited for publication on 24 Nov 2026: wording that named who approved or carried out each step was made impersonal. Hypotheses, decision rules, methods, numbers and the recorded deviations themselves are unchanged.
 
-1. **ارائه‌دهندهٔ D-large:** طبق تصمیم پروژه، D-large به جای DashScope از OpenRouter استفاده می‌کند.
-   - **مدل:** `qwen/qwen3-235b-a22b-2507`، نه مدل دقیق مقاله (`qwen3-235b-a22b`). مدل اصلی در OpenRouter از ۹ اکتبر ۲۰۲۶ کنار گذاشته شده است.
-   - **تثبیت ارائه‌دهنده:** ارائه‌دهنده برای کل اجرا با `provider.order = [LLM_PROVIDER]` و `allow_fallbacks = false` ثابت می‌شود. ارائه‌دهنده و رشتهٔ دقیق مدلی که API برمی‌گرداند ثبت می‌شوند.
-   - **متغیرها:** کلید، نشانی، مدل و ارائه‌دهنده فقط از `LLM_API_KEY`، `LLM_BASE_URL`، `LLM_MODEL` و `LLM_PROVIDER` خوانده می‌شوند.
-2. **محل خواندن متغیرها:** این جلسه پیش از `setx` باز شده بود، پس این متغیرها در محیط پردازش نیستند. اسکریپت آنها را از مخزن متغیرهای کاربر ویندوز (`HKCU\Environment`) می‌خواند. هیچ مقداری چاپ، لاگ یا ذخیره نمی‌شود.
-3. **thinking:** حالت پیش‌فرض ارائه‌دهنده به کار می‌رود. نسخهٔ 2507 مدل instruct است و بلوک thinking ندارد. اگر فراخوانی به خاطر thinking رد شود، `enable_thinking = False` به کار می‌رود و ثبت می‌شود.
-4. **قاعدهٔ توقف:** اگر بیش از ۵٪ فراخوانی‌ها شکست بخورند (پس از دست‌کم ۲۰ فراخوانی)، بازو متوقف می‌شود و ارائه‌دهنده عوض نمی‌شود. سقف‌ها همان برنامه‌اند: ۲۰۰۰ فراخوانی یا ۲۰ دلار، بر اساس هزینه‌ای که OpenRouter در `usage.cost` گزارش می‌کند.
-5. **جزئیاتی که برنامه مشخص نکرده بود** (پیش از دیدن هر نتیجه تعیین شدند):
-   - **دور جست‌وجو:** هر دور در L1 یک فراخوانی است. جست‌وجو وقتی می‌ایستد که بودجهٔ ۱۰ ارزیابی تمام شود، یا دوری چیزی نپذیرد (توقف زودهنگام M5O3e)، یا به سقف ۴ فراخوانی در هر برش برسد. سقف ۴ برای این است که اگر مدل پشت‌سرهم فقط عمل نامعتبر بدهد، جست‌وجو بی‌پایان نشود.
-   - **L2:** همهٔ عمل‌های معتبری که LLM در L1 پیشنهاد داد، بی‌هیچ بررسی و به ترتیب پیشنهاد اعمال می‌شوند (عملی که دیگر معتبر نیست رد می‌شود)، و بعد زنجیرهٔ O. این مثل C2 مرحله‌های قبل است و فراخوانی تازه‌ای لازم ندارد.
-   - **کنترل‌ها:** C1 و M3 همان خط لولهٔ L1 را دارند: B=10، M2 با LP گرم درون جست‌وجو، توقف زودهنگام، زنجیرهٔ O با B_off=200 در پایان، و M0 به‌عنوان کاندید.
-   - **اجرا:** همه چیز در پردازش اصلی و پشت‌سرهم روی ۱۰۰ برش اجرا می‌شود، چون فراخوانی شبکه فقط از پردازش اصلی مجاز است.
-6. **بازوی L0 (افزوده بعد از نوشتن برنامه):** لایهٔ LLM نویسندگان دوباره اجرا می‌شود. دلیل: مدل اصلی دیگر در دسترس نیست، و می‌خواهیم ببینیم یافتهٔ M1 (−0.88 واحد درصد نسبت به M0) با مدل به‌روز هم برقرار است یا نه.
-   - **توابع نویسندگان، بی‌تغییر و با import:** `identify_issues`، `build_llm_prompt` (prompt سیستم، نمونه‌های few-shot و قالب ورودی)، `parse_llm_response`، `apply_actions` (قاعده‌های اعتبار) و LP آنها.
-   - **فراخوانی مدل:** از همان تنظیم OpenRouter و DeepInfra، با temperature 0.7 و max_tokens 4096 مثل نویسندگان.
-   - **`fallback_optimizer` به کار نمی‌رود:** اگر فراخوانی بعد از یک بار تکرار شکست بخورد، تخصیص DRL می‌ماند و «LLM error» ثبت می‌شود.
-   - **اعمال عمل‌ها:** بدون بررسی بهبود، مثل نویسندگان. ارزیابی با ارزیاب واحد (LS، E_erg، و مستقل K20000).
-   - **سقف‌ها:** فراخوانی‌های L0 در همان سقف ۲۰۰۰ فراخوانی و ۲۰ دلار شمرده می‌شوند.
-   - **اجرا:** L0 هم‌زمان با بازوی اصلی در یک پردازش اصلی جدا اجرا می‌شود. این کار زمان L1 را کمی بالا می‌برد، چون CPU مشترک است، ولی تأخیر LLM بر آن غالب است.
+# Deviations of step 5b from `step5b_plan.md`
 
-ویرایش زبانی برای انتشار، ۲۴ نوامبر ۲۰۲۶؛ محتوا تغییر نکرده است.
+This list was written before the run.
+
+1. **D-large provider:** by project decision, D-large uses OpenRouter instead of DashScope.
+   - **Model:** `qwen/qwen3-235b-a22b-2507`, not the exact model of the paper (`qwen3-235b-a22b`). The original model was retired on OpenRouter on 9 October 2026.
+   - **Pinned provider:** the provider is fixed for the whole run with `provider.order = [LLM_PROVIDER]` and `allow_fallbacks = false`. The provider and the exact model string that the API returns are recorded.
+   - **Variables:** the key, address, model and provider are read only from `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_PROVIDER`.
+2. **Where the variables are read from:** the shell was opened before `setx`, so these variables are not in the process environment. The script reads them from the Windows user environment store (`HKCU\Environment`). No value is printed, logged or saved.
+3. **thinking:** the provider's default mode is used. Version 2507 of the model is an instruct model and has no thinking block. If a call is rejected because of thinking, `enable_thinking = False` is used and recorded.
+4. **Stop rule:** if more than 5% of the calls fail (after at least 20 calls), the arm is stopped and the provider is not changed. The caps are those of the plan: 2000 calls or 20 dollars, based on the cost that OpenRouter reports in `usage.cost`.
+5. **Details that the plan did not specify** (fixed before seeing any result):
+   - **Search round:** each round in L1 is one call. The search stops when the budget of 10 evaluations is used up, or a round accepts nothing (the early stop of M5O3e), or it reaches the cap of 4 calls per frame. The cap of 4 is there so that the search does not run forever if the model returns only invalid actions in a row.
+   - **L2:** all valid actions that the LLM proposed in L1 are applied without any check and in the order proposed (an action that is no longer valid is rejected), and then the O chain. This is like C2 of the earlier steps and needs no new call.
+   - **Controls:** C1 and M3 have the same pipeline as L1: B=10, M2 with the warm LP inside the search, early stop, the O chain with B_off=200 at the end, and M0 as a candidate.
+   - **Run:** everything runs in the main process, one after another, on 100 frames, because network calls are allowed only from the main process.
+6. **Arm L0 (added after the plan was written):** the authors' LLM layer is run again. Reason: the original model is no longer available, and we want to see whether the finding for M1 (−0.88 pp relative to M0) also holds with the updated model.
+   - **The authors' functions, unchanged and through import:** `identify_issues`, `build_llm_prompt` (system prompt, few-shot examples and input format), `parse_llm_response`, `apply_actions` (validity rules) and their LP.
+   - **Model call:** from the same OpenRouter and DeepInfra setting, with temperature 0.7 and max_tokens 4096 as the authors.
+   - **`fallback_optimizer` is not used:** if a call fails after one retry, the DRL allocation stays and "LLM error" is recorded.
+   - **Applying the actions:** without checking for improvement, as the authors do. Evaluation with the single evaluator (LS, E_erg, and the independent K20000).
+   - **Caps:** the L0 calls count towards the same cap of 2000 calls and 20 dollars.
+   - **Run:** L0 runs at the same time as the main arm, in a separate main process. This raises the time of L1 slightly, because the CPU is shared, but the LLM latency dominates it.

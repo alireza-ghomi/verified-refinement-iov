@@ -319,15 +319,15 @@ for items in fams.values():
     holm(items)
 json.dump(P, open(HERE / "paper_numbers.json", "w", encoding="utf-8"), indent=1, default=float)
 
-lines = ["# جدول‌های مقاله (از داده‌های برش‌به‌برش ذخیره‌شده دوباره حساب شده‌اند)", "",
-         "| id | روش | مرجع | ارزیاب | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm) | قبلی | تغییر > ۰٫۱ |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+lines = ["# Paper tables (recomputed from the stored per-frame data)", "",
+         "| id | Method | Reference | Evaluator | Data | n | Difference (pp) | 95% CI | p (Holm) | Previous | Change > 0.1 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
 for x in P:
     prev = "" if x["previous"] is None else f"{x['previous']:+.2f}"
     ph = x.get("p_holm")
     lines.append(f"| {x['id']} | {x['method']} | {x['reference']} | {x['evaluator']} | {x['dataset']} | {x['n']} | {x['mean_diff_pp']:+.2f} | "
-                 f"[{x['ci95'][0]:+.2f}, {x['ci95'][1]:+.2f}] | {'' if ph is None else f'{ph:.2g}'} | {prev} | {'**بله**' if x['changed'] else ''} |")
-lines += ["", "## حساسیت ω3 = 20 (ارزیاب مستقل، بخش A مرحلهٔ ۵؛ موفقیت تغییر نمی‌کند)", "",
-          "| روش | J (ω3=5) | رتبه | J (ω3=20) | رتبه |", "|---|---|---|---|---|"]
+                 f"[{x['ci95'][0]:+.2f}, {x['ci95'][1]:+.2f}] | {'' if ph is None else f'{ph:.2g}'} | {prev} | {'**yes**' if x['changed'] else ''} |")
+lines += ["", "## ω3 = 20 sensitivity (independent evaluator, step 5 Part A; success does not change)", "",
+          "| Method | J (ω3=5) | Rank | J (ω3=20) | Rank |", "|---|---|---|---|---|"]
 for m in sorted(methods, key=lambda x: w20[x]["rank_J5"]):
     lines.append(f"| {m} | {w20[m]['J5']:.2f} | {w20[m]['rank_J5']} | {w20[m]['J20']:.2f} | {w20[m]['rank_J20']} |")
 open(HERE / "paper_tables.md", "w", encoding="utf-8").write("\n".join(lines) + "\n")

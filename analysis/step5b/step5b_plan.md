@@ -1,34 +1,36 @@
-# برنامهٔ ثبت‌شدهٔ مرحلهٔ ۵b: پیشنهاددهندهٔ LLM واقعی درون راستی‌آزما
+Translated from the original Persian record; content unchanged.
 
-این فایل پیش از هر اجرایی نوشته شده است. دستور مرحلهٔ ۵b و کد مراحل ۴ و ۵ خوانده شده‌اند. هر تغییری بعد از این، به‌عنوان انحراف ثبت می‌شود.
+# Registered plan of step 5b: real LLM proposer inside the verifier
 
-## در دسترس بودن (بررسی شده در ۲۰۲۶-۱۱-۰۷، پیش از نوشتن این برنامه)
+This file was written before any run. The initial specification of step 5b and the code of steps 4 and 5 have been read. Any change after this is recorded as a deviation.
 
-- **D-large:** `DASHSCOPE_API_KEY` و `DASHSCOPE_BASE_URL` تعریف نشده‌اند، پس طبق دستور **کنار می‌رود**.
-- **D-small:** Ollama نصب نیست (دستور `ollama` نیست و `localhost:11434` پاسخ نمی‌دهد)، پس طبق دستور **کنار می‌رود**.
-- **نتیجه:** هیچ فراخوانی LLM یا شبکه‌ای انجام نمی‌شود. بقیهٔ این برنامه برای اجرای بعدی ثبت شده و تا یکی از دو بازو در دسترس نشود اجرا نمی‌شود.
+## Availability (checked on 2026-11-07, before this plan was written)
 
-## راز
+- **D-large:** `DASHSCOPE_API_KEY` and `DASHSCOPE_BASE_URL` are not defined, so per the initial specification it is **dropped**.
+- **D-small:** Ollama is not installed (there is no `ollama` command and `localhost:11434` does not respond), so per the initial specification it is **dropped**.
+- **Result:** no LLM or network call is made. The rest of this plan is registered for a later run and is not executed until one of the two arms becomes available.
 
-- کلید فقط از `DASHSCOPE_API_KEY` و نشانی فقط از `DASHSCOPE_BASE_URL` خوانده می‌شوند. هیچ‌کدام چاپ، لاگ یا ذخیره نمی‌شوند و در خط فرمان نمی‌آیند.
-- هیچ کلیدی از فایل‌های نویسندگان به کار نمی‌رود.
-- فراخوانی شبکه فقط از پردازش اصلی انجام می‌شود.
+## Secrets
 
-## بازوها
+- The key is read only from `DASHSCOPE_API_KEY` and the address only from `DASHSCOPE_BASE_URL`. Neither is printed, logged or saved, and neither appears on the command line.
+- No key from the authors' files is used.
+- Network calls are made only from the main process.
 
-- **D-small:** Ollama با `qwen3:4b`، فقط CPU.
-  - temperature 0.7، `num_predict = 1024`، `format = "json"`.
-  - thinking با افزودن `/no_think` به پیام کاربر خاموش می‌شود.
-  - سقف زمان ۶ ساعت. اگر برآورد بیشتر شود، زیرمجموعه به کار می‌رود.
-- **D-large:** `qwen3-235b-a22b` روی نقطهٔ OpenAI-سازگار `DASHSCOPE_BASE_URL`.
-  - temperature 0.7، `max_tokens = 4096`، thinking در حالت پیش‌فرض ارائه‌دهنده (ثبت می‌شود).
-  - سقف ۲۰۰۰ فراخوانی یا ۲۰ دلار.
+## Arms
 
-**زیرمجموعه:** برش‌های زوج هر بار (۰، ۲، …، ۱۸) = ۵۰ برش، همان زیرمجموعهٔ بخش C مرحلهٔ ۵.
+- **D-small:** Ollama with `qwen3:4b`, CPU only.
+  - temperature 0.7, `num_predict = 1024`, `format = "json"`.
+  - thinking is turned off by appending `/no_think` to the user message.
+  - Time cap 6 hours. If the estimate is longer, the subset is used.
+- **D-large:** `qwen3-235b-a22b` on the OpenAI-compatible endpoint `DASHSCOPE_BASE_URL`.
+  - temperature 0.7, `max_tokens = 4096`, thinking in the provider's default mode (recorded).
+  - Cap of 2000 calls or 20 dollars.
 
-## پیشنهاددهنده
+**Subset:** the even frames of each load (0, 2, …, 18) = 50 frames, the same subset as Part C of step 5.
 
-ورودی پیشنهاددهنده همان خلاصهٔ ساختاریافتهٔ پایان‌نامه است، با این متن ثابت:
+## Proposer
+
+The input of the proposer is the structured summary of the thesis, with this fixed text:
 
 ```
 System: You refine the radio-resource allocation of a multi-UAV vehicular network. Every proposal is checked by an exact evaluator; only improvements are kept.
@@ -41,22 +43,22 @@ Return JSON {"actions": [...]} with at most 5 actions. Allowed actions:
 /no_think   (D-small only)
 ```
 
-- **نگاشت به فضای عمل M5 (`step2_run`):**
-  - `transfer_rb` → `("rb", src, rb, dst)`. RB انتخابی همان قاعدهٔ M3 است: کمترین افت برای لینک مقصد.
+- **Mapping to the action space of M5 (`step2_run`):**
+  - `transfer_rb` → `("rb", src, rb, dst)`. The chosen RB follows the M3 rule: the lowest loss for the destination link.
   - `update_power` → `("power", link, veh, p ± 3)`.
-- **عمل نامعتبر:** عمل نامعتبر یا ناخوانا پیش از ارزیابی حذف می‌شود، بودجه مصرف نمی‌کند و شمرده می‌شود.
-- **خطا:** خطای API یا مدل یک بار تکرار می‌شود. اگر باز شکست بخورد، «LLM error» ثبت می‌شود و کار با حالت جاری ادامه می‌یابد. هیچ جایگزینی (پیشنهاددهندهٔ قاعده‌محور یا `fallback_optimizer`) به کار نمی‌رود.
+- **Invalid action:** an invalid or unreadable action is removed before evaluation, uses no budget and is counted.
+- **Error:** an API or model error is retried once. If it fails again, "LLM error" is recorded and the work continues with the current state. No substitute (rule-based proposer or `fallback_optimizer`) is used.
 
-## اجراها
+## Runs
 
-همه زیر LS و E_erg، با B = 10 ارزیابی در هر برش. خط لوله همان M5O3e مرحلهٔ ۵ است: M2 با LP گرم درون جست‌وجو، یک بار زنجیرهٔ O با B_off=200 در پایان، و M0 به‌عنوان کاندید.
+All under LS and E_erg, with B = 10 evaluations per frame. The pipeline is the M5O3e of step 5: M2 with the warm LP inside the search, the O chain once with B_off=200 at the end, and M0 as a candidate.
 
-- **L1:** پیشنهادهای LLM با راستی‌آزما. هر دور یک فراخوانی و حداکثر ۵ عمل؛ بهترینِ پذیرفته‌شده اعمال می‌شود، مثل `verified_search`.
-- **L2:** همان پیشنهادهای L1 بدون بررسی اعمال می‌شوند، و بعد O3.
-- **کنترل‌ها:** C1 (پیشنهاددهندهٔ تصادفی، ۵ بذر)، M3 (قاعده‌محور)، O3 و O0، با همان خط لوله و بودجه.
+- **L1:** LLM proposals with the verifier. Each round one call and at most 5 actions; the best accepted one is applied, as in `verified_search`.
+- **L2:** the same proposals as L1 are applied without checking, and then O3.
+- **Controls:** C1 (random proposer, 5 seeds), M3 (rule-based), O3 and O0, with the same pipeline and budget.
 
-## فرضیه‌ها (خانوادهٔ D، Holm، ارزیاب مستقل K20000)
+## Hypotheses (family D, Holm, independent evaluator K20000)
 
-- **H-5D1:** L1 ≥ C1 − 0.2. یک‌طرفه. تأیید وقتی Holm < 0.05 و کران پایین یک‌طرفه > −0.2.
-- **H-5D2:** L1 > L2. تأیید وقتی Holm < 0.05 و کران پایین یک‌طرفه > 0.
-- **گزارش‌ها:** L1 − C1 و L1 − M3 دوطرفه با CI ۹۵٪، نرخ پذیرش، نرخ عمل نامعتبر، و زمان تصمیم با تأخیر LLM (میانه و صدک ۹۵).
+- **H-5D1:** L1 ≥ C1 − 0.2. One-sided. Confirmed when Holm < 0.05 and the one-sided lower bound > −0.2.
+- **H-5D2:** L1 > L2. Confirmed when Holm < 0.05 and the one-sided lower bound > 0.
+- **Reports:** L1 − C1 and L1 − M3 two-sided with 95% CI, acceptance rate, rate of invalid actions, and the decision time including LLM latency (median and 95th percentile).

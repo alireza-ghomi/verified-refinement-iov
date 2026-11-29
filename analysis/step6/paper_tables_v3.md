@@ -1,6 +1,6 @@
-# جدول‌های مقاله (از داده‌های برش‌به‌برش ذخیره‌شده دوباره حساب شده‌اند)
+# Paper tables (recomputed from the stored per-frame data)
 
-| id | روش | مرجع | ارزیاب | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm) | قبلی | تغییر > ۰٫۱ |
+| id | Method | Reference | Evaluator | Data | n | Difference (pp) | 95% CI | p (Holm) | Previous | Change > 0.1 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | s2_M1 | M1 | M0 | E_auth (fresh) | authors | 100 | -0.88 | [-1.39, -0.35] | 0.0053 | -0.88 |  |
 | s2_M5100 | M5_B100 | M0 | E_auth (fresh) | authors | 100 | +3.27 | [+2.82, +3.71] | 8.2e-13 | +3.27 |  |
@@ -41,9 +41,9 @@
 | s5_E_O3_B25 | O3_B25 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +5.09 | [+4.78, +5.40] | 0.0029 |  |  |
 | s5_E_O3_eps0 | O3_eps0 | O0 | K20000 (LS) | simulator, 10 seeds | 10 | +1.70 | [+1.52, +1.89] | 0.0029 |  |  |
 
-## حساسیت ω3 = 20 (ارزیاب مستقل، بخش A مرحلهٔ ۵؛ موفقیت تغییر نمی‌کند)
+## ω3 = 20 sensitivity (independent evaluator, step 5 Part A; success does not change)
 
-| روش | J (ω3=5) | رتبه | J (ω3=20) | رتبه |
+| Method | J (ω3=5) | Rank | J (ω3=20) | Rank |
 |---|---|---|---|---|
 | M5O3_B30 | 29.92 | 1 | 34.83 | 1 |
 | M5O3e_B30_off200 | 30.17 | 2 | 35.67 | 2 |
@@ -58,9 +58,9 @@
 | O3_B25 | 32.38 | 11 | 41.26 | 11 |
 | O0 | 35.70 | 12 | 50.46 | 12 |
 
-## مرحلهٔ ۵b — LLM واقعی (مدل: qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) — not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026))
+## Step 5b — real LLM (model: qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) — not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026))
 
-| id | مقایسه | ارزیاب | n | اختلاف (واحد درصد) | CI ۹۵٪ | p (Holm برای D1/D2) | رأی |
+| id | Comparison | Evaluator | n | Difference (pp) | 95% CI | p (Holm for D1/D2) | Verdict |
 |---|---|---|---|---|---|---|---|
 | s5b_D1_K20000 | D1 | K20000 (LS) | 100 | +0.05 | [-0.18, +0.28] | 0.0026 | confirmed |
 | s5b_D2_K20000 | D2 | K20000 (LS) | 100 | +0.20 | [-0.09, +0.49] | 0.17 | inconclusive |
@@ -75,9 +75,9 @@
 | s5b_L0-O0_E_erg | L0-O0 | E_erg (LS) | 100 | -0.69 | [-1.12, -0.25] |  |  |
 | s5b_L1-O0_E_erg | L1-O0 | E_erg (LS) | 100 | +4.28 | [+3.82, +4.72] |  |  |
 
-## مرحلهٔ ۶
+## Step 6
 
-| id | مقایسه | داده | n | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |
+| id | Comparison | Data | n | Difference (pp) | 95% CI | Holm | Verdict |
 |---|---|---|---|---|---|---|---|
 | s6_6A1 | 6A1 | authors | 100 | +3.89 | [+3.51, +4.29] | 2.7e-16 | confirmed |
 | s6_6A2 | 6A2 | authors | 100 | +29.10 | [+28.04, +30.14] | 5.8e-18 | confirmed |

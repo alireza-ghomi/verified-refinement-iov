@@ -1,13 +1,13 @@
-# خلاصهٔ مرحلهٔ ۴: offloading صف‌آگاه، تناقض «حذف طیف کمک می‌کند»، و تکرار با ۱۰ بذر
+# Step 4 summary: queue-aware offloading, the "removing spectrum helps" paradox, and replication with 10 seeds
 
-برنامهٔ ثبت‌شده در `step4_plan.md` است. هیچ LLM یا API صدا زده نشد. کد نویسندگان تغییر نکرد: هش ۹۷۲ فایل در پایان بررسی شد و ۰ تغییر داشت. تنظیم اصلی تصمیم LS و ارزیابی E_erg است. **عدد تیتر، موفقیت روی نمونه‌های مستقل (K=20000) است.** اختلاف کمتر از ۰٫۲ واحد درصد نویز است.
+The registered plan is in `step4_plan.md`. No LLM or API was called. The authors' code did not change: the hashes of 972 files were checked at the end and showed 0 changes. The main setting is the LS decision and the E_erg evaluation. **The headline number is success on independent samples (K=20000).** Differences below 0.2 pp are noise.
 
-## جدول اصلی (همهٔ برش‌ها)
+## Main table (all frames)
 
-ستون‌های «نویسندگان» روی ۱۰۰ برش منتشرشده‌اند و ستون‌های «شبیه‌ساز» روی ۱۰ بذر × ۵ بار × ۲۰ شیار در حالت `authors_like`. تأخیر، J و انرژی با ارزیاب داخلی‌اند. برای ردیف‌های fresh، «موفقیت داخلی» با E_auth است.
-\* زمان‌ها از اجرای چندپردازشی‌اند، نه اجرای تنها (بخش «زمان» را ببینید).
+The "authors" columns are on the 100 published frames and the "simulator" columns on 10 seeds × 5 loads × 20 slots in `authors_like` mode. Delay, J and energy are with the internal evaluator. For the fresh rows, "success internal" is with E_auth.
+\* Times are from multi-process runs, not from a run alone (see the "Time" section).
 
-| روش | نویسندگان: موفقیت٪ مستقل K20000 | موفقیت٪ E_erg | تأخیر | J | انرژی | زمان میانه s* | شبیه‌ساز: موفقیت٪ مستقل K20000 | موفقیت٪ داخلی | تأخیر | J | انرژی | زمان میانه / صدک ۹۵ s* |
+| Method | Authors: success % independent K20000 | Success % E_erg | Delay | J | Energy | Median time s* | Simulator: success % independent K20000 | Success % internal | Delay | J | Energy | Median / 95th percentile time s* |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | M0 (=O0) | 90.65 | 90.74 | 29.61 | 35.68 | 1163 | 0.04 | 80.24 | 80.25 | 28.19 | 42.56 | 1167 | 0.02 / 0.02 |
 | C1_B30 | — | — | — | — | — | — | 83.72 | 83.72 | 27.92 | 41.88 | 1167 | 0.19 / 0.24 |
@@ -17,7 +17,7 @@
 | O1 | 90.92 | 91.01 | 28.84 | 34.06 | 1174 | 0.27 | — | — | — | — | — | — |
 | O2 | 92.24 | 92.33 | 28.57 | 33.89 | 1163 | 0.87 | — | — | — | — | — | — |
 | O3 | 94.56 | 94.65 | 27.07 | 30.42 | 1211 | 1.30 | 89.29 | 89.41 | 24.06 | 30.23 | 1317 | 0.27 / 0.33 |
-| O4 (سیستم تغییریافته، SPT) | 94.38 | 94.69 | 27.03 | 30.34 | 1215 | 3.42 | — | — | — | — | — | — |
+| O4 (modified system, SPT) | 94.38 | 94.69 | 27.03 | 30.34 | 1215 | 3.42 | — | — | — | — | — | — |
 | M5O3_B30 | 95.99 | 96.17 | 27.08 | 29.90 | 1210 | 38.11 | 90.90 | 91.14 | 24.05 | 30.02 | 1311 | 8.21 / 10.03 |
 | M5O3e_B30 | 94.91 | 95.00 | 27.12 | 30.17 | 1207 | 8.78 | — | — | — | — | — | — |
 | M0+removal-only k=2 | 93.01 | 93.06 | 29.43 | 35.83 | 1154 | 0.00 | 85.86 | 85.88 | 28.45 | 46.41 | 1161 | 0.80 / 0.99 |
@@ -29,88 +29,88 @@
 | M0 (fresh/E_auth) | — | — | — | — | — | — | — | 83.74 | 27.91 | 42.04 | 1172 | 0.00 / 0.00 |
 | M5_B30 (fresh/E_auth) | — | — | — | — | — | — | — | 86.80 | 27.28 | 41.04 | 1180 | 1.04 / 1.27 |
 
-## A0: تشخیص (تصمیم LS، ارزیابی E_erg، ۱۰۰ برش نویسندگان)
+## A0: diagnosis (LS decision, E_erg evaluation, 100 authors' frames)
 
-| حالت | موفقیت٪ | شکست در برش | Mb offload‌شده | بهره‌وری BS | بهره‌وری UAV میانگین / بیشینه | انتظار BS میانگین / بیشینه s | انتظار UAV میانگین / بیشینه s | مجموع انتظار s | جملهٔ غالب شکست٪ محلی/ارسال/صف |
+| Case | Success % | Failures per frame | Mb offloaded | BS utilization | UAV utilization mean / max | BS wait mean / max s | UAV wait mean / max s | Total wait s | Dominant failure term % local/transmission/queue |
 |---|---|---|---|---|---|---|---|---|---|
 | M0 | 90.74 | 4.13 | 26.25 | 0.998 | 0.691 / 0.945 | 0.185 / 0.432 | 0.136 / 0.528 | 10.22 | 31/28/42 |
 | removal-only|k2 | 93.06 | 3.10 | 25.98 | 0.993 | 0.682 / 0.932 | 0.164 / 0.402 | 0.122 / 0.468 | 8.77 | 43/26/30 |
 | removal-only|k4 | 93.54 | 2.88 | 25.89 | 0.990 | 0.679 / 0.931 | 0.156 / 0.391 | 0.115 / 0.450 | 8.15 | 48/25/27 |
 
-- **RBهای حذف‌شده (k=4):** 36٪ از لینک‌های V2U و بقیه از V2I بودند. فقط 8٪ صاحبانشان شکست‌خورده بودند. بهره‌وری میانگین سرور آن لینک‌ها 0.95 بود.
-- **رأی:** S1=True، S2=True، S3=True، پس توضیح «offload بیش از حد» **پشتیبانی می‌شود**.
-  - BS تقریباً همیشه اشباع است (بهره‌وری حدود ۰٫۹۹).
-  - صف جملهٔ غالب 42٪ شکست‌هاست.
-  - حذف RB از خودروهای غیربحرانی روی سرورهای پر، مجموع انتظار را -2.07 ثانیه و بار offload‌شده را -0.36 مگابیت تغییر می‌دهد (هر دو با CI دور از صفر).
-  - اثر روی بار کوچک است. سازوکار اصلی این است که ترتیب و زمان رسیدن کارها به صف FIFO عوض می‌شود.
+- **Removed RBs (k=4):** 36% were from V2U links and the rest from V2I. Only 8% of their holders had failed. The mean server utilization of those links was 0.95.
+- **Verdict:** S1=True, S2=True, S3=True, so the "too much offloading" explanation **is supported**.
+  - The BS is almost always saturated (utilization about 0.99).
+  - The queue is the dominant term in 42% of failures.
+  - Removing RBs from non-critical vehicles on busy servers changes the total wait by -2.07 s and the offloaded load by -0.36 Mbit (both with CI away from zero).
+  - The effect on the load is small. The main mechanism is that the order and timing of arrivals at the FIFO queue change.
 
-## رأی فرضیه‌های بخش الف (E_erg، Holm روی خانواده)
+## Hypothesis verdicts of Part A (E_erg, Holm over the family)
 
-| فرضیه | A | B | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | رأی |
+| Hypothesis | A | B | Difference (pp) | 95% CI | Holm | Verdict |
 |---|---|---|---|---|---|---|
-| H-4A1: O3 > O0 | 94.65 | 90.74 | +3.91 | [+3.55, +4.29] | <0.0001 | تأیید |
-| H-4A2: O3 ≥ M5_B30 − 0.2 | 94.65 | 92.79 | +1.86 | [+1.58, +2.14] | <0.0001 | تأیید |
-| H-4A3: سود حذف روی O3 < 0.5 (k=2) | 94.95 | 94.65 | +0.30 | [+0.02, +0.57] | 0.0115 | نامشخص |
-| H-4A3: (k=4) | 94.92 | 94.65 | +0.27 | [-0.01, +0.53] | 0.0045 | نامشخص |
-| H-4A4: M5O3_B30 − O3 ≥ 0.5 | 96.17 | 94.65 | +1.52 | [+1.25, +1.80] | <0.0001 | تأیید |
+| H-4A1: O3 > O0 | 94.65 | 90.74 | +3.91 | [+3.55, +4.29] | <0.0001 | confirmed |
+| H-4A2: O3 ≥ M5_B30 − 0.2 | 94.65 | 92.79 | +1.86 | [+1.58, +2.14] | <0.0001 | confirmed |
+| H-4A3: removal gain on O3 < 0.5 (k=2) | 94.95 | 94.65 | +0.30 | [+0.02, +0.57] | 0.0115 | inconclusive |
+| H-4A3: (k=4) | 94.92 | 94.65 | +0.27 | [-0.01, +0.53] | 0.0045 | inconclusive |
+| H-4A4: M5O3_B30 − O3 ≥ 0.5 | 96.17 | 94.65 | +1.52 | [+1.25, +1.80] | <0.0001 | confirmed |
 
-- **نسبت سودها:** سود(O3)/سود(M5_B30) = 1.90. یعنی offloading صف‌آگاه به‌تنهایی تقریباً دو برابر کل بهبود RB و توان در مرحلهٔ ۳ سود دارد.
-- **رأی‌ها با نمونه‌های مستقل K20000** یکی‌اند: 4A1 تأیید، 4A2 تأیید، 4A3 نامشخص، 4A4 تأیید.
-- **H-4A3 نامشخص است.** با O3 سود حذف RB از حدود ۲٫۸ به حدود ۰٫۳ واحد درصد کم شد، ولی کران بالای CI کمی از ۰٫۵ بیشتر است. روی M5O3_B30 حذف RB حتی **ضرر** دارد (حدود −۱ واحد درصد). پس بیشتر تناقض از لایهٔ offloading بود، ولی ثابت کردن «کاملاً حذف شد» با این داده ممکن نیست.
-- **V2V روی M5O3_B30** سود +0.27 واحد درصد دارد (مستقل). این کمتر از ۰٫۵ و از نظر عملی ناچیز است.
+- **Ratio of gains:** gain(O3)/gain(M5_B30) = 1.90. That is, queue-aware offloading alone gains almost twice the whole RB and power improvement of step 3.
+- **The verdicts with independent K20000 samples** are the same: 4A1 confirmed, 4A2 confirmed, 4A3 inconclusive, 4A4 confirmed.
+- **H-4A3 is inconclusive.** With O3 the RB-removal gain fell from about 2.8 to about 0.3 pp, but the upper CI bound is slightly above 0.5. On M5O3_B30, RB removal even **hurts** (about −1 pp). So most of the paradox came from the offloading layer, but proving "it is fully removed" is not possible with these data.
+- **V2V on M5O3_B30** gains +0.27 pp (independent). This is below 0.5 and practically negligible.
 
-## بخش ب: تکرار با شبیه‌ساز (۱۰ بذر، واحد = بذر)
+## Part B: replication with the simulator (10 seeds, unit = seed)
 
-| معیار | اختلاف (واحد درصد، میانگین ۱۰ بذر) | CI ۹۵٪ (t، ۱۰ بذر) | Holm | رأی |
+| Criterion | Difference (pp, mean of 10 seeds) | 95% CI (t, 10 seeds) | Holm | Verdict |
 |---|---|---|---|---|
-| R1: C1_B30 > C2_B30 | +2.44 | [+2.24, +2.63] | 0.0068 | تکرار شد |
-| R2: C1_B30 ≥ M3_B30 − 0.2 | +1.24 | [+1.01, +1.47] | 0.0068 | تکرار شد |
-| R3: M5_B30 > M0 | +4.47 | [+4.10, +4.83] | 0.0068 | تکرار شد |
-| R4: سود fresh/E_auth > سود LS/E_erg | -1.41 | [-1.76, -1.05] | 1.0000 | تکرار نشد |
-| R5: سود حذف روی M0 > 0 | +5.63 | [+5.32, +5.94] | 0.0068 | تکرار شد |
-| R5: سود حذف روی O3 < 0.5 | +1.16 | [+0.92, +1.40] | 1.0000 | لازم نبود (H-4A3 تأیید نشد) |
-| R6: O3 > M0 | +9.16 | [+8.66, +9.67] | 0.0068 | تکرار شد |
-| R7: V2V روی M0 > 0 | +7.09 | [+6.49, +7.69] | 0.0068 | تکرار شد |
+| R1: C1_B30 > C2_B30 | +2.44 | [+2.24, +2.63] | 0.0068 | replicated |
+| R2: C1_B30 ≥ M3_B30 − 0.2 | +1.24 | [+1.01, +1.47] | 0.0068 | replicated |
+| R3: M5_B30 > M0 | +4.47 | [+4.10, +4.83] | 0.0068 | replicated |
+| R4: gain fresh/E_auth > gain LS/E_erg | -1.41 | [-1.76, -1.05] | 1.0000 | not replicated |
+| R5: removal gain on M0 > 0 | +5.63 | [+5.32, +5.94] | 0.0068 | replicated |
+| R5: removal gain on O3 < 0.5 | +1.16 | [+0.92, +1.40] | 1.0000 | not required (H-4A3 not confirmed) |
+| R6: O3 > M0 | +9.16 | [+8.66, +9.67] | 0.0068 | replicated |
+| R7: V2V on M0 > 0 | +7.09 | [+6.49, +7.69] | 0.0068 | replicated |
 
-- **رأی با K20000:** R1 تکرار شد, R2 تکرار شد, R3 تکرار شد, R4 تکرار نشد, R5a تکرار شد, R5b لازم نبود (H-4A3 تأیید نشد), R6 تکرار شد, R7 تکرار شد.
-- **آموزش DDPG:** 43 دقیقه، ۱۰٬۰۰۰ گام روی بذرهای ۱۰۰ تا ۱۰۷. J اعتبارسنجی از 39.38 به 38.61 رسید. سیاست ثابت ۰٫۵ برابر 39.80 است، پس DDPG فقط کمی از سیاست ثابت بهتر شد.
+- **Verdict with K20000:** R1 replicated, R2 replicated, R3 replicated, R4 not replicated, R5a replicated, R5b not required (H-4A3 not confirmed), R6 replicated, R7 replicated.
+- **DDPG training:** 43 minutes, 10,000 steps on seeds 100 to 107. The validation J went from 39.38 to 38.61. The constant 0.5 policy is 39.80, so DDPG became only slightly better than the constant policy.
 
-### B1: بررسی سلامت M0 (بدون هیچ تنظیمی)
+### B1: sanity check of M0 (without any tuning)
 
-| بار | موفقیت٪ شبیه‌ساز / نویسندگان | شکست در شیار | خودروی بدون بار | بهره‌وری BS | بهره‌وری UAV | جملهٔ غالب٪ محلی/ارسال/صف (شبیه‌ساز — نویسندگان) | اختلاف > ۵ واحد درصد |
+| Load | Success % simulator / authors | Failures per slot | Unloaded vehicles | BS utilization | UAV utilization | Dominant term % local/transmission/queue (simulator — authors) | Difference > 5 pp |
 |---|---|---|---|---|---|---|---|
-| 30 | 94.6 / 97.2 | 1.59 / 1.05 | 20.1 / 12.2 | 1.00 / 0.99 | 0.54 / 0.51 | 14/24/62 — 33/52/14 | نه |
-| 35 | 90.6 / 94.8 | 3.06 / 2.15 | 17.1 / 8.6 | 1.00 / 1.00 | 0.64 / 0.63 | 35/14/51 — 12/44/44 | نه |
-| 40 | 85.4 / 92.5 | 5.13 / 3.25 | 14.4 / 6.6 | 1.00 / 1.00 | 0.71 / 0.72 | 44/22/34 — 18/48/34 | بله |
-| 45 | 71.0 / 87.5 | 11.01 / 5.55 | 11.7 / 5.3 | 1.00 / 1.00 | 0.77 / 0.78 | 65/19/16 — 29/30/41 | بله |
-| 50 | 59.6 / 81.7 | 16.36 / 8.65 | 9.2 / 2.6 | 1.00 / 1.00 | 0.82 / 0.82 | 72/16/12 — 41/12/47 | بله |
+| 30 | 94.6 / 97.2 | 1.59 / 1.05 | 20.1 / 12.2 | 1.00 / 0.99 | 0.54 / 0.51 | 14/24/62 — 33/52/14 | no |
+| 35 | 90.6 / 94.8 | 3.06 / 2.15 | 17.1 / 8.6 | 1.00 / 1.00 | 0.64 / 0.63 | 35/14/51 — 12/44/44 | no |
+| 40 | 85.4 / 92.5 | 5.13 / 3.25 | 14.4 / 6.6 | 1.00 / 1.00 | 0.71 / 0.72 | 44/22/34 — 18/48/34 | yes |
+| 45 | 71.0 / 87.5 | 11.01 / 5.55 | 11.7 / 5.3 | 1.00 / 1.00 | 0.77 / 0.78 | 65/19/16 — 29/30/41 | yes |
+| 50 | 59.6 / 81.7 | 16.36 / 8.65 | 9.2 / 2.6 | 1.00 / 1.00 | 0.82 / 0.82 | 72/16/12 — 41/12/47 | yes |
 
-شبیه‌ساز در بارهای ۴۰ تا ۵۰ موفقیت کمتری دارد و خودروی بدون بار بیشتری دارد، چون تولید وظیفه‌اش با نویسندگان فرق دارد. این اختلاف بیش از ۵ واحد درصد است. هیچ تنظیمی انجام نشد و کار ادامه یافت.
+The simulator has lower success at loads 40 to 50 and more unloaded vehicles, because its task generation differs from the authors'. This difference is more than 5 pp. No tuning was done and the work continued.
 
-## زمان
+## Time
 
-- **نسخهٔ سریع بهترین روش (M5O3_B30):** یک پردازش تنها روی ۱۰۰ برش. LP گرم مرحلهٔ ۳ در همهٔ نقطه‌های حل LP، و FIFO برداری.
+- **Fast version of the best method (M5O3_B30):** a single process on 100 frames. The warm LP of step 3 at every LP solve point, and vectorized FIFO.
 
-| نسخه | میانه s | صدک ۹۵ s | ٪برش ≤ ۱ s | موفقیت٪ | موفقیت٪ اصلی | J | J اصلی | برش‌های با شکست یکسان |
+| Version | Median s | 95th percentile s | % frames ≤ 1 s | Success % | Original success % | J | Original J | Frames with the same failures |
 |---|---|---|---|---|---|---|---|---|
 | warm | 3.63 | 4.24 | 23 | 96.15 | 96.17 | 29.90 | 29.90 | 89/100 |
 
-- **هدف ۱ ثانیه برای M5O3_B30 به‌دست نیامد.** هر ارزیابی کاندید یک جست‌وجوی O3 با ۲۰۰ ارزیابی FIFO را اجرا می‌کند. O3 به‌تنهایی (حدود ۰٫۳ تا ۱٫۳ ثانیه) بهترین گزینهٔ بی‌درنگ است.
-- **زمان‌سنجی تک‌پردازشی همهٔ روش‌ها روی ۲۵ برش انجام نشد** (کمبود توکن). زمان‌های جدول اصلی از اجرای ۶ تا ۷ پردازشی‌اند و فقط برای مقایسهٔ نسبی معتبرند.
+- **The 1-s target was not reached for M5O3_B30.** Each candidate evaluation runs an O3 search with 200 FIFO evaluations. O3 alone (about 0.3 to 1.3 s) is the best real-time option.
+- **Single-process timing of all methods on 25 frames was not done** (run interrupted: insufficient resources). The times in the main table come from 6- to 7-process runs and are valid only for relative comparison.
 
-## انحراف‌ها از برنامه
+## Deviations from the plan
 
-1. **بخش ب: LP گرم و بازگشت به LP سرد.** اجرای اول بخش ب بعد از ۶ کار از ۵۰ کار متوقف شد، چون HiGHS گرم وضعیت «Unknown» داد. برای اجرای ادامه، هر بار که LP گرم شکست بخورد مدل از نو ساخته می‌شود و همان LP با حل‌کنندهٔ سرد حل می‌شود. نتایج ۶ کار اول بی‌تغییر ماندند.
-2. **`authors_like`، یک RB برای هر لینک:** هر لینک دارای بار پیش از تقسیم بقیه یک واحد RB می‌گیرد. در برنامه نبود. دلیل: داده‌های نویسندگان هیچ لینک دارای بار خالی ندارند و لینک خالی حفرهٔ نرخ صفر LP را باز می‌کند.
-3. **بهترین روش بخش الف** طبق قاعدهٔ ثبت‌شده M5O3_B30 شد و V2V بخش‌های الف و ب روی آن اجرا شد.
-4. **زمان‌سنجی:** زمان‌سنجی تک‌پردازشی ۲۵ برش برای همهٔ روش‌ها انجام نشد (کمبود توکن). فقط نسخهٔ سریع بهترین روش تنها اجرا شد.
-5. **`authors_like` چه چیزهایی را از نویسندگان دارد:** طیف و ۱۱۰ منبع، فرمول‌های کانال و علامت، LP، ارزیاب FIFO، Qi/Qu تاریخی (میانگین داده‌های نویسندگان برای هر بار و سطح وظیفه) و بازهٔ توان [۹، ۲۳].
-6. **تفاوت‌های باقی‌ماندهٔ شبیه‌ساز با کد نویسندگان:** تحرک (شبکهٔ سه‌خیابانهٔ ۵۰/۱۵۰/۲۵۰، احتمال پیچ ۰٫۵، ورود از لبهٔ مقابل)، تولید وظیفه (احتمال‌های برابر و تنظیم تا رسیدن به بار)، برنامه‌ریزی مسیر پهپاد (SOCP شبیه‌ساز)، شیوهٔ نرمال‌سازی هزینهٔ اتصال، سایهٔ AR(1) شبیه‌ساز، و ساختار DDPG (بازیگر مشترک، بدون تنزیل). جهت و سرعت خودروها در V2V دقیق از شبیه‌ساز گرفته شد.
-7. **ارزیابی مستقل:** «frozen» است، یعنی کسرهای offloading ثابت می‌مانند (در برنامه ثبت شده بود). برای روش‌های LP، نسخهٔ «حل دوبارهٔ LP» در `step4_results.json` هست.
+1. **Part B: warm LP and fallback to the cold LP.** The first run of Part B stopped after 6 of 50 jobs, because the warm HiGHS returned status "Unknown". For the continuation run, whenever the warm LP fails the model is rebuilt and the same LP is solved with the cold solver. The results of the first 6 jobs stayed unchanged.
+2. **`authors_like`, one RB per link:** each loaded link gets one RB unit before the rest are divided. This was not in the plan. Reason: the authors' data have no empty loaded link, and an empty link opens the zero-rate loophole of the LP.
+3. **The best method of Part A** under the registered rule became M5O3_B30, and the V2V of Parts A and B was run on it.
+4. **Timing:** single-process timing of 25 frames was not done for all methods (run interrupted: insufficient resources). Only the fast version of the best method was run alone.
+5. **What `authors_like` takes from the authors:** the spectrum and the 110 resources, the channel formulas and sign, the LP, the FIFO evaluator, historical Qi/Qu (mean of the authors' data for each load and task level) and the power range [9, 23].
+6. **Remaining differences of the simulator from the authors' code:** mobility (three-street grid 50/150/250, turn probability 0.5, entry from the opposite edge), task generation (equal probabilities and adjustment until the load is reached), UAV trajectory planning (the simulator's SOCP), the way the association cost is normalized, the simulator's AR(1) shadowing, and the DDPG structure (shared actor, no discount). The direction and speed of vehicles in V2V were taken exactly from the simulator.
+7. **Independent evaluation:** it is "frozen", i.e. the offloading fractions stay fixed (this was registered in the plan). For the LP methods, the "LP solved again" version is in `step4_results.json`.
 
-## فایل‌ها
+## Files
 
-- **برنامه:** `step4_plan.md`.
-- **کد:** `step4_common.py`، `step4_a0.py`، `step4_a.py`، `step4_b.py`، `step4_fast.py`، `step4_stats.py`، `step4_report.py`.
-- **شبیه‌ساز:** `uavmec/uavmec/authors_like.py` و تغییرهای `uavmec/scripts/gen_episodes.py` و `uavmec/scripts/train_ddpg.py`.
-- **خروجی:** `step4_results.json`، `step4_a0.json`، `step4_a_per_frame.csv`، `step4_b_per_slot.csv`، `*.jsonl`، `*.log`.
+- **Plan:** `step4_plan.md`.
+- **Code:** `step4_common.py`, `step4_a0.py`, `step4_a.py`, `step4_b.py`, `step4_fast.py`, `step4_stats.py`, `step4_report.py`.
+- **Simulator:** `uavmec/uavmec/authors_like.py` and the changes to `uavmec/scripts/gen_episodes.py` and `uavmec/scripts/train_ddpg.py`.
+- **Output:** `step4_results.json`, `step4_a0.json`, `step4_a_per_frame.csv`, `step4_b_per_slot.csv`, `*.jsonl`, `*.log`.

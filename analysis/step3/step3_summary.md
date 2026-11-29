@@ -1,12 +1,12 @@
-# خلاصهٔ مرحلهٔ ۳: اطلاعات واقعی کانال و کمک خودروهای بدون بار (V2V)
+# Step 3 summary: real channel information and help from unloaded vehicles (V2V)
 
-همه چیز روی همان ۱۰۰ برش ذخیره‌شدهٔ نویسندگان است. هیچ LLM یا API صدا زده نشد. کد نویسندگان تغییر نکرد: در پایان ۹۷۲ فایل بررسی شد و ۰ تغییر، ۰ حذف و ۰ افزوده داشت. برنامهٔ ثبت‌شده در `step3_plan.md` است.
+Everything is on the same 100 frames stored by the authors. No LLM or API was called. The authors' code did not change: at the end 972 files were checked, with 0 changed, 0 removed and 0 added. The registered plan is in `step3_plan.md`.
 
-## جدول اصلی: روش × ارزیاب (تصمیم LS، یعنی فقط کانال مقیاس‌بزرگ)
+## Main table: method × evaluator (LS decision, i.e. large-scale channel only)
 
-موفقیت یعنی سهم خودروهای دارای بار با تأخیر ≤ ۱ ثانیه. ستون‌های تأخیر، J و انرژی با ارزیاب داخلی (E_erg) هستند. زمان، میانهٔ زمان تصمیم در یک پردازش تنها روی ۲۵ برش است. برای ردیف‌های V2V فقط ارزیاب داخلی اجرا شد.
+Success means the share of loaded vehicles with delay ≤ 1 s. The delay, J and energy columns are with the internal evaluator (E_erg). Time is the median decision time in a single process over 25 frames. For the V2V rows only the internal evaluator was run.
 
-| روش | موفقیت٪ E_auth | موفقیت٪ E_erg | موفقیت٪ E_erg_phys | موفقیت٪ ÷۵۰ (E_erg) | تأخیر (E_erg) | J (E_erg) | انرژی (E_erg) | زمان میانه s |
+| Method | Success % E_auth | Success % E_erg | Success % E_erg_phys | Success % ÷50 (E_erg) | Delay (E_erg) | J (E_erg) | Energy (E_erg) | Median time s |
 |---|---|---|---|---|---|---|---|---|
 | M0 | 90.77 | 90.74 | 90.35 | 91.74 | 29.61 | 35.68 | 1163.1 | 0.014 |
 | M1 | 89.89 | 89.86 | 89.64 | 90.98 | 29.73 | 35.33 | 1167.5 | 0.014 |
@@ -26,9 +26,9 @@
 | M5_B30+V2V|R150|k2|random | — | 93.55 | — | 94.22 | 28.26 | 32.43 | 1164.0 | 0.530 |
 | M5_B30+V2V|R150|k4|least-damage | — | 93.99 | — | 94.60 | 27.95 | 32.24 | 1155.9 | 3.891 |
 
-## همان جدول با تصمیم fresh (فیدینگ همان برش، مثل مرحلهٔ ۲)
+## The same table with the fresh decision (fading of the same frame, as in step 2)
 
-| روش | موفقیت٪ E_auth | موفقیت٪ E_erg | موفقیت٪ E_erg_phys | موفقیت٪ ÷۵۰ (E_auth) | تأخیر (E_auth) | J (E_auth) | انرژی (E_auth) | زمان میانه s |
+| Method | Success % E_auth | Success % E_erg | Success % E_erg_phys | Success % ÷50 (E_auth) | Delay (E_auth) | J (E_auth) | Energy (E_auth) | Median time s |
 |---|---|---|---|---|---|---|---|---|
 | M0 | 90.77 | 90.74 | 90.35 | 91.78 | 29.60 | 35.64 | 1162.9 | 0.014 |
 | M1 | 89.89 | 89.86 | 89.64 | 91.00 | 29.77 | 35.39 | 1167.5 | 0.014 |
@@ -49,44 +49,44 @@
 | M5_B30+V2V|R150|k2|random | 93.94 | — | — | 94.59 | 27.81 | 31.60 | 1172.8 | 0.532 |
 | M5_B30+V2V|R150|k4|least-damage | 94.65 | — | — | 95.22 | 27.47 | 31.93 | 1161.5 | 3.899 |
 
-## رأی فرضیه‌ها (تصمیم LS، ارزیابی E_erg، ۱۰۰ برش)
+## Hypothesis verdicts (LS decision, E_erg evaluation, 100 frames)
 
-| فرضیه | A | B | اختلاف (واحد درصد) | CI ۹۵٪ | Holm | بهتر/برابر/بدتر | رأی |
+| Hypothesis | A | B | Difference (pp) | 95% CI | Holm | Better/equal/worse | Verdict |
 |---|---|---|---|---|---|---|---|
-| H-A1: M5_B30 > M0 | 92.79 | 90.74 | +2.05 | [+1.65, +2.48] | <0.0001 | 55/45/0 | تأیید |
-| H-A2: M1 بهتر از M0 نیست | 89.86 | 90.74 | -0.88 | [-1.35, -0.42] | 1.00 | 14/49/37 | تأیید |
-| H-A3: C1_B10 > C2_B10 | 91.46 | 90.15 | +1.32 | [+1.10, +1.52] | <0.0001 | 65/27/8 | تأیید |
-| H-A3: C1_B30 > C2_B30 | 92.30 | 89.95 | +2.35 | [+2.08, +2.63] | <0.0001 | 80/14/6 | تأیید |
-| H-B1: M0+V2V > M0 | 92.12 | 90.74 | +1.38 | [+1.13, +1.65] | <0.0001 | 60/40/0 | تأیید |
-| H-B2: M5_B30+V2V > M5_B30 | 93.55 | 92.79 | +0.76 | [+0.47, +1.07] | <0.0001 | 40/60/0 | تأیید |
-| H-B3: G_LS ≥ 0.7·G_fresh | +1.38 | +1.38 | +0.42 | کران پایین یک‌طرفه +0.29 | — | نسبت 1.00 | تأیید |
+| H-A1: M5_B30 > M0 | 92.79 | 90.74 | +2.05 | [+1.65, +2.48] | <0.0001 | 55/45/0 | confirmed |
+| H-A2: M1 is not better than M0 | 89.86 | 90.74 | -0.88 | [-1.35, -0.42] | 1.00 | 14/49/37 | confirmed |
+| H-A3: C1_B10 > C2_B10 | 91.46 | 90.15 | +1.32 | [+1.10, +1.52] | <0.0001 | 65/27/8 | confirmed |
+| H-A3: C1_B30 > C2_B30 | 92.30 | 89.95 | +2.35 | [+2.08, +2.63] | <0.0001 | 80/14/6 | confirmed |
+| H-B1: M0+V2V > M0 | 92.12 | 90.74 | +1.38 | [+1.13, +1.65] | <0.0001 | 60/40/0 | confirmed |
+| H-B2: M5_B30+V2V > M5_B30 | 93.55 | 92.79 | +0.76 | [+0.47, +1.07] | <0.0001 | 40/60/0 | confirmed |
+| H-B3: G_LS ≥ 0.7·G_fresh | +1.38 | +1.38 | +0.42 | one-sided lower bound +0.29 | — | ratio 1.00 | confirmed |
 
-- **H-A1 تأیید شد**، ولی عدد ۲٫۰۵ کمی خوش‌بینانه است. راستی‌آزما و ارزیاب نهایی از همان ۲۰۰ نمونهٔ فیدینگ استفاده می‌کنند. با نمونه‌های مستقل (K=20000) سود به +1.48 و با E_auth به +0.94 واحد درصد می‌رسد. هر دو هنوز بالای مرز ۰٫۵ هستند.
-- **H-A2 تأیید شد:** لایهٔ LLM نویسندگان (M1) نه‌تنها بهتر نیست، بلکه ۰٫۸۸ واحد درصد بدتر است.
-- **H-A3 تأیید شد،** ولی C2 همان پیشنهادهای M3 بدون تأیید است، نه C1 بدون تأیید. باز هم مثل مرحلهٔ ۲، پیشنهاددهندهٔ تصادفی تأییدشده (C1_B30) از M3_B30 بهتر است (سود ۱٫۵۶ در برابر ۰٫۹۸ واحد درصد).
-- **H-B1 و H-B2 تأیید شدند و با نمونه‌های مستقل هم پایدارند** (+1.36 و +0.72). سود روی M5 حدود 55٪ سود روی M0 است، پس دو سود کاملاً جمع نمی‌شوند. چون V2V راستی‌آزمایی می‌شود، بدتر شدن ممکن نیست و p کوچک تا حدی با ساخت به دست می‌آید؛ بزرگی اثر مهم‌تر است.
-- **H-B3 تأیید شد** (نسبت 1.00). این انتظار می‌رفت: کمک V2V به فیدینگ سریع تکیه ندارد.
+- **H-A1 was confirmed**, but the figure 2.05 is somewhat optimistic. The verifier and the final evaluator use the same 200 fading samples. With independent samples (K=20000) the gain becomes +1.48 and with E_auth +0.94 pp. Both are still above the 0.5 boundary.
+- **H-A2 was confirmed:** the authors' LLM layer (M1) is not only not better, it is 0.88 pp worse.
+- **H-A3 was confirmed,** but C2 is the M3 proposals without verification, not C1 without verification. Again, as in step 2, the verified random proposer (C1_B30) is better than M3_B30 (gain 1.56 versus 0.98 pp).
+- **H-B1 and H-B2 were confirmed and also hold with independent samples** (+1.36 and +0.72). The gain on M5 is about 55% of the gain on M0, so the two gains do not fully add up. Because V2V is verified, getting worse is impossible and the small p is partly obtained by construction; the size of the effect matters more.
+- **H-B3 was confirmed** (ratio 1.00). This was expected: the V2V help does not rely on fast fading.
 
-## مهم‌ترین نکته‌ها
+## Key points
 
-1. **سود مرحلهٔ ۲ بیشتر از فیدینگ سریع بود و در حالت واقعی باقی نمی‌ماند.** M5_B30 که با فیدینگ همان برش تصمیم می‌گیرد، زیر E_auth ۲٫۶۳ واحد درصد سود دارد، ولی زیر E_erg فقط ۰٫۵۵ (Holm برابر ۰٫۰۸۵). M4 زیر E_erg دقیقاً همان M0 است. جدول پایین را ببینید.
-2. **با اطلاعات مقیاس‌بزرگ هم سود واقعی هست، ولی کمتر:** M5_B30 با تصمیم LS حدود ۱٫۵ واحد درصد سود روی نمونه‌های مستقل دارد. این سود بیشتر از جست‌وجوی توان و تعداد RB با راستی‌آزما می‌آید.
-3. **V2V سود کوچک ولی پایدار دارد:** حدود ۱٫۴ واحد درصد روی M0 و ۰٫۷ روی M5_B30، با تغییر حذف تصادفی RB. انرژی هم کم می‌شود، چون با فرمول نویسندگان محاسبه روی CPU کمک‌کننده (۰٫۵ GHz) ارزان‌تر از BS و UAV است. در بار ۳۰ سود V2V معنادار نیست، با وجود اینکه خودروی بدون بار بیشتری هست، چون شکست کمتری برای رفع کردن وجود دارد. در بار ۵۰ هم ۷۶٪ خودروهای دارای بار کمک‌کننده ندارند.
-4. **هشدار دربارهٔ «least-damage»:** حذف RB با این قاعده **حتی بدون هیچ کمک‌کننده‌ای** موفقیت M0 را +2.59 واحد درصد (k=4، نمونه‌های مستقل) بالا می‌برد. یعنی دور ریختن طیف «کمک» می‌کند، که از نظر فیزیکی بی‌معناست. علتش این است که LP نویسندگان صف FIFO را نمی‌بیند و جست‌وجوی ۲۱۴ حالتی حذف، LP را به جواب بهتری برای ارزیاب هل می‌دهد. پس بیشتر سود سلول‌های least-damage مال V2V نیست. سهم واقعی V2V در آن سلول‌ها (k=4، نمونه‌های مستقل) روی M0 حدود 0.38 و روی M5_B30 فقط 0.06 واحد درصد است. بهترین روش طبق قاعدهٔ ثبت‌شده (M5_B30+V2V، R=150، k=4، least-damage) به همین دلیل بهترین است.
-5. **زمان واقعی:** نسخهٔ اصلی بهترین روش 6.3 ثانیه در هر برش زمان می‌برد. نسخهٔ بهینه میانهٔ 0.91 و صدک ۹۵ برابر 1.06 ثانیه دارد (80٪ برش‌ها ≤ ۱ ثانیه). با توقف زودهنگام میانه 0.74 و صدک ۹۵ برابر 0.97 ثانیه است (99٪ برش‌ها ≤ ۱ ثانیه). پس هدف ۱ ثانیه فقط با توقف زودهنگام و تقریباً به‌دست می‌آید.
+1. **The step-2 gain came mostly from fast fading and does not survive in the realistic case.** M5_B30, which decides with the fading of the same frame, has a 2.63 pp gain under E_auth, but only 0.55 under E_erg (Holm 0.085). M4 under E_erg is exactly M0. See the table below.
+2. **With large-scale information there is still a real gain, but smaller:** M5_B30 with the LS decision has a gain of about 1.5 pp on independent samples. This gain comes mostly from the verified search over power and RB count.
+3. **V2V has a small but stable gain:** about 1.4 pp on M0 and 0.7 on M5_B30, with the random-RB-removal variant. Energy also decreases, because with the authors' formula computing on the helper's CPU (0.5 GHz) is cheaper than on the BS and UAV. At load 30 the V2V gain is not significant, even though there are more unloaded vehicles, because there are fewer failures to fix. At load 50, 76% of the loaded vehicles have no helper.
+4. **Warning about "least-damage":** RB removal with this rule raises the success of M0 by +2.59 pp **even without any helper** (k=4, independent samples). That is, throwing spectrum away "helps", which is physically meaningless. The cause is that the authors' LP does not see the FIFO queue and the 214-case removal search pushes the LP towards a better answer for the evaluator. So most of the gain in the least-damage cells is not due to V2V. The real share of V2V in those cells (k=4, independent samples) is about 0.38 on M0 and only 0.06 pp on M5_B30. The best method under the registered rule (M5_B30+V2V, R=150, k=4, least-damage) is the best for this reason.
+5. **Real time:** the original version of the best method takes 6.3 s per frame. The optimized version has a median of 0.91 and a 95th percentile of 1.06 s (80% of frames ≤ 1 s). With early stopping the median is 0.74 and the 95th percentile 0.97 s (99% of frames ≤ 1 s). So the 1-s target is reached only with early stopping, and only approximately.
 
-## سود با تصمیم fresh در برابر LS (موفقیت، اختلاف با M0 در همان ارزیاب)
+## Gain with the fresh versus the LS decision (success, difference to M0 on the same evaluator)
 
-| روش (سود نسبت به M0) | تصمیم fresh، ارزیابی E_auth | تصمیم fresh، ارزیابی E_erg | تصمیم LS، ارزیابی E_erg | تصمیم LS، ارزیابی E_auth |
+| Method (gain over M0) | Decision fresh, evaluation E_auth | Decision fresh, evaluation E_erg | Decision LS, evaluation E_erg | Decision LS, evaluation E_auth |
 |---|---|---|---|---|
 | M3_B30 | +1.14 [+0.89, +1.40] | +0.44 [+0.15, +0.74] | +0.98 [+0.74, +1.24] | +0.45 [+0.22, +0.71] |
 | C1_B30 | +1.47 [+1.29, +1.65] | +0.90 [+0.68, +1.12] | +1.56 [+1.35, +1.77] | +0.84 [+0.69, +1.00] |
 | M5_B30 | +2.63 [+2.27, +2.99] | +0.55 [+0.22, +0.90] | +2.05 [+1.64, +2.48] | +0.94 [+0.65, +1.24] |
 | M4 | +0.86 [+0.64, +1.08] | +0.00 [+0.00, +0.00] | — | — |
 
-## اختلاف موفقیت برای هر بار (واحد درصد، H = Holm)
+## Success difference per load (pp, H = Holm)
 
-| روش ← مرجع | 30 | 35 | 40 | 45 | 50 | همه |
+| Method vs reference | 30 | 35 | 40 | 45 | 50 | All |
 |---|---|---|---|---|---|---|
 | M5_B30@LS/E_erg | +0.55 H=0.68 | +1.66 H=0.0181 | +3.10 H=0.0104 | +2.66 H=0.0198 | +2.30 H=0.0503 | +2.05 H=<0.0001 |
 | M1@LS/E_erg | -0.24 H=1.00 | -1.35 H=0.0740 | -1.28 H=0.14 | -0.98 H=0.84 | -0.55 H=0.99 | -0.88 H=0.0045 |
@@ -94,11 +94,11 @@
 | M5_B30+V2V|R150|k2|random@LS/E_erg | +0.56 H=0.10 | +0.24 H=1.00 | +0.29 H=0.33 | +1.09 H=0.0176 | +1.63 H=0.0154 | +0.76 H=<0.0001 |
 | M5_B30@fresh/E_auth | +0.71 H=0.95 | +1.93 H=0.0202 | +3.22 H=0.0103 | +3.99 H=0.0057 | +3.33 H=0.0083 | +2.63 H=<0.0001 |
 
-## بررسی بیش‌برازش و حذف RB (افزوده بعد از دیدن نتایج)
+## Check of over-fitting and RB removal (added after seeing the results)
 
-تصمیم‌ها روی ۲۰۰ نمونه گرفته شده‌اند و همان حالت نهایی با نمونه‌های مستقل و با E_auth دوباره سنجیده شده است. ردیف «removal-only» یعنی حذف RB با least-damage بدون هیچ کمک‌کننده.
+Decisions were made on 200 samples and the same final state was re-scored with independent samples and with E_auth. The "removal-only" row means RB removal with least-damage without any helper.
 
-| روش (مرجع: M0 یا M5_B30) | همان نمونه‌های K=200 | نمونه‌های مستقل K=20000 | E_auth |
+| Method (reference: M0 or M5_B30) | Same K=200 samples | Independent K=20000 samples | E_auth |
 |---|---|---|---|
 | M5_B30 | +2.05 [+1.64, +2.47] | +1.48 [+1.12, +1.86] | +0.94 [+0.65, +1.24] |
 | M0+V2V|R150|k2|random | +1.38 [+1.13, +1.65] | +1.36 [+1.13, +1.60] | +1.14 [+0.86, +1.43] |
@@ -110,9 +110,9 @@
 | M5_B30+removal-only|k4 | +0.83 [+0.41, +1.26] | +1.22 [+0.78, +1.66] | +0.91 [+0.53, +1.30] |
 | M5_B30+V2V|R150|k4|least-damage | +1.20 [+0.72, +1.66] | +1.28 [+0.84, +1.71] | +1.38 [+0.95, +1.81] |
 
-## جدول کامل V2V
+## Full V2V table
 
-| تصمیم | شروع | R | k | حذف RB | موفقیت٪ | سود (CI ۹۵٪) | جفت ممکن | جفت فعال | ٪برش‌ها با V2V | تغییر انرژی | گلوگاه شکست‌ها محلی/V2I/UAV/V2V | زمان میانه s |
+| Decision | Start | R | k | RB removal | Success % | Gain (95% CI) | Possible pairs | Active pairs | % frames with V2V | Energy change | Bottleneck of failures local/V2I/UAV/V2V | Median time s |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | LS | M0+V2V | 100 | 2 | random | 91.97 | +1.23 [+0.98, +1.50] | 5.25 | 3.15 | 72 | -15.3 | 1.10/0.75/1.68/0.06 | 0.097 |
 | LS | M0+V2V | 100 | 2 | least-damage | 93.37 | +2.63 [+2.21, +3.09] | 5.25 | 3.52 | 94 | -21.0 | 1.05/0.52/1.37/0.03 | 3.479 |
@@ -147,75 +147,75 @@
 | fresh | M5_B30+V2V | 150 | 4 | random | 93.96 | +0.55 [+0.36, +0.76] | 5.56 | 1.62 | 40 | -10.7 | 0.84/0.51/1.33/0.02 | 0.517 |
 | fresh | M5_B30+V2V | 150 | 4 | least-damage | 94.65 | +1.25 [+0.83, +1.69] | 5.56 | 3.02 | 80 | -20.7 | 0.73/0.50/1.14/0.02 | 3.899 |
 
-در جدول بالا گلوگاه V2V در خودروهای شکست‌خورده تقریباً هیچ‌وقت تعیین‌کننده نیست؛ بیشترین کاهش در جملهٔ UAV و V2I دیده می‌شود. زمان سلول‌های least-damage شامل جست‌وجوی حذف (حدود ۲۱۴ حل LP) است.
+In the table above the V2V bottleneck is almost never decisive for the failed vehicles; the largest reduction is seen in the UAV and V2I terms. The time of the least-damage cells includes the removal search (about 214 LP solves).
 
-## بخش ج: زمان واقعی
+## Part C: real time
 
-زمان همهٔ روش‌ها در جدول‌های اصلی آمده است: یک پردازش تنها، ۲۵ برش از پیش انتخاب‌شده. روش بهینه‌شده طبق قاعدهٔ ثبت‌شده، روش غیرکنترلی با بیشترین موفقیت زیر LS و E_erg است: M5_B30+V2V، R=150، k=4، least-damage.
+The time of all methods is given in the main tables: a single process, 25 preselected frames. The method optimized under the registered rule is the non-control method with the highest success under LS and E_erg: M5_B30+V2V, R=150, k=4, least-damage.
 
-| نسخه | برش | میانه s | صدک ۹۵ s | بیشینه s | ٪برش ≤ ۱ s | موفقیت٪ | موفقیت٪ اصلی | J | J اصلی | برش‌های با تعداد شکست یکسان |
+| Version | Frames | Median s | 95th percentile s | Max s | % frames ≤ 1 s | Success % | Original success % | J | Original J | Frames with the same failure count |
 |---|---|---|---|---|---|---|---|---|---|---|
-| اصلی (بدون بهینه‌سازی) | 25 | 6.35 | 6.79 | 7.11 | 0 | 93.94 | 93.94 | 32.34 | 32.34 | 25/25 |
-| بهینه: LP گرم + FIFO برداری + حافظهٔ ظرفیت | 100 | 0.91 | 1.06 | 1.09 | 80 | 94.03 | 93.99 | 32.31 | 32.24 | 92/100 |
-| بهینه + توقف زودهنگام | 100 | 0.74 | 0.97 | 1.01 | 99 | 93.94 | 93.99 | 32.42 | 32.24 | 78/100 |
+| Original (not optimized) | 25 | 6.35 | 6.79 | 7.11 | 0 | 93.94 | 93.94 | 32.34 | 32.34 | 25/25 |
+| Optimized: warm LP + vectorized FIFO + capacity cache | 100 | 0.91 | 1.06 | 1.09 | 80 | 94.03 | 93.99 | 32.31 | 32.24 | 92/100 |
+| Optimized + early stop | 100 | 0.74 | 0.97 | 1.01 | 99 | 93.94 | 93.99 | 32.42 | 32.24 | 78/100 |
 
-- **نسخهٔ بهینه** همان روش و همان قاعده‌ها را دارد. تغییرها: یک مدل HiGHS زنده برای هر برش که فقط درایه‌های تغییرکرده را عوض می‌کند و از پایهٔ قبلی شروع می‌کند، FIFO بدون حلقه، و حافظهٔ ظرفیت هر خودرو.
-- **بررسی برابری:** هدف LP با LP اصلی حداکثر ۲e-9 اختلاف دارد و تأخیر و انرژی با ارزیاب اصلی حداکثر ۴e-16 و ۲e-13.
-- **چرا جواب کمی فرق می‌کند:** LP جواب بهینهٔ یکتا ندارد (چند رأس با همان هدف). شروع گرم ممکن است به رأس دیگری برسد که FIFO آن را کمی متفاوت می‌بیند. نسخهٔ گرم در 92 از ۱۰۰ برش همان تعداد شکست را دارد؛ اختلاف میانگین موفقیت +0.04 واحد درصد است. حتی اختلاف ۱e-15 در نرخ‌ها نتیجهٔ نسخهٔ زودهنگام را ۰٫۱۴ واحد درصد جابه‌جا کرد. پس اختلاف‌های کمتر از حدود ۰٫۲ واحد درصد در این مدل نویز عددی‌اند.
-- **توقف زودهنگام** عمداً جواب را عوض می‌کند، چون جست‌وجو زودتر می‌ایستد: موفقیت 93.94٪ در برابر 93.99٪.
+- **The optimized version** has the same method and the same rules. Changes: one live HiGHS model per frame that changes only the modified entries and starts from the previous basis, FIFO without loops, and a per-vehicle capacity cache.
+- **Equivalence check:** the LP objective differs from the original LP by at most 2e-9, and delay and energy differ from the original evaluator by at most 4e-16 and 2e-13.
+- **Why the answer differs slightly:** the LP has no unique optimal solution (several vertices with the same objective). The warm start can reach another vertex, which FIFO sees slightly differently. The warm version has the same failure count in 92 of 100 frames; the difference in mean success is +0.04 pp. Even a 1e-15 difference in rates moved the result of the early version by 0.14 pp. So differences below about 0.2 pp in this model are numerical noise.
+- **Early stopping** changes the answer on purpose, because the search stops earlier: success 93.94% versus 93.99%.
 
-## بخش ۰: بازرسی داده
+## Part 0: data audit
 
-- **در هر برش ذخیره شده:** موقعیت خودروها و پهپادها، بار، اتصال، `v2i_abs`، `v2u_pathloss`، فیدینگ سریع، تخصیص و توان.
-- **ذخیره نشده:** جهت، سرعت و خط حرکت. جهت از جابه‌جایی بین برش‌ها استخراج شد؛ برای 18٪ خودروها نامعلوم ماند (پیچ یا خروج از صحنه) و آنها کنار گذاشته شدند. بیشترین گام 33.5 متر است، پس برش‌ها پشت‌سرهم و ۱ ثانیه‌ای هستند.
-- **ثابت‌ها:** چرخهٔ CPU برای هر بیت (1000) و فرکانس محلی (0.5 GHz) ثابت کدند و برای هر خودرو جدا ذخیره نشده‌اند. بارها فقط ۰، ۰٫۵، ۱ و ۲ مگابیت‌اند.
-- **کانال:**
-  - `v2u_pathloss` از موقعیت‌ها با خطای 0.0 دسی‌بل بازسازی شد. در کد، V2U سایه ندارد.
-  - `v2i_abs` جمع افت مسیر و سایه است. باقی‌ماندهٔ آن بعد از کم کردن افت مسیر بازسازی‌شده میانگین 0.22 و انحراف معیار 8.05 دسی‌بل دارد (نویسندگان: ۸) و همبستگی‌اش بین برش‌ها 0.77 است. پس سایه همان سایهٔ همبستهٔ کد است.
-  - نرخ‌های ذخیره‌شده از «بازسازی + فیدینگ ذخیره‌شده» با خطای حداکثر 1e-10 مگابیت بر ثانیه بازتولید شدند.
+- **Stored in each frame:** positions of vehicles and UAVs, load, association, `v2i_abs`, `v2u_pathloss`, fast fading, allocation and power.
+- **Not stored:** direction, speed and lane. Direction was inferred from the displacement between frames; for 18% of vehicles it stayed unknown (turn or leaving the scene) and they were left out. The largest step is 33.5 m, so the frames are consecutive and 1 s apart.
+- **Constants:** CPU cycles per bit (1000) and the local frequency (0.5 GHz) are code constants and are not stored per vehicle. Loads are only 0, 0.5, 1 and 2 Mbit.
+- **Channel:**
+  - `v2u_pathloss` was rebuilt from the positions with an error of 0.0 dB. In the code, V2U has no shadowing.
+  - `v2i_abs` is the sum of path loss and shadowing. Its residual after subtracting the rebuilt path loss has mean 0.22 and standard deviation 8.05 dB (authors: 8), and its frame-to-frame correlation is 0.77. So the shadowing is the correlated shadowing of the code.
+  - The stored rates were reproduced from "rebuilt + stored fading" with an error of at most 1e-10 Mbit/s.
 
-| بار | خودروی بدون بار در برش (میانگین، کمینه تا بیشینه) | هم‌جهت در ۵۰ m | هم‌جهت در ۱۰۰ m | هم‌جهت در ۱۵۰ m | بدون کمک‌کننده در R=150 با بررسی تماس |
+| Load | Unloaded vehicles per frame (mean, min to max) | Same direction within 50 m | Same direction within 100 m | Same direction within 150 m | No helper at R=150 with the contact check |
 |---|---|---|---|---|---|
-| 30 | 12.2 (9 تا 18) | 0.21 | 0.68 | 1.10 | 42٪ |
-| 35 | 8.6 (5 تا 12) | 0.20 | 0.49 | 0.76 | 53٪ |
-| 40 | 6.6 (3 تا 12) | 0.16 | 0.50 | 0.79 | 52٪ |
-| 45 | 5.3 (1 تا 9) | 0.12 | 0.35 | 0.56 | 61٪ |
-| 50 | 2.6 (0 تا 6) | 0.08 | 0.20 | 0.29 | 76٪ |
+| 30 | 12.2 (9 to 18) | 0.21 | 0.68 | 1.10 | 42% |
+| 35 | 8.6 (5 to 12) | 0.20 | 0.49 | 0.76 | 53% |
+| 40 | 6.6 (3 to 12) | 0.16 | 0.50 | 0.79 | 52% |
+| 45 | 5.3 (1 to 9) | 0.12 | 0.35 | 0.56 | 61% |
+| 50 | 2.6 (0 to 6) | 0.08 | 0.20 | 0.29 | 76% |
 
-## نتیجهٔ assert ضمانت
+## Result of the guarantee assert
 
-- **همهٔ assertها گذشتند:** 12900 در اجرای اصلی (۱۲۹ در هر برش) و ۳۲۲۵ در اجرای زمان‌سنجی.
-- **پوشش:** M3، M4، M5، M6، C1 و همهٔ اجراهای V2V. با اصلاح ضمانت، M5 و M6 حالا هرگز زیر ارزیاب داخلی از M0 بدتر نیستند؛ در مرحلهٔ ۲ این در ۸ از ۳۰۰ اجرا نقض شده بود. M5 در حدود ۵٪ برش‌ها خود M0 را برگرداند.
-- **ضمانت فقط روی ارزیاب داخلی است.** روی ارزیاب‌های دیگر تعداد برش‌هایی که طبق قاعدهٔ پذیرش بدتر از M0 شدند:
+- **All asserts passed:** 12900 in the main run (129 per frame) and 3225 in the timing run.
+- **Coverage:** M3, M4, M5, M6, C1 and all V2V runs. With the guarantee fix, M5 and M6 are now never worse than M0 under the internal evaluator; in step 2 this was violated in 8 of 300 runs. M5 returned M0 itself in about 5% of frames.
+- **The guarantee is only on the internal evaluator.** On the other evaluators, the number of frames that became worse than M0 under the acceptance rule:
 
-| روش | fresh: E_auth (داخلی) | fresh: E_erg | fresh: E_erg_phys | LS: E_auth | LS: E_erg (داخلی) | LS: E_erg_phys |
+| Method | fresh: E_auth (internal) | fresh: E_erg | fresh: E_erg_phys | LS: E_auth | LS: E_erg (internal) | LS: E_erg_phys |
 |---|---|---|---|---|---|---|
 | M3 | 0/200 | 44/200 | 41/200 | 54/200 | 0/200 | 33/200 |
 | C1 | 0/1000 | 124/1000 | 133/1000 | 120/1000 | 0/1000 | 74/1000 |
 | M5 | 0/200 | 37/200 | 32/200 | 25/200 | 0/200 | 24/200 |
 | M6 | 0/200 | 65/200 | 56/200 | 48/200 | 0/200 | 37/200 |
 
-## انحراف‌ها و فرض‌ها
+## Deviations and assumptions
 
-1. **نمونه‌های فیدینگ در E_erg:** یک مجموعهٔ ۲۰۰ تایی برای همهٔ خودروها و RBها مشترک است (در برنامه ثبت شده بود). با K=200 و علامت نویسندگان، خطای مونت‌کارلو در SNR پایین تا 22٪ است (میانگین 6.7٪)، چون `1/|h|²` دم سنگین دارد. K تغییر نکرد.
-2. **ارزیاب K=20000 (افزوده):** بعد از بازرسی بخش ۰ و پیش از اجرای اصلی اضافه شد، فقط برای M0، M1 و M5_B30. M5_B30 زیر آن 92.18٪ است.
-3. **بررسی نمونه‌های مستقل و «removal-only» (پس از دیدن نتایج):** اضافه شدند چون سود M5_B30 زیر K=20000 کمتر بود و least-damage با k=4 از k=2 بهتر درآمد. رأی فرضیه‌ها با قواعد ثبت‌شده و روی داده‌های اصلی داده شده و این بررسی‌ها آن را عوض نکرده‌اند.
-4. **M6 افزوده:** M6 اجرا شد چون اصلاح ضمانت نامش را آورده بود، ولی در فرضیه‌ها نیست. زیر LS تقریباً برابر M5 است.
-5. **M5 زیر LS:** گام M4 ندارد، چون انتخاب RB بدون فیدینگ بی‌معناست.
-6. **آمار:** توابع آمار از `step2_stats.py` import نشدند، چون آن فایل هنگام import خروجی‌های مرحلهٔ ۲ را بازنویسی می‌کند. همان تعریف‌ها در `step3_stats.py` تکرار شدند. ارزیاب و روش‌ها از `step2_run.py` import شدند و `compute_rates` آن فقط در حافظه به یک توزیع‌کننده وصل شد.
-7. **جهت و تماس:** برای برش ۰ از جابه‌جایی به برش ۱ استفاده شد، که اطلاعات آینده است. تماس با فرض سرعت ثابت بررسی شد و پیچ در طول برش مدل نشد. فاصله اقلیدسی است، پس خیابان موازی در شعاع R هم حساب می‌شود.
-8. **سایدلینک:**
-   - هر RB سایدلینک یک RB فرکانسی در هر دو شیار است. عدد نویز ۹ دسی‌بل.
-   - توان بین RBها تقسیم نمی‌شود، مثل قرارداد نویسندگان.
-   - زیر E_auth یک نمونهٔ فیدینگ Rayleigh با بذر ثابت برای هر برش ساخته شد، چون داده‌ها فیدینگ V2V ندارند.
-9. **least-damage:** فقط با LP (بدون M2) و بدون کمک‌کننده رتبه‌بندی شد. این در برنامه بود؛ اثر جانبی‌اش در نکتهٔ ۴ آمده است.
-10. **زمان‌سنجی:** روی ۲۵ برش از پیش انتخاب‌شده انجام شد، نه ۱۰۰، چون اجرای کامل تک‌پردازشی چند ساعت می‌گرفت. نسخهٔ بهینه روی همهٔ ۱۰۰ برش زمان‌سنجی شد. ستون `time_s` در `step3_per_frame.csv` از اجرای ۶‌پردازشی است و فقط کنترلی است.
-11. **شروع گرم:** HiGHS از طریق `highspy` استفاده شد که در محیط بود. شروع گرم یعنی مدل زنده و پایهٔ حفظ‌شده، نه انتقال صریح پایه. حافظهٔ ظرفیت هر خودرو بعد از پروفایل اضافه شد. هیچ‌کدام پارامتری از روش را تغییر نمی‌دهند.
-12. **ستون frozen:** (کسرهای offloading از تصمیم، نرخ از ارزیاب) در `step3_per_frame.csv` هست، ولی رأی‌ها بر اساس ارزیابی اصلی با حل دوبارهٔ LP است، مثل مرحلهٔ ۲.
+1. **Fading samples in E_erg:** one set of 200 is shared by all vehicles and RBs (this was registered in the plan). With K=200 and the authors' sign, the Monte Carlo error at low SNR is up to 22% (mean 6.7%), because `1/|h|²` has a heavy tail. K was not changed.
+2. **K=20000 evaluator (added):** it was added after the Part 0 audit and before the main run, for M0, M1 and M5_B30 only. M5_B30 under it is 92.18%.
+3. **Check with independent samples and "removal-only" (after seeing the results):** they were added because the gain of M5_B30 under K=20000 was smaller and least-damage with k=4 came out better than with k=2. The hypothesis verdicts were given with the registered rules on the main data, and these checks did not change them.
+4. **M6 added:** M6 was run because the guarantee fix mentioned it, but it is not in the hypotheses. Under LS it is almost equal to M5.
+5. **M5 under LS:** it has no M4 step, because RB selection without fading is meaningless.
+6. **Statistics:** the statistics functions were not imported from `step2_stats.py`, because that file rewrites the step-2 outputs when imported. The same definitions were repeated in `step3_stats.py`. The evaluator and the methods were imported from `step2_run.py`, and its `compute_rates` was attached to a dispatcher in memory only.
+7. **Direction and contact:** for frame 0 the displacement to frame 1 was used, which is future information. Contact was checked assuming constant velocity, and turning within the frame was not modelled. Distance is Euclidean, so a parallel street within radius R also counts.
+8. **Sidelink:**
+   - Each sidelink RB is one frequency RB in both slots. Noise figure 9 dB.
+   - Power is not split between RBs, as in the authors' convention.
+   - Under E_auth one Rayleigh fading sample with a fixed seed was generated per frame, because the data have no V2V fading.
+9. **least-damage:** ranked with the LP only (without M2) and without helpers. This was in the plan; its side effect is given in point 4.
+10. **Timing:** done on 25 preselected frames, not 100, because a full single-process run would take several hours. The optimized version was timed on all 100 frames. The `time_s` column in `step3_per_frame.csv` comes from the 6-process run and is only a control.
+11. **Warm start:** HiGHS was used through `highspy`, which was in the environment. Warm start means a live model and a retained basis, not an explicit transfer of the basis. The per-vehicle capacity cache was added after profiling. None of these changes any parameter of the method.
+12. **frozen column:** (offloading fractions from the decision, rates from the evaluator) is in `step3_per_frame.csv`, but the verdicts are based on the main evaluation with the LP solved again, as in step 2.
 
-## فایل‌ها
+## Files
 
-- **برنامه:** `step3_plan.md`.
-- **کد:** `step3_common.py`، `step3_audit.py`، `step3_run.py`، `step3_stats.py`، `step3_holdout.py`، `step3_fast.py`، `step3_report.py`.
-- **خروجی:** `step3_audit.json`، `step3_rows.jsonl`، `step3_per_frame.csv`، `step3_results.json`، `step3_holdout.json`، `step3_timing.jsonl`، `step3_fast*.json`.
-- **لاگ‌ها:** `*.log`.
+- **Plan:** `step3_plan.md`.
+- **Code:** `step3_common.py`, `step3_audit.py`, `step3_run.py`, `step3_stats.py`, `step3_holdout.py`, `step3_fast.py`, `step3_report.py`.
+- **Output:** `step3_audit.json`, `step3_rows.jsonl`, `step3_per_frame.csv`, `step3_results.json`, `step3_holdout.json`, `step3_timing.jsonl`, `step3_fast*.json`.
+- **Logs:** `*.log`.
