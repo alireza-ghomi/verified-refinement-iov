@@ -60,6 +60,12 @@ into `gen_numbers.py` from `analysis/step6b/step6b_results.json`.
 Values in `numbers_extra.tex` that are not produced by `gen_numbers.py` come from the summary outputs of the analysis
 scripts in `analysis/`.
 
+`analysis/step6b/additional_checks.py` computes, from the stored rows only, the paired comparisons that the step
+scripts do not write and writes them to `analysis/step6b/additional_checks.json` with the run date: success under the
+reference evaluation path with the stored fading realization ($E_\mathrm{auth}$) for every step-6b method and its
+difference to O0, M5O3@1s − B2′ (0.2) and M5O3@1s − B2′ (0.1) on the published frames and the simulator, L1 − C1 per
+LLM run and pooled with 95% and 90% intervals, and L1 − M3 and C1 − M3.
+
 ## Reproducing the figures
 
 Run from the repository root after `mkdir figures`:
