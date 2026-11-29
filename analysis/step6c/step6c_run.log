@@ -1,0 +1,726 @@
+budget used: calls=0 usd=0.000
+== rep 2 L1
+L30 f0 calls=2 fails=0 cost=0.001
+L30 f1 calls=4 fails=0 cost=0.001
+L30 f2 calls=6 fails=0 cost=0.002
+L30 f3 calls=8 fails=0 cost=0.003
+L30 f4 calls=9 fails=0 cost=0.003
+L30 f5 calls=11 fails=0 cost=0.004
+L30 f6 calls=13 fails=0 cost=0.004
+L30 f7 calls=15 fails=0 cost=0.005
+L30 f8 calls=18 fails=0 cost=0.006
+L30 f9 calls=20 fails=0 cost=0.007
+L30 f10 calls=23 fails=0 cost=0.008
+L30 f11 calls=25 fails=0 cost=0.008
+L30 f12 calls=27 fails=0 cost=0.009
+L30 f13 calls=29 fails=0 cost=0.010
+L30 f14 calls=31 fails=0 cost=0.010
+L30 f15 calls=33 fails=0 cost=0.011
+L30 f16 calls=36 fails=0 cost=0.012
+L30 f17 calls=38 fails=0 cost=0.013
+L30 f18 calls=40 fails=0 cost=0.014
+L30 f19 calls=41 fails=0 cost=0.014
+L35 f0 calls=43 fails=0 cost=0.015
+L35 f1 calls=45 fails=0 cost=0.015
+L35 f2 calls=47 fails=0 cost=0.016
+L35 f3 calls=49 fails=0 cost=0.017
+L35 f4 calls=51 fails=0 cost=0.017
+L35 f5 calls=53 fails=0 cost=0.018
+L35 f6 calls=54 fails=0 cost=0.018
+L35 f7 calls=56 fails=0 cost=0.019
+L35 f8 calls=58 fails=0 cost=0.020
+L35 f9 calls=60 fails=0 cost=0.020
+L35 f10 calls=63 fails=0 cost=0.021
+L35 f11 calls=65 fails=0 cost=0.022
+L35 f12 calls=67 fails=0 cost=0.022
+L35 f13 calls=69 fails=0 cost=0.023
+L35 f14 calls=71 fails=0 cost=0.024
+L35 f15 calls=73 fails=0 cost=0.024
+L35 f16 calls=75 fails=0 cost=0.025
+L35 f17 calls=77 fails=0 cost=0.026
+L35 f18 calls=79 fails=0 cost=0.026
+L35 f19 calls=81 fails=0 cost=0.027
+L40 f0 calls=84 fails=0 cost=0.028
+L40 f1 calls=86 fails=0 cost=0.029
+L40 f2 calls=88 fails=0 cost=0.029
+L40 f3 calls=90 fails=0 cost=0.030
+L40 f4 calls=92 fails=0 cost=0.031
+L40 f5 calls=94 fails=0 cost=0.031
+L40 f6 calls=96 fails=0 cost=0.032
+L40 f7 calls=98 fails=0 cost=0.032
+L40 f8 calls=100 fails=0 cost=0.033
+L40 f9 calls=101 fails=0 cost=0.033
+L40 f10 calls=103 fails=0 cost=0.034
+L40 f11 calls=105 fails=0 cost=0.035
+L40 f12 calls=107 fails=0 cost=0.035
+L40 f13 calls=110 fails=0 cost=0.036
+L40 f14 calls=112 fails=0 cost=0.037
+L40 f15 calls=115 fails=0 cost=0.038
+L40 f16 calls=117 fails=0 cost=0.038
+L40 f17 calls=118 fails=0 cost=0.039
+L40 f18 calls=120 fails=0 cost=0.039
+L40 f19 calls=122 fails=0 cost=0.039
+L45 f0 calls=124 fails=0 cost=0.040
+L45 f1 calls=126 fails=0 cost=0.040
+L45 f2 calls=128 fails=0 cost=0.041
+L45 f3 calls=130 fails=0 cost=0.042
+L45 f4 calls=132 fails=0 cost=0.042
+L45 f5 calls=134 fails=0 cost=0.043
+L45 f6 calls=136 fails=0 cost=0.044
+L45 f7 calls=138 fails=0 cost=0.044
+L45 f8 calls=139 fails=0 cost=0.044
+L45 f9 calls=141 fails=0 cost=0.045
+L45 f10 calls=143 fails=0 cost=0.046
+L45 f11 calls=145 fails=0 cost=0.046
+L45 f12 calls=147 fails=0 cost=0.047
+L45 f13 calls=149 fails=0 cost=0.047
+L45 f14 calls=151 fails=0 cost=0.048
+L45 f15 calls=154 fails=0 cost=0.048
+L45 f16 calls=156 fails=0 cost=0.049
+L45 f17 calls=158 fails=0 cost=0.049
+L45 f18 calls=160 fails=0 cost=0.050
+L45 f19 calls=163 fails=0 cost=0.051
+L50 f0 calls=164 fails=0 cost=0.051
+L50 f1 calls=165 fails=0 cost=0.051
+L50 f2 calls=167 fails=0 cost=0.052
+L50 f3 calls=168 fails=0 cost=0.052
+L50 f4 calls=170 fails=0 cost=0.052
+L50 f5 calls=172 fails=0 cost=0.053
+L50 f6 calls=173 fails=0 cost=0.053
+L50 f7 calls=175 fails=0 cost=0.054
+L50 f8 calls=177 fails=0 cost=0.054
+L50 f9 calls=180 fails=0 cost=0.055
+L50 f10 calls=182 fails=0 cost=0.055
+L50 f11 calls=184 fails=0 cost=0.056
+L50 f12 calls=187 fails=0 cost=0.057
+L50 f13 calls=189 fails=0 cost=0.057
+L50 f14 calls=191 fails=0 cost=0.058
+L50 f15 calls=193 fails=0 cost=0.058
+L50 f16 calls=195 fails=0 cost=0.059
+L50 f17 calls=196 fails=0 cost=0.059
+L50 f18 calls=198 fails=0 cost=0.059
+L50 f19 calls=200 fails=0 cost=0.060
+{"calls": 200, "failed_calls": 0, "cost_usd": 0.059676190000000004, "models_returned": ["qwen/qwen3-235b-a22b-2507"], "providers_returned": ["DeepInfra"], "requested_provider_pinned": true, "no_thinking_flag_used": false, "aborted": null}
+budget used: calls=200 usd=0.060
+== rep 2 L0
+L30 f0 applied actions=3 calls=1 fails=0 cost=0.001
+L30 f1 applied actions=5 calls=2 fails=0 cost=0.002
+L30 f2 applied actions=3 calls=3 fails=0 cost=0.003
+L30 f3 applied actions=6 calls=4 fails=0 cost=0.005
+L30 f4 applied actions=5 calls=5 fails=0 cost=0.006
+L30 f5 applied actions=3 calls=6 fails=0 cost=0.007
+L30 f6 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f7 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f8 applied actions=5 calls=7 fails=0 cost=0.008
+L30 f9 applied actions=5 calls=8 fails=0 cost=0.010
+L30 f10 applied actions=3 calls=9 fails=0 cost=0.011
+L30 f11 applied actions=6 calls=10 fails=0 cost=0.012
+L30 f12 applied actions=6 calls=11 fails=0 cost=0.013
+L30 f13 applied actions=5 calls=12 fails=0 cost=0.015
+L30 f14 applied actions=5 calls=13 fails=0 cost=0.016
+L30 f15 applied actions=5 calls=14 fails=0 cost=0.017
+L30 f16 applied actions=5 calls=15 fails=0 cost=0.018
+L30 f17 applied actions=5 calls=16 fails=0 cost=0.020
+L30 f18 applied actions=3 calls=17 fails=0 cost=0.021
+L30 f19 applied actions=5 calls=18 fails=0 cost=0.022
+L35 f0 applied actions=6 calls=19 fails=0 cost=0.023
+L35 f1 applied actions=7 calls=20 fails=0 cost=0.024
+L35 f2 applied actions=6 calls=21 fails=0 cost=0.026
+L35 f3 applied actions=6 calls=22 fails=0 cost=0.027
+L35 f4 applied actions=5 calls=23 fails=0 cost=0.028
+L35 f5 applied actions=6 calls=24 fails=0 cost=0.029
+L35 f6 applied actions=6 calls=25 fails=0 cost=0.031
+L35 f7 applied actions=6 calls=26 fails=0 cost=0.032
+L35 f8 applied actions=6 calls=27 fails=0 cost=0.033
+L35 f9 applied actions=6 calls=28 fails=0 cost=0.035
+L35 f10 applied actions=5 calls=29 fails=0 cost=0.036
+L35 f11 applied actions=6 calls=30 fails=0 cost=0.037
+L35 f12 applied actions=5 calls=31 fails=0 cost=0.038
+L35 f13 applied actions=6 calls=32 fails=0 cost=0.040
+L35 f14 applied actions=5 calls=33 fails=0 cost=0.041
+=== resumed Mon Nov 16 23:32:28 IST 2026
+budget used: calls=233 usd=0.100
+== rep 2 L1 already complete, skipped
+budget used: calls=233 usd=0.100
+== rep 2 L0
+L30 f0 applied actions=6 calls=1 fails=0 cost=0.002
+L30 f1 applied actions=5 calls=2 fails=0 cost=0.004
+L30 f2 applied actions=3 calls=3 fails=0 cost=0.005
+L30 f3 applied actions=7 calls=4 fails=0 cost=0.008
+L30 f4 applied actions=5 calls=5 fails=0 cost=0.009
+L30 f5 applied actions=5 calls=6 fails=0 cost=0.011
+L30 f6 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.011
+L30 f7 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.011
+L30 f8 applied actions=4 calls=7 fails=0 cost=0.013
+L30 f9 applied actions=4 calls=8 fails=0 cost=0.015
+L30 f10 applied actions=2 calls=9 fails=0 cost=0.016
+L30 f11 applied actions=6 calls=10 fails=0 cost=0.018
+L30 f12 applied actions=6 calls=11 fails=0 cost=0.020
+L30 f13 applied actions=7 calls=12 fails=0 cost=0.022
+L30 f14 applied actions=5 calls=13 fails=0 cost=0.024
+L30 f15 applied actions=3 calls=14 fails=0 cost=0.026
+L30 f16 applied actions=4 calls=15 fails=0 cost=0.028
+L30 f17 applied actions=5 calls=16 fails=0 cost=0.029
+L30 f18 applied actions=5 calls=17 fails=0 cost=0.031
+L30 f19 applied actions=4 calls=18 fails=0 cost=0.033
+L35 f0 applied actions=6 calls=19 fails=0 cost=0.035
+L35 f1 applied actions=6 calls=20 fails=0 cost=0.037
+L35 f2 applied actions=6 calls=21 fails=0 cost=0.039
+L35 f3 applied actions=5 calls=22 fails=0 cost=0.041
+L35 f4 applied actions=5 calls=23 fails=0 cost=0.042
+L35 f5 applied actions=6 calls=24 fails=0 cost=0.044
+L35 f6 applied actions=6 calls=25 fails=0 cost=0.046
+L35 f7 applied actions=6 calls=26 fails=0 cost=0.048
+L35 f8 applied actions=6 calls=27 fails=0 cost=0.049
+L35 f9 applied actions=6 calls=28 fails=0 cost=0.051
+L35 f10 applied actions=5 calls=29 fails=0 cost=0.053
+L35 f11 applied actions=6 calls=30 fails=0 cost=0.055
+L35 f12 applied actions=4 calls=31 fails=0 cost=0.057
+L35 f13 applied actions=6 calls=32 fails=0 cost=0.059
+L35 f14 applied actions=6 calls=33 fails=0 cost=0.061
+L35 f15 applied actions=6 calls=34 fails=0 cost=0.062
+L35 f16 applied actions=5 calls=35 fails=0 cost=0.064
+L35 f17 applied actions=5 calls=36 fails=0 cost=0.066
+L35 f18 applied actions=5 calls=37 fails=0 cost=0.068
+L35 f19 applied actions=6 calls=38 fails=0 cost=0.070
+L40 f0 applied actions=3 calls=39 fails=0 cost=0.072
+L40 f1 applied actions=6 calls=40 fails=0 cost=0.073
+L40 f2 applied actions=7 calls=41 fails=0 cost=0.075
+L40 f3 applied actions=7 calls=42 fails=0 cost=0.077
+L40 f4 applied actions=7 calls=43 fails=0 cost=0.079
+L40 f5 applied actions=7 calls=44 fails=0 cost=0.081
+L40 f6 applied actions=7 calls=45 fails=0 cost=0.083
+L40 f7 applied actions=8 calls=46 fails=0 cost=0.085
+L40 f8 applied actions=8 calls=47 fails=0 cost=0.088
+L40 f9 applied actions=6 calls=48 fails=0 cost=0.090
+L40 f10 applied actions=6 calls=49 fails=0 cost=0.092
+L40 f11 applied actions=6 calls=50 fails=0 cost=0.093
+L40 f12 applied actions=6 calls=51 fails=0 cost=0.095
+L40 f13 applied actions=7 calls=52 fails=0 cost=0.097
+L40 f14 applied actions=8 calls=53 fails=0 cost=0.100
+L40 f15 applied actions=7 calls=54 fails=0 cost=0.102
+L40 f16 applied actions=8 calls=55 fails=0 cost=0.104
+L40 f17 applied actions=5 calls=56 fails=0 cost=0.105
+L40 f18 applied actions=6 calls=57 fails=0 cost=0.107
+L40 f19 applied actions=6 calls=58 fails=0 cost=0.109
+L45 f0 applied actions=8 calls=59 fails=0 cost=0.111
+L45 f1 applied actions=7 calls=60 fails=0 cost=0.113
+L45 f2 applied actions=7 calls=61 fails=0 cost=0.115
+L45 f3 applied actions=8 calls=62 fails=0 cost=0.117
+L45 f4 applied actions=7 calls=63 fails=0 cost=0.119
+L45 f5 LLM error actions=0 calls=65 fails=1 cost=0.119
+L45 f6 LLM error actions=0 calls=67 fails=2 cost=0.119
+L45 f7 LLM error actions=0 calls=69 fails=3 cost=0.119
+L45 f8 LLM error actions=0 calls=71 fails=4 cost=0.119
+aborted: too many failed calls
+budget used: calls=304 usd=0.220
+== rep 3 L1
+L30 f0 calls=2 fails=1 cost=0.000
+L30 f1 calls=4 fails=2 cost=0.000
+L30 f2 calls=6 fails=3 cost=0.000
+L30 f3 calls=8 fails=4 cost=0.000
+L30 f4 calls=10 fails=5 cost=0.000
+L30 f5 calls=12 fails=6 cost=0.000
+L30 f6 calls=14 fails=7 cost=0.000
+L30 f7 calls=16 fails=8 cost=0.000
+L30 f8 calls=18 fails=9 cost=0.000
+L30 f9 calls=20 fails=10 cost=0.000
+{"calls": 20, "failed_calls": 10, "cost_usd": 0.0, "models_returned": [], "providers_returned": [], "requested_provider_pinned": true, "no_thinking_flag_used": false, "aborted": "more than 5% of calls failed"}
+budget used: calls=324 usd=0.220
+== rep 3 L0
+L30 f0 LLM error actions=0 calls=2 fails=1 cost=0.000
+L30 f1 LLM error actions=0 calls=4 fails=2 cost=0.000
+L30 f2 LLM error actions=0 calls=6 fails=3 cost=0.000
+L30 f3 LLM error actions=0 calls=8 fails=4 cost=0.000
+L30 f4 LLM error actions=0 calls=10 fails=5 cost=0.000
+L30 f5 LLM error actions=0 calls=12 fails=6 cost=0.000
+L30 f6 no call (no failed or no rich task) actions=0 calls=12 fails=6 cost=0.000
+L30 f7 no call (no failed or no rich task) actions=0 calls=12 fails=6 cost=0.000
+L30 f8 LLM error actions=0 calls=14 fails=7 cost=0.000
+L30 f9 LLM error actions=0 calls=16 fails=8 cost=0.000
+L30 f10 LLM error actions=0 calls=18 fails=9 cost=0.000
+L30 f11 LLM error actions=0 calls=20 fails=10 cost=0.000
+aborted: too many failed calls
+budget used: calls=344 usd=0.220
+=== restarted Thu Nov 19 19:51:33 IST 2026
+budget used: calls=344 usd=0.220
+== rep 2 L1 already complete, skipped
+budget used: calls=344 usd=0.220
+== rep 2 L0
+L30 f0 applied actions=5 calls=1 fails=0 cost=0.001
+Traceback (most recent call last):
+  File "<home>\Desktop\uav-project\analysis\step6c\step6c_run.py", line 59, in <module>
+    main()
+  File "<home>\Desktop\uav-project\analysis\step6c\step6c_run.py", line 52, in main
+    L0.main()
+  File "<home>\Desktop\uav-project\analysis\step5b\step5b_l0.py", line 54, in main
+    st = s2.state_from_raw(raw)
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step2\step2_run.py", line 99, in state_from_raw
+    alloc[("u", int(v), int(u))] = [tuple(x) for x in s]
+                        ^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+=== restarted again (guard) Thu Nov 19 19:53:39 IST 2026
+budget used: calls=346 usd=0.222
+== rep 2 L1 already complete, skipped
+budget used: calls=346 usd=0.222
+== rep 2 L0
+L30 f0 applied actions=5 calls=1 fails=0 cost=0.001
+L30 f1 applied actions=5 calls=2 fails=0 cost=0.002
+L30 f2 applied actions=2 calls=3 fails=0 cost=0.004
+L30 f3 applied actions=6 calls=4 fails=0 cost=0.005
+L30 f4 LLM error actions=0 calls=6 fails=1 cost=0.005
+L30 f5 LLM error actions=0 calls=8 fails=2 cost=0.005
+L30 f6 no call (no failed or no rich task) actions=0 calls=8 fails=2 cost=0.005
+L30 f7 no call (no failed or no rich task) actions=0 calls=8 fails=2 cost=0.005
+L30 f8 LLM error actions=0 calls=10 fails=3 cost=0.005
+L30 f9 LLM error actions=0 calls=12 fails=4 cost=0.005
+L30 f10 LLM error actions=0 calls=14 fails=5 cost=0.005
+L30 f11 LLM error actions=0 calls=16 fails=6 cost=0.005
+L30 f12 LLM error actions=0 calls=18 fails=7 cost=0.005
+L30 f13 LLM error actions=0 calls=20 fails=8 cost=0.005
+aborted: too many failed calls
+budget used: calls=366 usd=0.227
+== rep 3 L1
+L30 f0 calls=2 fails=1 cost=0.000
+L30 f1 calls=4 fails=2 cost=0.000
+L30 f2 calls=6 fails=3 cost=0.000
+L30 f3 calls=8 fails=4 cost=0.000
+L30 f4 calls=10 fails=5 cost=0.000
+L30 f5 calls=12 fails=6 cost=0.000
+L30 f6 calls=14 fails=7 cost=0.000
+L30 f7 calls=16 fails=8 cost=0.000
+L30 f8 calls=18 fails=9 cost=0.000
+L30 f9 calls=20 fails=10 cost=0.000
+{"calls": 20, "failed_calls": 10, "cost_usd": 0.0, "models_returned": [], "providers_returned": [], "requested_provider_pinned": true, "no_thinking_flag_used": false, "aborted": "more than 5% of calls failed"}
+budget used: calls=386 usd=0.227
+== rep 3 L0
+L30 f0 applied actions=5 calls=1 fails=0 cost=0.001
+L30 f1 applied actions=5 calls=2 fails=0 cost=0.002
+L30 f2 applied actions=4 calls=3 fails=0 cost=0.004
+L30 f3 applied actions=6 calls=4 fails=0 cost=0.005
+L30 f4 applied actions=4 calls=5 fails=0 cost=0.006
+L30 f5 applied actions=3 calls=6 fails=0 cost=0.007
+L30 f6 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f7 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f8 applied actions=5 calls=7 fails=0 cost=0.008
+L30 f9 applied actions=6 calls=8 fails=0 cost=0.010
+L30 f10 applied actions=3 calls=9 fails=0 cost=0.011
+L30 f11 applied actions=4 calls=10 fails=0 cost=0.012
+L30 f12 applied actions=5 calls=11 fails=0 cost=0.013
+L30 f13 applied actions=5 calls=12 fails=0 cost=0.014
+L30 f14 applied actions=6 calls=13 fails=0 cost=0.016
+L30 f15 applied actions=2 calls=14 fails=0 cost=0.017
+L30 f16 applied actions=4 calls=15 fails=0 cost=0.018
+L30 f17 applied actions=5 calls=16 fails=0 cost=0.019
+L30 f18 applied actions=3 calls=17 fails=0 cost=0.020
+L30 f19 applied actions=4 calls=18 fails=0 cost=0.021
+L35 f0 applied actions=6 calls=19 fails=0 cost=0.023
+L35 f1 applied actions=5 calls=20 fails=0 cost=0.024
+L35 f2 applied actions=6 calls=21 fails=0 cost=0.025
+L35 f3 applied actions=6 calls=22 fails=0 cost=0.027
+L35 f4 applied actions=5 calls=23 fails=0 cost=0.028
+L35 f5 applied actions=8 calls=24 fails=0 cost=0.029
+L35 f6 applied actions=6 calls=25 fails=0 cost=0.030
+L35 f7 applied actions=6 calls=26 fails=0 cost=0.032
+L35 f8 applied actions=6 calls=27 fails=0 cost=0.033
+L35 f9 applied actions=6 calls=28 fails=0 cost=0.034
+L35 f10 applied actions=5 calls=29 fails=0 cost=0.035
+L35 f11 applied actions=6 calls=30 fails=0 cost=0.037
+Traceback (most recent call last):
+  File "<home>\Desktop\uav-project\paper_code\Joint-Optimization-of-Trajectory-Cotrol-RA-and-Task-Offloading-for-Multi-UAV-Assisted-IoV-master\llm_optimizer_prompt.py", line 273, in parse_llm_response
+    data = json.loads(cleaned)
+           ^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\json\decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 40 column 1 (char 1105)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<home>\Desktop\uav-project\analysis\step6c\step6c_run.py", line 78, in <module>
+    main()
+  File "<home>\Desktop\uav-project\analysis\step6c\step6c_run.py", line 71, in main
+    L0.main()
+  File "<home>\Desktop\uav-project\analysis\step5b\step5b_l0.py", line 48, in main
+    actions = parse_llm_response(text)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\paper_code\Joint-Optimization-of-Trajectory-Cotrol-RA-and-Task-Offloading-for-Multi-UAV-Assisted-IoV-master\llm_optimizer_prompt.py", line 334, in parse_llm_response
+    print(f"\u89e3\u6790 LLM \u8f93\u51fa\u5931\u8d25: {e}")
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 0-1: character maps to <undefined>
+=== restarted (UTF-8) Thu Nov 19 20:11:44 IST 2026
+budget used: calls=417 usd=0.265
+== rep 2 L1 already complete, skipped
+budget used: calls=417 usd=0.265
+== rep 2 L0
+L30 f0 applied actions=6 calls=1 fails=0 cost=0.001
+L30 f1 applied actions=6 calls=2 fails=0 cost=0.003
+L30 f2 applied actions=4 calls=3 fails=0 cost=0.004
+L30 f3 applied actions=6 calls=4 fails=0 cost=0.005
+L30 f4 applied actions=4 calls=5 fails=0 cost=0.006
+L30 f5 applied actions=3 calls=6 fails=0 cost=0.007
+L30 f6 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f7 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f8 applied actions=4 calls=7 fails=0 cost=0.009
+L30 f9 applied actions=5 calls=8 fails=0 cost=0.010
+L30 f10 applied actions=3 calls=9 fails=0 cost=0.011
+L30 f11 applied actions=4 calls=10 fails=0 cost=0.012
+L30 f12 applied actions=3 calls=11 fails=0 cost=0.013
+L30 f13 applied actions=6 calls=12 fails=0 cost=0.015
+L30 f14 applied actions=6 calls=13 fails=0 cost=0.016
+L30 f15 applied actions=3 calls=14 fails=0 cost=0.017
+L30 f16 applied actions=5 calls=15 fails=0 cost=0.018
+L30 f17 applied actions=3 calls=16 fails=0 cost=0.019
+L30 f18 applied actions=5 calls=17 fails=0 cost=0.021
+L30 f19 applied actions=4 calls=18 fails=0 cost=0.022
+L35 f0 applied actions=7 calls=19 fails=0 cost=0.023
+L35 f1 applied actions=5 calls=20 fails=0 cost=0.024
+L35 f2 applied actions=6 calls=21 fails=0 cost=0.025
+L35 f3 applied actions=5 calls=22 fails=0 cost=0.027
+L35 f4 applied actions=5 calls=23 fails=0 cost=0.028
+L35 f5 applied actions=6 calls=24 fails=0 cost=0.029
+L35 f6 applied actions=6 calls=25 fails=0 cost=0.030
+L35 f7 applied actions=7 calls=26 fails=0 cost=0.032
+L35 f8 applied actions=6 calls=27 fails=0 cost=0.033
+L35 f9 applied actions=7 calls=28 fails=0 cost=0.034
+L35 f10 applied actions=6 calls=29 fails=0 cost=0.036
+L35 f11 applied actions=6 calls=30 fails=0 cost=0.037
+L35 f12 applied actions=5 calls=31 fails=0 cost=0.038
+L35 f13 applied actions=6 calls=32 fails=0 cost=0.039
+L35 f14 applied actions=5 calls=33 fails=0 cost=0.041
+L35 f15 applied actions=7 calls=34 fails=0 cost=0.042
+L35 f16 applied actions=6 calls=35 fails=0 cost=0.043
+L35 f17 applied actions=4 calls=36 fails=0 cost=0.044
+L35 f18 applied actions=6 calls=37 fails=0 cost=0.046
+L35 f19 applied actions=6 calls=38 fails=0 cost=0.047
+L40 f0 applied actions=4 calls=39 fails=0 cost=0.048
+L40 f1 applied actions=6 calls=40 fails=0 cost=0.049
+L40 f2 applied actions=6 calls=41 fails=0 cost=0.051
+L40 f3 applied actions=7 calls=42 fails=0 cost=0.052
+L40 f4 applied actions=7 calls=43 fails=0 cost=0.053
+L40 f5 applied actions=7 calls=44 fails=0 cost=0.055
+L40 f6 applied actions=7 calls=45 fails=0 cost=0.056
+L40 f7 applied actions=7 calls=46 fails=0 cost=0.057
+L40 f8 applied actions=8 calls=47 fails=0 cost=0.059
+L40 f9 applied actions=6 calls=48 fails=0 cost=0.060
+L40 f10 applied actions=7 calls=49 fails=0 cost=0.061
+L40 f11 applied actions=6 calls=50 fails=0 cost=0.063
+L40 f12 applied actions=6 calls=51 fails=0 cost=0.064
+L40 f13 applied actions=7 calls=52 fails=0 cost=0.065
+L40 f14 applied actions=8 calls=53 fails=0 cost=0.067
+L40 f15 applied actions=7 calls=54 fails=0 cost=0.068
+L40 f16 applied actions=6 calls=55 fails=0 cost=0.069
+L40 f17 applied actions=5 calls=56 fails=0 cost=0.071
+L40 f18 applied actions=6 calls=57 fails=0 cost=0.072
+L40 f19 applied actions=6 calls=58 fails=0 cost=0.073
+L45 f0 applied actions=8 calls=59 fails=0 cost=0.074
+L45 f1 applied actions=6 calls=60 fails=0 cost=0.076
+L45 f2 applied actions=8 calls=61 fails=0 cost=0.077
+L45 f3 applied actions=8 calls=62 fails=0 cost=0.079
+L45 f4 applied actions=6 calls=63 fails=0 cost=0.080
+L45 f5 applied actions=8 calls=64 fails=0 cost=0.081
+L45 f6 applied actions=8 calls=65 fails=0 cost=0.083
+L45 f7 applied actions=8 calls=66 fails=0 cost=0.084
+L45 f8 applied actions=6 calls=67 fails=0 cost=0.085
+L45 f9 applied actions=8 calls=68 fails=0 cost=0.087
+L45 f10 applied actions=8 calls=69 fails=0 cost=0.088
+L45 f11 applied actions=8 calls=70 fails=0 cost=0.090
+L45 f12 applied actions=8 calls=71 fails=0 cost=0.091
+L45 f13 applied actions=8 calls=72 fails=0 cost=0.092
+L45 f14 applied actions=7 calls=73 fails=0 cost=0.093
+L45 f15 applied actions=8 calls=74 fails=0 cost=0.095
+L45 f16 applied actions=7 calls=75 fails=0 cost=0.096
+L45 f17 applied actions=8 calls=76 fails=0 cost=0.098
+L45 f18 applied actions=7 calls=77 fails=0 cost=0.099
+L45 f19 applied actions=7 calls=78 fails=0 cost=0.100
+L50 f0 applied actions=8 calls=79 fails=0 cost=0.102
+L50 f1 applied actions=7 calls=80 fails=0 cost=0.103
+L50 f2 applied actions=7 calls=81 fails=0 cost=0.104
+L50 f3 applied actions=8 calls=82 fails=0 cost=0.106
+L50 f4 applied actions=8 calls=83 fails=0 cost=0.107
+L50 f5 applied actions=7 calls=84 fails=0 cost=0.108
+L50 f6 applied actions=7 calls=85 fails=0 cost=0.110
+L50 f7 applied actions=8 calls=86 fails=0 cost=0.111
+L50 f8 applied actions=6 calls=87 fails=0 cost=0.113
+L50 f9 applied actions=8 calls=88 fails=0 cost=0.114
+L50 f10 applied actions=8 calls=89 fails=0 cost=0.115
+L50 f11 applied actions=7 calls=90 fails=0 cost=0.117
+L50 f12 applied actions=7 calls=91 fails=0 cost=0.118
+L50 f13 applied actions=7 calls=92 fails=0 cost=0.119
+L50 f14 applied actions=8 calls=93 fails=0 cost=0.121
+L50 f15 applied actions=8 calls=94 fails=0 cost=0.122
+L50 f16 applied actions=8 calls=95 fails=0 cost=0.123
+L50 f17 no call (no failed or no rich task) actions=0 calls=95 fails=0 cost=0.123
+L50 f18 no call (no failed or no rich task) actions=0 calls=95 fails=0 cost=0.123
+L50 f19 applied actions=8 calls=96 fails=0 cost=0.125
+budget used: calls=513 usd=0.390
+== rep 3 L1
+L30 f0 calls=2 fails=0 cost=0.001
+L30 f1 calls=4 fails=0 cost=0.001
+L30 f2 calls=7 fails=0 cost=0.002
+L30 f3 calls=9 fails=0 cost=0.003
+L30 f4 calls=10 fails=0 cost=0.003
+L30 f5 calls=12 fails=0 cost=0.004
+L30 f6 calls=14 fails=0 cost=0.005
+L30 f7 calls=16 fails=0 cost=0.005
+L30 f8 calls=18 fails=0 cost=0.006
+L30 f9 calls=20 fails=0 cost=0.007
+L30 f10 calls=22 fails=0 cost=0.007
+L30 f11 calls=24 fails=0 cost=0.008
+L30 f12 calls=26 fails=0 cost=0.009
+L30 f13 calls=28 fails=0 cost=0.009
+L30 f14 calls=30 fails=0 cost=0.010
+L30 f15 calls=33 fails=0 cost=0.011
+L30 f16 calls=36 fails=0 cost=0.012
+L30 f17 calls=38 fails=0 cost=0.013
+L30 f18 calls=40 fails=0 cost=0.013
+L30 f19 calls=42 fails=0 cost=0.014
+L35 f0 calls=44 fails=0 cost=0.015
+L35 f1 calls=46 fails=0 cost=0.015
+L35 f2 calls=49 fails=0 cost=0.016
+L35 f3 calls=51 fails=0 cost=0.017
+L35 f4 calls=53 fails=0 cost=0.018
+L35 f5 calls=55 fails=0 cost=0.018
+L35 f6 calls=56 fails=0 cost=0.019
+L35 f7 calls=58 fails=0 cost=0.019
+L35 f8 calls=60 fails=0 cost=0.020
+L35 f9 calls=62 fails=0 cost=0.021
+L35 f10 calls=65 fails=0 cost=0.022
+L35 f11 calls=67 fails=0 cost=0.022
+L35 f12 calls=69 fails=0 cost=0.023
+L35 f13 calls=71 fails=0 cost=0.024
+L35 f14 calls=73 fails=0 cost=0.024
+L35 f15 calls=76 fails=0 cost=0.025
+L35 f16 calls=78 fails=0 cost=0.026
+L35 f17 calls=80 fails=0 cost=0.027
+L35 f18 calls=82 fails=0 cost=0.027
+L35 f19 calls=84 fails=0 cost=0.028
+L40 f0 calls=87 fails=0 cost=0.029
+L40 f1 calls=90 fails=0 cost=0.030
+L40 f2 calls=93 fails=0 cost=0.031
+L40 f3 calls=95 fails=0 cost=0.031
+L40 f4 calls=97 fails=0 cost=0.032
+L40 f5 calls=101 fails=0 cost=0.033
+L40 f6 calls=103 fails=0 cost=0.034
+L40 f7 calls=105 fails=0 cost=0.035
+L40 f8 calls=107 fails=0 cost=0.035
+L40 f9 calls=109 fails=0 cost=0.036
+L40 f10 calls=111 fails=0 cost=0.036
+L40 f11 calls=113 fails=0 cost=0.037
+L40 f12 calls=115 fails=0 cost=0.038
+L40 f13 calls=118 fails=0 cost=0.039
+L40 f14 calls=120 fails=0 cost=0.039
+L40 f15 calls=122 fails=0 cost=0.040
+L40 f16 calls=124 fails=0 cost=0.040
+L40 f17 calls=126 fails=0 cost=0.041
+L40 f18 calls=128 fails=0 cost=0.042
+L40 f19 calls=130 fails=0 cost=0.042
+L45 f0 calls=132 fails=0 cost=0.043
+L45 f1 calls=135 fails=0 cost=0.043
+L45 f2 calls=137 fails=0 cost=0.044
+L45 f3 calls=139 fails=0 cost=0.045
+L45 f4 calls=141 fails=0 cost=0.045
+L45 f5 calls=143 fails=0 cost=0.046
+L45 f6 calls=145 fails=0 cost=0.046
+L45 f7 calls=147 fails=0 cost=0.047
+L45 f8 calls=148 fails=0 cost=0.047
+L45 f9 calls=150 fails=0 cost=0.048
+L45 f10 calls=152 fails=0 cost=0.048
+L45 f11 calls=154 fails=0 cost=0.049
+L45 f12 calls=156 fails=0 cost=0.050
+L45 f13 calls=158 fails=0 cost=0.050
+L45 f14 calls=160 fails=0 cost=0.051
+L45 f15 calls=161 fails=0 cost=0.051
+L45 f16 calls=163 fails=0 cost=0.051
+L45 f17 calls=165 fails=0 cost=0.052
+L45 f18 calls=167 fails=0 cost=0.052
+L45 f19 calls=169 fails=0 cost=0.053
+L50 f0 calls=170 fails=0 cost=0.053
+L50 f1 calls=171 fails=0 cost=0.053
+L50 f2 calls=173 fails=0 cost=0.054
+L50 f3 calls=174 fails=0 cost=0.054
+L50 f4 calls=177 fails=0 cost=0.055
+L50 f5 calls=179 fails=0 cost=0.055
+L50 f6 calls=181 fails=0 cost=0.056
+L50 f7 calls=184 fails=0 cost=0.057
+L50 f8 calls=186 fails=0 cost=0.057
+L50 f9 calls=188 fails=0 cost=0.058
+L50 f10 calls=191 fails=0 cost=0.058
+L50 f11 calls=193 fails=0 cost=0.059
+L50 f12 calls=194 fails=0 cost=0.059
+L50 f13 calls=196 fails=0 cost=0.060
+L50 f14 calls=198 fails=0 cost=0.060
+L50 f15 calls=200 fails=0 cost=0.061
+L50 f16 calls=202 fails=0 cost=0.061
+L50 f17 calls=203 fails=0 cost=0.061
+L50 f18 calls=204 fails=0 cost=0.062
+L50 f19 calls=206 fails=0 cost=0.062
+{"calls": 206, "failed_calls": 0, "cost_usd": 0.06196581000000001, "models_returned": ["qwen/qwen3-235b-a22b-2507"], "providers_returned": ["DeepInfra"], "requested_provider_pinned": true, "no_thinking_flag_used": false, "aborted": null}
+budget used: calls=719 usd=0.452
+== rep 3 L0
+L30 f0 applied actions=5 calls=1 fails=0 cost=0.001
+L30 f1 applied actions=5 calls=2 fails=0 cost=0.003
+L30 f2 applied actions=5 calls=3 fails=0 cost=0.004
+L30 f3 applied actions=6 calls=4 fails=0 cost=0.005
+L30 f4 applied actions=5 calls=5 fails=0 cost=0.006
+L30 f5 applied actions=3 calls=6 fails=0 cost=0.007
+L30 f6 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f7 no call (no failed or no rich task) actions=0 calls=6 fails=0 cost=0.007
+L30 f8 applied actions=5 calls=7 fails=0 cost=0.009
+L30 f9 applied actions=5 calls=8 fails=0 cost=0.010
+解析 LLM 输出失败: Unterminated string starting at: line 26 column 17 (char 570)
+原始输出: ```json
+{
+  "actions": [
+    {
+      "type": "transfer_rb",
+      "from_v": 0,
+      "from_link": "v2i",
+      "to_v": 26,
+      "to_link": "v2i",
+      "num_rbs": 1,
+      "reason": "Veh 26 时延略超 1.0s，从富余节点 Veh 0 转移 1 个 V2I RB 以提升其传输速率"
+    },
+    {
+      "type": "transfer_rb",
+      "from_v": 1,
+      "from_link": "v2i",
+      "to_v": 26,
+      "to_link": "v2i",
+      "num_rbs": 1,
+      "reason": "Veh 26 需要更多带宽，从时延极低的 Veh 1 转移 V2I RB 支持其任务卸载"
+    },
+    {
+      "type": "update_power",
+      "v...
+L30 f10 applied actions=0 calls=9 fails=0 cost=0.010
+L30 f11 applied actions=5 calls=10 fails=0 cost=0.011
+L30 f12 applied actions=6 calls=11 fails=0 cost=0.012
+L30 f13 applied actions=6 calls=12 fails=0 cost=0.014
+L30 f14 applied actions=5 calls=13 fails=0 cost=0.015
+L30 f15 applied actions=2 calls=14 fails=0 cost=0.016
+解析 LLM 输出失败: Expecting property name enclosed in double quotes: line 30 column 6 (char 682)
+原始输出: ```json
+{
+  "actions": [
+    {
+      "type": "transfer_rb",
+      "from_v": 10,
+      "from_link": "v2u",
+      "from_uav": 3,
+      "to_v": 16,
+      "to_link": "v2u",
+      "to_uav": 2,
+      "num_rbs": 1,
+      "reason": "Veh 16 时延接近 1.0s 且负载高，优先从富余节点 Veh 10 转移 V2U RB 以增强计算能力更强的无人机链路"
+    },
+    {
+      "type": "transfer_rb",
+      "from_v": 11,
+      "from_link": "v2i",
+      "to_v": 16,
+      "to_link": "v2i",
+      "num_rbs": 1,
+      "reason": "从 Veh 11 转移 V2I RB 给 Veh 16，提升其双链路传输能力，进一步降低...
+L30 f16 applied actions=0 calls=15 fails=0 cost=0.016
+L30 f17 applied actions=5 calls=16 fails=0 cost=0.017
+L30 f18 applied actions=5 calls=17 fails=0 cost=0.019
+L30 f19 applied actions=6 calls=18 fails=0 cost=0.020
+L35 f0 applied actions=7 calls=19 fails=0 cost=0.021
+L35 f1 applied actions=6 calls=20 fails=0 cost=0.022
+L35 f2 applied actions=7 calls=21 fails=0 cost=0.024
+L35 f3 applied actions=6 calls=22 fails=0 cost=0.025
+L35 f4 applied actions=4 calls=23 fails=0 cost=0.026
+L35 f5 applied actions=6 calls=24 fails=0 cost=0.027
+L35 f6 applied actions=6 calls=25 fails=0 cost=0.029
+L35 f7 applied actions=6 calls=26 fails=0 cost=0.030
+L35 f8 applied actions=6 calls=27 fails=0 cost=0.031
+L35 f9 applied actions=6 calls=28 fails=0 cost=0.033
+L35 f10 applied actions=5 calls=29 fails=0 cost=0.034
+L35 f11 applied actions=5 calls=30 fails=0 cost=0.035
+L35 f12 applied actions=5 calls=31 fails=0 cost=0.036
+L35 f13 applied actions=6 calls=32 fails=0 cost=0.037
+L35 f14 applied actions=5 calls=33 fails=0 cost=0.039
+L35 f15 applied actions=7 calls=34 fails=0 cost=0.040
+L35 f16 applied actions=6 calls=35 fails=0 cost=0.041
+L35 f17 applied actions=6 calls=36 fails=0 cost=0.042
+L35 f18 applied actions=5 calls=37 fails=0 cost=0.044
+L35 f19 applied actions=6 calls=38 fails=0 cost=0.045
+L40 f0 applied actions=4 calls=39 fails=0 cost=0.046
+L40 f1 applied actions=6 calls=40 fails=0 cost=0.047
+L40 f2 applied actions=6 calls=41 fails=0 cost=0.049
+L40 f3 applied actions=7 calls=42 fails=0 cost=0.050
+L40 f4 applied actions=6 calls=43 fails=0 cost=0.051
+L40 f5 applied actions=6 calls=44 fails=0 cost=0.053
+L40 f6 applied actions=6 calls=45 fails=0 cost=0.054
+L40 f7 applied actions=8 calls=46 fails=0 cost=0.055
+L40 f8 applied actions=7 calls=47 fails=0 cost=0.057
+L40 f9 applied actions=7 calls=48 fails=0 cost=0.058
+L40 f10 applied actions=6 calls=49 fails=0 cost=0.059
+L40 f11 applied actions=7 calls=50 fails=0 cost=0.061
+L40 f12 applied actions=6 calls=51 fails=0 cost=0.062
+L40 f13 applied actions=7 calls=52 fails=0 cost=0.063
+L40 f14 applied actions=7 calls=53 fails=0 cost=0.065
+L40 f15 applied actions=7 calls=54 fails=0 cost=0.066
+L40 f16 applied actions=7 calls=55 fails=0 cost=0.067
+L40 f17 applied actions=5 calls=56 fails=0 cost=0.068
+L40 f18 applied actions=6 calls=57 fails=0 cost=0.070
+L40 f19 applied actions=5 calls=58 fails=0 cost=0.071
+L45 f0 applied actions=8 calls=59 fails=0 cost=0.072
+L45 f1 applied actions=8 calls=60 fails=0 cost=0.073
+L45 f2 applied actions=8 calls=61 fails=0 cost=0.075
+L45 f3 applied actions=8 calls=62 fails=0 cost=0.076
+L45 f4 applied actions=7 calls=63 fails=0 cost=0.078
+L45 f5 applied actions=8 calls=64 fails=0 cost=0.079
+L45 f6 applied actions=8 calls=65 fails=0 cost=0.080
+L45 f7 applied actions=8 calls=66 fails=0 cost=0.082
+L45 f8 applied actions=8 calls=67 fails=0 cost=0.083
+L45 f9 applied actions=8 calls=68 fails=0 cost=0.085
+L45 f10 applied actions=7 calls=69 fails=0 cost=0.086
+L45 f11 applied actions=7 calls=70 fails=0 cost=0.087
+L45 f12 applied actions=8 calls=71 fails=0 cost=0.089
+L45 f13 applied actions=7 calls=72 fails=0 cost=0.090
+L45 f14 applied actions=7 calls=73 fails=0 cost=0.091
+L45 f15 applied actions=8 calls=74 fails=0 cost=0.093
+L45 f16 applied actions=7 calls=75 fails=0 cost=0.094
+L45 f17 applied actions=8 calls=76 fails=0 cost=0.095
+L45 f18 applied actions=7 calls=77 fails=0 cost=0.097
+L45 f19 applied actions=7 calls=78 fails=0 cost=0.098
+L50 f0 applied actions=7 calls=79 fails=0 cost=0.099
+L50 f1 applied actions=7 calls=80 fails=0 cost=0.101
+L50 f2 applied actions=8 calls=81 fails=0 cost=0.102
+L50 f3 applied actions=8 calls=82 fails=0 cost=0.103
+L50 f4 applied actions=8 calls=83 fails=0 cost=0.105
+L50 f5 applied actions=8 calls=84 fails=0 cost=0.106
+L50 f6 applied actions=7 calls=85 fails=0 cost=0.108
+L50 f7 applied actions=7 calls=86 fails=0 cost=0.109
+L50 f8 applied actions=7 calls=87 fails=0 cost=0.110
+L50 f9 applied actions=2 calls=88 fails=0 cost=0.112
+L50 f10 applied actions=8 calls=89 fails=0 cost=0.113
+L50 f11 applied actions=8 calls=90 fails=0 cost=0.114
+L50 f12 LLM error actions=0 calls=92 fails=1 cost=0.114
+L50 f13 LLM error actions=0 calls=94 fails=2 cost=0.114
+L50 f14 LLM error actions=0 calls=96 fails=3 cost=0.114
+L50 f15 LLM error actions=0 calls=98 fails=4 cost=0.114
+L50 f16 LLM error actions=0 calls=100 fails=5 cost=0.114
+L50 f17 no call (no failed or no rich task) actions=0 calls=100 fails=5 cost=0.114
+L50 f18 no call (no failed or no rich task) actions=0 calls=100 fails=5 cost=0.114
+L50 f19 LLM error actions=0 calls=102 fails=6 cost=0.114
+aborted: too many failed calls
+budget used: calls=821 usd=0.566
+=== missing6 Sun Nov 22 21:12:57 IST 2026
+budget used: calls=821 usd=0.566
+== rep 3 L0 missing 6 frames
+L50 f12 applied actions=7 calls=1 fails=0 cost=0.002
+L50 f13 applied actions=8 calls=2 fails=0 cost=0.004
+L50 f14 applied actions=7 calls=3 fails=0 cost=0.006
+L50 f15 applied actions=7 calls=4 fails=0 cost=0.008
+L50 f16 applied actions=8 calls=5 fails=0 cost=0.010
+L50 f19 applied actions=6 calls=6 fails=0 cost=0.012
+budget used: calls=827 usd=0.578

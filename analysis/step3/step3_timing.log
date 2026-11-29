@@ -1,0 +1,27 @@
+0 frames done, 25 to go
+[1/25] L30 f0 75s checks=129 elapsed=76s
+[2/25] L30 f4 78s checks=129 elapsed=153s
+[3/25] L30 f8 80s checks=129 elapsed=233s
+[4/25] L30 f12 84s checks=129 elapsed=318s
+[5/25] L30 f16 75s checks=129 elapsed=393s
+[6/25] L35 f0 56s checks=129 elapsed=449s
+[7/25] L35 f4 75s checks=129 elapsed=524s
+[8/25] L35 f8 71s checks=129 elapsed=595s
+[9/25] L35 f12 67s checks=129 elapsed=662s
+[10/25] L35 f16 78s checks=129 elapsed=740s
+[11/25] L40 f0 65s checks=129 elapsed=806s
+[12/25] L40 f4 69s checks=129 elapsed=875s
+[13/25] L40 f8 54s checks=129 elapsed=929s
+[14/25] L40 f12 68s checks=129 elapsed=997s
+[15/25] L40 f16 70s checks=129 elapsed=1066s
+[16/25] L45 f0 72s checks=129 elapsed=1139s
+[17/25] L45 f4 71s checks=129 elapsed=1210s
+[18/25] L45 f8 62s checks=129 elapsed=1272s
+[19/25] L45 f12 72s checks=129 elapsed=1344s
+[20/25] L45 f16 55s checks=129 elapsed=1399s
+[21/25] L50 f0 42s checks=129 elapsed=1441s
+[22/25] L50 f4 43s checks=129 elapsed=1485s
+[23/25] L50 f8 53s checks=129 elapsed=1537s
+[24/25] L50 f12 49s checks=129 elapsed=1586s
+[25/25] L50 f16 48s checks=129 elapsed=1634s
+guarantee checks passed in this run: 3225

@@ -1,0 +1,19 @@
+100 72s
+200 144s
+300 214s
+400 284s
+500 356s
+600 428s
+700 500s
+800 572s
+  SA t0=0.1   ratio=0.1   succ 87.155 J 35.4724
+  SA t0=0.3   ratio=0.01  succ 87.115 J 35.6946
+  SA t0=0.1   ratio=0.01  succ 87.110 J 35.3064
+  SA t0=0.03  ratio=0.01  succ 87.104 J 35.1776
+  SA t0=0.3   ratio=0.1   succ 87.074 J 36.2421
+  SA t0=0.03  ratio=0.1   succ 87.073 J 35.2302
+  SA t0=1.0   ratio=0.01  succ 86.973 J 36.4098
+  SA t0=1.0   ratio=0.1   succ 86.828 J 37.3492
+  SA t0=3.0   ratio=0.01  succ 86.669 J 37.4617
+  SA t0=3.0   ratio=0.1   succ 86.230 J 38.6753
+chosen 0.1 0.1 (572s)

@@ -1,0 +1,142 @@
+\makeatletter
+\newcommand{\PX}[2]{\expandafter\def\csname pt@#1@v\endcsname{#2}}
+\makeatother
+
+\PX{sys_M}{50}\PX{sys_U}{5}\PX{sys_RB}{55}\PX{sys_RBbw}{180}%
+\PX{sys_fI}{9}\PX{sys_fu}{5}\PX{sys_fm}{0.5}%
+\PX{sys_c}{1000}\PX{sys_Pmin}{9}\PX{sys_Pmax}{23}%
+\PX{sys_fc}{2.4}%
+\PX{w1}{1}\PX{w2}{0.001}\PX{w3}{5}\PX{w3alt}{20}
+
+\PX{M1_K20000}{$-0.82$}%
+\PX{L1_tmed}{12.2}\PX{L1_tp95}{20.6}
+\PX{L0_tmed}{19.1}\PX{L0_tp95}{40.9}
+\PX{L1_call_med}{5.8}\PX{L1_call_p95}{10.2}
+\PX{C1_tmed}{0.32}\PX{C1_tp95}{0.37}%
+\PX{acc_L1}{17.4}\PX{acc_C1}{17.4}\PX{acc_M3}{15.5}%
+\PX{L1_invalid}{3.7}%
+\PX{L1_calls}{200}\PX{L0_calls}{96}\PX{L1_cost}{0.06}\PX{L0_cost}{0.13}%
+\PX{L1_succ}{94.83}\PX{C1_succ}{94.79}\PX{M3_succ}{94.91}\PX{L0_succ}{90.04}
+
+\PX{O3eps0_succ}{93.46}\PX{O3eps0_E}{1145}
+\PX{eps0_keep}{0.73}\PX{eps0_keep_lo}{0.63}\PX{eps0_keep_hi}{0.84}
+\PX{noLocal_share}{1.10}\PX{noLocal_lo}{1.00}\PX{noLocal_hi}{1.20}
+\PX{M5O3full_succ}{95.95}\PX{M5O3full_tmed}{3.635}\PX{M5O3full_tp95}{4.227}
+\PX{O3B25_ratio}{0.58}\PX{O3B25_ratio_lo}{0.50}\PX{O3B25_ratio_hi}{0.66}
+\PX{cpu}{Intel Core i7-4702MQ (2.2\,GHz)}
+
+\PX{M0_fail_per_frame}{4.13}\PX{M0_BS_util}{0.998}\PX{M0_queue_dominant}{42}%
+\PX{gain_ratio_O3_M5}{1.90}
+
+\PX{M5_K200}{$+2.05$}\PX{M5_K20000}{$+1.48$}\PX{M5_Eauth}{$+0.94$}
+\PX{M5fresh_Eauth}{$+2.63$}\PX{M5fresh_Eerg}{$+0.55$}
+
+\PX{doppler}{120}%
+\PX{tcoh}{3.5}%
+
+\PX{rb_fail_before}{4.11}\PX{rb_fail_rec_after}{3.36}\PX{rb_fail_true_after}{4.50}%
+\PX{rb_hidden}{114}\PX{rb_fail_total_after}{450}
+\PX{rb_S50_before}{91.78}\PX{rb_S50_rec_after}{93.28}\PX{rb_S50_true_after}{91.00}%
+\PX{rb_true_better}{15}\PX{rb_true_same}{44}\PX{rb_true_worse}{41}%
+\PX{rb_rec_better}{59}\PX{rb_rec_same}{35}\PX{rb_rec_worse}{6}%
+\PX{llm_J_better}{38}\PX{llm_J_same}{11}\PX{llm_J_worse}{51}%
+\PX{llm_J_mean_before}{35.64}\PX{llm_J_mean_after}{35.39}
+\PX{llm_acted}{89}\PX{llm_LPobj_better}{85}%
+\PX{lp_deadline}{0.9}%
+
+\PX{M0_Eauth}{90.77}\PX{M0_Eerg}{90.74}\PX{M0_Eerg_phys}{90.35}
+\PX{mc_err_max}{22}\PX{mc_err_mean}{6.7}%
+\PX{fading_rho}{0.003}%
+\PX{lp_noise_shift}{0.14}%
+
+\PX{audit_vehicles}{5000}\PX{audit_manual_err}{2.2\times10^{-16}}\PX{audit_hashes}{972}
+\PX{O3p_closure}{$-8$}%
+
+\PX{sw}{Python 3.11.9, NumPy 2.4.6, SciPy 1.17.1, HiGHS 1.15.1}
+
+\PX{fr_O3_auth}{41}\PX{fr_B2p_auth}{59}\PX{fr_B2pc_auth}{51}\PX{fr_M5_auth}{51}\PX{fr_O2_auth}{17}
+\PX{fr_O3_sim}{46}\PX{fr_B2p_sim}{60}\PX{fr_M5_sim}{51}
+\PX{dJ_O3_auth}{15}\PX{dJ_B2p_auth}{18}\PX{dJ_O3_sim}{29}\PX{dJ_B2p_sim}{33}%
+\PX{simd_O1}{$+1.14$}\PX{simd_O2}{$+3.49$}\PX{simd_O3}{$+9.05$}\PX{simd_B1p}{$+0.02$}
+\PX{simd_B2p}{$+11.77$}\PX{simd_B2pc}{$+10.66$}\PX{simd_M5}{$+10.08$}\PX{simd_B2n}{$-11.91$}
+\PX{d_C1_O0}{$+4.14$}\PX{d_M3_O0}{$+4.26$}\PX{O3_5b_succ}{94.50}
+\PX{lat_ratio}{38}%
+
+\PX{M2_worse_frames}{16}
+
+\PX{b3_opt6}{0.18}\PX{b3_opt8}{0.84}
+\PX{b3_O0_6}{0.36}\PX{b3_O0_8}{1.28}\PX{b3_O0_hit6}{84}\PX{b3_O0_hit8}{62}\PX{b3_O0_J6}{$+0.19$}\PX{b3_O0_J8}{$+0.60$}
+\PX{b3_O1_6}{0.20}\PX{b3_O1_8}{1.00}\PX{b3_O1_hit6}{98}\PX{b3_O1_hit8}{88}\PX{b3_O1_J6}{$-0.67$}\PX{b3_O1_J8}{$-0.98$}
+\PX{b3_O2_6}{0.18}\PX{b3_O2_8}{0.98}\PX{b3_O2_hit6}{100}\PX{b3_O2_hit8}{90}\PX{b3_O2_J6}{$-0.69$}\PX{b3_O2_J8}{$-0.95$}
+\PX{b3_O3_6}{0.18}\PX{b3_O3_8}{0.88}\PX{b3_O3_hit6}{100}\PX{b3_O3_hit8}{96}\PX{b3_O3_J6}{$-0.78$}\PX{b3_O3_J8}{$-1.16$}
+\PX{b3_B1_6}{0.36}\PX{b3_B1_8}{1.28}\PX{b3_B1_hit6}{84}\PX{b3_B1_hit8}{62}\PX{b3_B1_J6}{$+0.19$}\PX{b3_B1_J8}{$+0.60$}
+\PX{b3_B2_6}{0.18}\PX{b3_B2_8}{0.88}\PX{b3_B2_hit6}{100}\PX{b3_B2_hit8}{96}\PX{b3_B2_J6}{$-0.52$}\PX{b3_B2_J8}{$-0.67$}
+\PX{b3_milp_err}{10^{-6}}
+
+\PX{b1_bs_work}{1.000}%
+\PX{b1_queue_share}{1}%
+
+\PX{rs_O0_orig}{80.24}\PX{rs_O0_split}{79.68}\PX{rs_O0_cap}{71.47}
+\PX{rs_O3_orig}{$+9.05$}\PX{rs_O3_split}{$+9.36$}\PX{rs_O3_cap}{$+6.46$}
+\PX{rs_M5_orig}{$+10.08$}\PX{rs_M5_split}{$+9.92$}\PX{rs_M5_cap}{$+6.98$}
+\PX{rs_B1_orig}{$+0.02$}\PX{rs_B1_split}{$+0.04$}\PX{rs_B1_cap}{$+0.02$}
+\PX{rs_B2_orig}{$+11.77$}\PX{rs_B2_split}{$+12.10$}\PX{rs_B2_cap}{$+9.07$}
+\PX{se_cap}{7.4}
+
+\PX{M5O3eps0_succ}{95.13}\PX{M5O3eps0_E}{1143}
+\PX{O3eps005_succ}{94.01}\PX{O3eps005_E}{1182}
+\PX{eps0_Esave}{1.5}%
+\PX{O3_Eincr}{4.3}%
+
+\PX{sc_30_8_O0}{94.4}\PX{sc_30_8_O3}{99.3}\PX{sc_30_8_M5}{100.0}
+\PX{sc_50_8_O0}{94.0}\PX{sc_50_8_O3}{96.5}\PX{sc_50_8_M5}{97.4}
+\PX{sc_75_8_O0}{74.7}\PX{sc_75_8_O3}{80.2}\PX{sc_75_8_M5}{80.4}
+\PX{sc_100_8_O0}{64.5}\PX{sc_100_8_O3}{69.2}\PX{sc_100_8_M5}{69.2}
+\PX{sc_O3_p95_30}{0.11}\PX{sc_O3_p95_100}{0.20}
+
+\PX{any_01}{94.07}\PX{any_025}{94.80}\PX{any_05}{94.94}\PX{any_1}{95.44}\PX{any_2}{95.71}
+\PX{any_O3}{94.52}
+\PX{fr_B2pc_sim}{54}
+
+\PX{L1_tmed_r2}{19.7}\PX{L1_tp95_r2}{39.5}\PX{L1_tmed_r3}{25.9}\PX{L1_tp95_r3}{48.5}
+\PX{acc_L1_r2}{17.9}\PX{acc_L1_r3}{18.2}
+\PX{lat_ratio_hi}{81}%
+\PX{frames_changed_L1}{36}\PX{frames_changed_L0}{44}%
+\PX{rep_range_L0}{0.25}\PX{rep_range_L1}{0.13}%
+
+\PX{o3_vs_o12_better}{53}\PX{o3_vs_o12_equal}{47}
+\PX{l0_guard_frames}{2}
+
+\PX{s7_O0_succ}{90.65}\PX{s7_O3f_succ}{94.77}\PX{s7_R_succ}{94.47}\PX{s7_SA_succ}{94.44}
+\PX{s7_O0_J}{35.70}\PX{s7_O3f_J}{31.07}\PX{s7_R_J}{31.90}\PX{s7_SA_J}{32.34}
+\PX{s7_O0_t}{0.011 / 0.013}\PX{s7_O3f_t}{0.083 / 0.089}\PX{s7_R_t}{0.077 / 0.087}\PX{s7_SA_t}{0.079 / 0.089}
+\PX{s7_dR}{$+3.83$ $[3.29,\,4.41]$}\PX{s7_dSA}{$+3.79$ $[3.25,\,4.36]$}\PX{s7_dO3f}{$+4.12$ $[3.71,\,4.56]$}
+\PX{s7_O3fR}{$+0.29$ $[-0.28,\,0.88]$}\PX{s7_O3fSA}{$+0.33$ $[-0.23,\,0.94]$}\PX{s7_SAR}{$-0.04$ $[-0.16,\,0.09]$}
+\PX{s7s_O0_succ}{80.24}\PX{s7s_O3f_succ}{88.51}\PX{s7s_R_succ}{86.51}\PX{s7s_SA_succ}{86.62}
+\PX{s7s_O0_J}{42.56}\PX{s7s_O3f_J}{30.92}\PX{s7s_R_J}{35.66}\PX{s7s_SA_J}{36.03}
+\PX{s7s_dR}{$+6.26$ $[6.01,\,6.51]$}\PX{s7s_dSA}{$+6.37$ $[6.11,\,6.64]$}\PX{s7s_dO3f}{$+8.27$ $[7.86,\,8.67]$}
+\PX{s7s_O3fR}{$+2.00$ $[1.77,\,2.24]$}\PX{s7s_O3fSA}{$+1.89$ $[1.68,\,2.11]$}\PX{s7s_SAR}{$+0.11$ $[0.03,\,0.19]$}
+\PX{s7s_gap45}{4.27}\PX{s7s_gap50}{4.28}\PX{s7_gap45}{1.09}\PX{s7_gap50}{0.97}
+\PX{s7_p99_O0}{1.625}\PX{s7_p99_O3f}{1.267}\PX{s7_p99_R}{1.495}
+\PX{s7s_fr_R}{32}\PX{s7s_fr_O3f}{42}
+\PX{s7_T0}{0.1}\PX{s7_ratio}{0.1}\PX{s7_grid_lo}{86.23}\PX{s7_grid_hi}{87.15}
+
+\expandafter\def\csname pt@s6b_sim_M5O3at1-O0@d\endcsname{+10.08}
+\expandafter\def\csname pt@s6b_sim_M5O3at1-O0@lo\endcsname{+9.59}
+\expandafter\def\csname pt@s6b_sim_M5O3at1-O0@hi\endcsname{+10.57}
+\expandafter\def\csname pt@s6b_sim_B2pc-O0@d\endcsname{+10.66}
+\expandafter\def\csname pt@s6b_sim_B2pc-O0@lo\endcsname{+10.05}
+\expandafter\def\csname pt@s6b_sim_B2pc-O0@hi\endcsname{+11.26}
+\expandafter\def\csname pt@s6b_sim_B2p-O0@d\endcsname{+11.77}
+\expandafter\def\csname pt@s6b_sim_B2p-O0@lo\endcsname{+11.15}
+\expandafter\def\csname pt@s6b_sim_B2p-O0@hi\endcsname{+12.38}
+\PX{t1_n}{30}\PX{t1_med}{1.000}\PX{t1_p95}{1.003}\PX{t1_max}{1.006}\PX{t1_over}{6}%
+\expandafter\def\csname pt@s6b_sim_O1-O0@d\endcsname{+1.14}
+\expandafter\def\csname pt@s6b_sim_O1-O0@lo\endcsname{+0.88}
+\expandafter\def\csname pt@s6b_sim_O1-O0@hi\endcsname{+1.39}
+\expandafter\def\csname pt@s6b_sim_O2-O0@d\endcsname{+3.49}
+\expandafter\def\csname pt@s6b_sim_O2-O0@lo\endcsname{+3.26}
+\expandafter\def\csname pt@s6b_sim_O2-O0@hi\endcsname{+3.73}
+\expandafter\def\csname pt@s6b_sim_B1p-O0@d\endcsname{+0.02}
+\expandafter\def\csname pt@s6b_sim_B1p-O0@lo\endcsname{-0.00}
+\expandafter\def\csname pt@s6b_sim_B1p-O0@hi\endcsname{+0.05}

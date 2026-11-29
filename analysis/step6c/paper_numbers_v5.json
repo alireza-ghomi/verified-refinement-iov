@@ -1,0 +1,2054 @@
+[
+ {
+  "id": "s2_M1",
+  "step": "step2",
+  "method": "M1",
+  "reference": "M0",
+  "evaluator": "E_auth (fresh)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.8810308134481605,
+  "ci95": [
+   -1.391719191049,
+   -0.3549424541012993
+  ],
+  "p": 0.0026701969394389547,
+  "family": "step2",
+  "previous": -0.8810308134481604,
+  "changed": false,
+  "p_holm": 0.005340393878877909
+ },
+ {
+  "id": "s2_M5100",
+  "step": "step2",
+  "method": "M5_B100",
+  "reference": "M0",
+  "evaluator": "E_auth (fresh)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.268995201903935,
+  "ci95": [
+   2.8178225231962615,
+   3.706947806368478
+  ],
+  "p": 2.039377602212805e-13,
+  "family": "step2",
+  "previous": 3.2689952019039348,
+  "changed": false,
+  "p_holm": 8.15751040885122e-13
+ },
+ {
+  "id": "s2_M3100",
+  "step": "step2",
+  "method": "M3_B100",
+  "reference": "M0",
+  "evaluator": "E_auth (fresh)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.065513423874813,
+  "ci95": [
+   1.7519767749087918,
+   2.408745802288313
+  ],
+  "p": 1.61478524997392e-11,
+  "family": "step2",
+  "previous": 2.0655134238748136,
+  "changed": false,
+  "p_holm": 4.84435574992176e-11
+ },
+ {
+  "id": "s2_M5B100_stale",
+  "step": "step2",
+  "method": "M5_B100 stale",
+  "reference": "M0",
+  "evaluator": "E_auth (stale fading)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 95,
+  "mean_diff_pp": 0.4823041973574416,
+  "ci95": [
+   0.10658521021990398,
+   0.8656760283090856
+  ],
+  "p": 0.22559071540519338,
+  "family": "step2",
+  "previous": 0.48230419735744157,
+  "changed": false,
+  "p_holm": 0.22559071540519338
+ },
+ {
+  "id": "s3_A1",
+  "step": "step3",
+  "method": "M5_B30",
+  "reference": "M0",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.0539999019258506,
+  "ci95": [
+   1.6380530106014637,
+   2.474366659945321
+  ],
+  "p": 5.488617091635859e-11,
+  "family": "step3",
+  "previous": 2.05399990192585,
+  "changed": false,
+  "p_holm": 2.1954468366543436e-10
+ },
+ {
+  "id": "s3_A1_K20000",
+  "step": "step3",
+  "method": "M5_B30",
+  "reference": "M0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.4806218094538377,
+  "ci95": [
+   1.1054847195270632,
+   1.8573407522988528
+  ],
+  "p": 2.258078310338558e-08,
+  "family": "step3",
+  "previous": null,
+  "changed": false,
+  "p_holm": 6.774234931015675e-08
+ },
+ {
+  "id": "s3_A2",
+  "step": "step3",
+  "method": "M1",
+  "reference": "M0",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.8817938818136487,
+  "ci95": [
+   -1.3332235265472185,
+   -0.4112636252644412
+  ],
+  "p": 0.0015038113175940416,
+  "family": "step3",
+  "previous": -0.881793881813649,
+  "changed": false,
+  "p_holm": 0.0030076226351880833
+ },
+ {
+  "id": "s3_fresh_M5",
+  "step": "step3",
+  "method": "M5_B30 fresh",
+  "reference": "M0",
+  "evaluator": "E_auth (fresh)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.6349462798451486,
+  "ci95": [
+   2.2783299719743355,
+   3.002382601381615
+  ],
+  "p": 8.152769285827873e-13,
+  "family": "step3",
+  "previous": null,
+  "changed": false,
+  "p_holm": 4.076384642913936e-12
+ },
+ {
+  "id": "s3_fresh_M5_on_erg",
+  "step": "step3",
+  "method": "M5_B30 fresh",
+  "reference": "M0",
+  "evaluator": "E_erg",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.5470646744127139,
+  "ci95": [
+   0.2280060447500203,
+   0.892106209213094
+  ],
+  "p": 0.010563736567574257,
+  "family": "step3",
+  "previous": null,
+  "changed": false,
+  "p_holm": 0.010563736567574257
+ },
+ {
+  "id": "s4_A1_E_erg",
+  "step": "step4",
+  "method": "O3",
+  "reference": "O0",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.910910202230091,
+  "ci95": [
+   3.545743787945181,
+   4.288081918729273
+  ],
+  "p": 5.430134352395701e-16,
+  "family": "step4",
+  "previous": 3.910910202230091,
+  "changed": false,
+  "p_holm": 6.516161222874841e-15
+ },
+ {
+  "id": "s4_A1_K20000",
+  "step": "step4",
+  "method": "O3",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.9142409447057127,
+  "ci95": [
+   3.544774077700422,
+   4.281517688336339
+  ],
+  "p": 5.431349446466967e-16,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 6.516161222874841e-15
+ },
+ {
+  "id": "s4_A2_E_erg",
+  "step": "step4",
+  "method": "O3",
+  "reference": "M5_B30",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.8569103003042406,
+  "ci95": [
+   1.5809139033318929,
+   2.1400288240401513
+  ],
+  "p": 1.9048211846325997e-09,
+  "family": "step4",
+  "previous": 1.8569103003042406,
+  "changed": false,
+  "p_holm": 1.3333748292428198e-08
+ },
+ {
+  "id": "s4_A2_K20000",
+  "step": "step4",
+  "method": "O3",
+  "reference": "M5_B30",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.860771261914732,
+  "ci95": [
+   1.5798936172550058,
+   2.150774133110057
+  ],
+  "p": 2.8571831292720595e-09,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 1.5344449636383347e-08
+ },
+ {
+  "id": "s4_A3k2_E_erg",
+  "step": "step4",
+  "method": "O3+removal-only|k2",
+  "reference": "O3",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.2997714841898711,
+  "ci95": [
+   0.010192677996490155,
+   0.5719173107836787
+  ],
+  "p": 0.2502467115141913,
+  "family": "step4",
+  "previous": 0.2997714841898711,
+  "changed": false,
+  "p_holm": 0.9716958359757011
+ },
+ {
+  "id": "s4_A3k2_K20000",
+  "step": "step4",
+  "method": "O3+removal-only|k2",
+  "reference": "O3",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.3009584291789206,
+  "ci95": [
+   0.0006029439388972964,
+   0.5710861756004084
+  ],
+  "p": 0.26704416826079347,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 0.9716958359757011
+ },
+ {
+  "id": "s4_A3k4_E_erg",
+  "step": "step4",
+  "method": "O3+removal-only|k4",
+  "reference": "O3",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.27048294236087655,
+  "ci95": [
+   -0.012677211196254881,
+   0.5441539484348809
+  ],
+  "p": 0.24292395899392527,
+  "family": "step4",
+  "previous": 0.27048294236087655,
+  "changed": false,
+  "p_holm": 0.9716958359757011
+ },
+ {
+  "id": "s4_A3k4_K20000",
+  "step": "step4",
+  "method": "O3+removal-only|k4",
+  "reference": "O3",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.22418192314456742,
+  "ci95": [
+   -0.08404180622539327,
+   0.522161298210329
+  ],
+  "p": 0.31481215535136464,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 0.9716958359757011
+ },
+ {
+  "id": "s4_A4_E_erg",
+  "step": "step4",
+  "method": "M5O3_B30",
+  "reference": "O3",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.5186282821420543,
+  "ci95": [
+   1.2511293999972162,
+   1.8105669327836778
+  ],
+  "p": 3.464515359010322e-10,
+  "family": "step4",
+  "previous": 1.5186282821420543,
+  "changed": false,
+  "p_holm": 2.7716122872082578e-09
+ },
+ {
+  "id": "s4_A4_K20000",
+  "step": "step4",
+  "method": "M5O3_B30",
+  "reference": "O3",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.428814524936993,
+  "ci95": [
+   1.1156235200236755,
+   1.7702318249710314
+  ],
+  "p": 2.5574082727305576e-09,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 1.5344449636383347e-08
+ },
+ {
+  "id": "s4_M0removal_k4_E_erg",
+  "step": "step4",
+  "method": "M0+removal-only|k4",
+  "reference": "O0",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.7993599145388814,
+  "ci95": [
+   2.407471959077028,
+   3.1915107136375624
+  ],
+  "p": 3.528827911085678e-13,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 3.528827911085678e-12
+ },
+ {
+  "id": "s4_M0removal_k4_K20000",
+  "step": "step4",
+  "method": "M0+removal-only|k4",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.824004617381259,
+  "ci95": [
+   2.436098150023725,
+   3.2185817455953667
+  ],
+  "p": 3.5349366025776103e-13,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 3.528827911085678e-12
+ },
+ {
+  "id": "s4_M5O3_vs_O0_E_erg",
+  "step": "step4",
+  "method": "M5O3_B30",
+  "reference": "O0",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 5.429538484372144,
+  "ci95": [
+   4.968605045604335,
+   5.892919090062786
+  ],
+  "p": 3.782094962993226e-17,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 4.916723451891194e-16
+ },
+ {
+  "id": "s4_M5O3_vs_O0_K20000",
+  "step": "step4",
+  "method": "M5O3_B30",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 5.343055469642706,
+  "ci95": [
+   4.897662705832728,
+   5.772674392070996
+  ],
+  "p": 3.0392211571053134e-17,
+  "family": "step4",
+  "previous": null,
+  "changed": false,
+  "p_holm": 4.2549096199474387e-16
+ },
+ {
+  "id": "s4_R1",
+  "step": "step4",
+  "method": "R1",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 2.4367639164900057,
+  "ci95": [
+   2.2421469003263117,
+   2.6313809326536997
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 2.4367639164900057,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R2",
+  "step": "step4",
+  "method": "R2",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 1.240347174646379,
+  "ci95": [
+   1.0125142662097357,
+   1.4681800830830223
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 1.240347174646379,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R3",
+  "step": "step4",
+  "method": "R3",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 4.466092017702561,
+  "ci95": [
+   4.097613532030875,
+   4.8345705033742465
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 4.466092017702561,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R4",
+  "step": "step4",
+  "method": "R4",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": -1.4074517828944653,
+  "ci95": [
+   -1.7617796913058505,
+   -1.05312387448308
+  ],
+  "p": 1.0,
+  "p_holm": 1.0,
+  "family": "step4 B",
+  "previous": -1.4074517828944653,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R5a",
+  "step": "step4",
+  "method": "R5a",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 5.633013615588428,
+  "ci95": [
+   5.32251425285197,
+   5.943512978324886
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 5.633013615588428,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R5b",
+  "step": "step4",
+  "method": "R5b",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 1.156480683935659,
+  "ci95": [
+   0.9156711783635643,
+   1.3972901895077536
+  ],
+  "p": 1.0,
+  "p_holm": null,
+  "family": "step4 B",
+  "previous": 1.156480683935659,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R6",
+  "step": "step4",
+  "method": "R6",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 9.163522734085971,
+  "ci95": [
+   8.660244781685464,
+   9.666800686486479
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 9.163522734085971,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s4_R7",
+  "step": "step4",
+  "method": "R7",
+  "reference": "see step4_summary",
+  "evaluator": "E_erg (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 7.089723838180999,
+  "ci95": [
+   6.493899834434138,
+   7.68554784192786
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0068359375,
+  "family": "step4 B",
+  "previous": 7.089723838180999,
+  "changed": false,
+  "note": "seed-level t CI, recomputed from step4_b_rows by step4_stats"
+ },
+ {
+  "id": "s5_5A1",
+  "step": "step5",
+  "method": "5A1",
+  "reference": "see plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.8568579192950214,
+  "ci95": [
+   -1.0613141059586435,
+   -0.6586584790696585
+  ],
+  "p": 0.9999904361791052,
+  "p_holm": 0.9999904361791052,
+  "family": "step5 A",
+  "verdict": "rejected",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_5A2",
+  "step": "step5",
+  "method": "5A2",
+  "reference": "see plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.9234405162516106,
+  "ci95": [
+   0.7088490810428928,
+   1.151259262095614
+  ],
+  "p": 4.104600233414213e-08,
+  "p_holm": 8.209200466828427e-08,
+  "family": "step5 A",
+  "verdict": "confirmed",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_5A3",
+  "step": "step5",
+  "method": "5A3",
+  "reference": "see plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.791807980981914,
+  "ci95": [
+   4.377717459785262,
+   5.212809681664782
+  ],
+  "p": 4.051051939811971e-17,
+  "p_holm": 1.2153155819435913e-16,
+  "family": "step5 A",
+  "verdict": "confirmed",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_5B1",
+  "step": "step5",
+  "method": "O3_eps0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.8178965195318106,
+  "ci95": [
+   2.2886745152083963,
+   3.341134517426962
+  ],
+  "p": 3.834598505401138e-14,
+  "p_holm": 3.834598505401138e-14,
+  "family": "step5 B",
+  "verdict": "confirmed",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_E_M5O3_B30@1s",
+  "step": "step5",
+  "method": "M5O3_B30@1s",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 10.05879625767667,
+  "ci95": [
+   9.575751477480392,
+   10.541841037872949
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step5 E",
+  "verdict": "replicated",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_E_O3_B25",
+  "step": "step5",
+  "method": "O3_B25",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 5.090261033464179,
+  "ci95": [
+   4.784268827273782,
+   5.396253239654576
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step5 E",
+  "verdict": "replicated",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5_E_O3_eps0",
+  "step": "step5",
+  "method": "O3_eps0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 1.7043002589057834,
+  "ci95": [
+   1.5176980514523772,
+   1.8909024663591896
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step5 E",
+  "verdict": "replicated",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_D1_K20000",
+  "step": "step5b",
+  "method": "D1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.04847991385747963,
+  "ci95": [
+   -0.17675804141668955,
+   0.2756470418792885
+  ],
+  "p": 0.0012893762443031628,
+  "p_holm": 0.0025787524886063257,
+  "verdict": "confirmed",
+  "family": "step5 D",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_D2_K20000",
+  "step": "step5b",
+  "method": "D2",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.19830052711785548,
+  "ci95": [
+   -0.08667209002833692,
+   0.48502822502352516
+  ],
+  "p": 0.1732796293540877,
+  "p_holm": 0.1732796293540877,
+  "verdict": "inconclusive",
+  "family": "step5 D",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-C1_K20000",
+  "step": "step5b",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.04847991385747963,
+  "ci95": [
+   -0.17758768830875107,
+   0.27159437992261787
+  ],
+  "p": 0.4502857195195604,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-M3_K20000",
+  "step": "step5b",
+  "method": "L1-M3",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.07940636532394653,
+  "ci95": [
+   -0.3988459859319541,
+   0.22626373168112685
+  ],
+  "p": 0.5248125022871204,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L0-O0_K20000",
+  "step": "step5b",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.6020846769132424,
+  "ci95": [
+   -0.9892776186552216,
+   -0.1911449960080399
+  ],
+  "p": 0.019520403566617495,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-O0_K20000",
+  "step": "step5b",
+  "method": "L1-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.18714254492154,
+  "ci95": [
+   3.7170956940926696,
+   4.627661665073248
+  ],
+  "p": 5.428109763658781e-16,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_D1_E_erg",
+  "step": "step5b",
+  "method": "D1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.1497867983765385,
+  "ci95": [
+   -0.02485812242455967,
+   0.3229528978650483
+  ],
+  "p": 9.570510954539353e-05,
+  "p_holm": 0.00019141021909078706,
+  "verdict": "confirmed",
+  "family": "step5 D",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_D2_E_erg",
+  "step": "step5b",
+  "method": "D2",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.31227325501271624,
+  "ci95": [
+   0.05488475139365852,
+   0.5804495005838048
+  ],
+  "p": 0.07082940557355553,
+  "p_holm": 0.07082940557355553,
+  "verdict": "inconclusive",
+  "family": "step5 D",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-C1_E_erg",
+  "step": "step5b",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.1497867983765385,
+  "ci95": [
+   -0.02996161163146072,
+   0.3201258184900215
+  ],
+  "p": 0.13359637853535944,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-M3_E_erg",
+  "step": "step5b",
+  "method": "L1-M3",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.03147972465003576,
+  "ci95": [
+   -0.21499972424653324,
+   0.2751946121746661
+  ],
+  "p": 0.8830855905081981,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L0-O0_E_erg",
+  "step": "step5b",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.6915665815609069,
+  "ci95": [
+   -1.117235283898004,
+   -0.24938486899562465
+  ],
+  "p": 0.007381978804759956,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s5b_L1-O0_E_erg",
+  "step": "step5b",
+  "method": "L1-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.27691383238537,
+  "ci95": [
+   3.8235647039104954,
+   4.718040638717358
+  ],
+  "p": 5.423253646472723e-16,
+  "p_holm": null,
+  "verdict": null,
+  "family": "step5b descriptive",
+  "model": "qwen/qwen3-235b-a22b-2507 via OpenRouter (DeepInfra) \u2014 not the paper's qwen3-235b-a22b (deprecated on OpenRouter, 9 Oct 2026)",
+  "previous": null,
+  "changed": false
+ },
+ {
+  "id": "s6_6A1",
+  "step": "step6",
+  "method": "6A1",
+  "reference": "see step6_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.8896440604749842,
+  "ci95": [
+   3.5122500903177767,
+   4.289915493975215
+  ],
+  "p": 2.7136500634688304e-16,
+  "p_holm": 2.7136500634688304e-16,
+  "verdict": "confirmed",
+  "family": "step6 A"
+ },
+ {
+  "id": "s6_6A2",
+  "step": "step6",
+  "method": "6A2",
+  "reference": "see step6_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 29.099128829672335,
+  "ci95": [
+   28.039698909903414,
+   30.142391379756866
+  ],
+  "p": 1.939834510139411e-18,
+  "p_holm": 5.819503530418233e-18,
+  "verdict": "confirmed",
+  "family": "step6 A"
+ },
+ {
+  "id": "s6_6A3",
+  "step": "step6",
+  "method": "6A3",
+  "reference": "see step6_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.763634027276046,
+  "ci95": [
+   4.345417552144987,
+   5.190958359663975
+  ],
+  "p": 5.927216509003965e-17,
+  "p_holm": 1.185443301800793e-16,
+  "verdict": "confirmed",
+  "family": "step6 A"
+ },
+ {
+  "id": "s6_B1",
+  "step": "step6",
+  "method": "B1",
+  "reference": "see step6_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.14050004626412438,
+  "ci95": [
+   -0.3891825155643605,
+   0.11726058764107262
+  ],
+  "p": 0.6868727592075393,
+  "p_holm": 0.6868727592075393,
+  "verdict": "rejected",
+  "family": "step6 B"
+ },
+ {
+  "id": "s6_O3-O0",
+  "step": "step6",
+  "method": "O3-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.8683674647303032,
+  "ci95": [
+   3.5116372595696967,
+   4.246562216594001
+  ],
+  "p": 5.42689535116398e-16,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_O3+-O0",
+  "step": "step6",
+  "method": "O3+-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.727867418466179,
+  "ci95": [
+   3.3519788067967187,
+   4.110548857752494
+  ],
+  "p": 7.936228925004844e-16,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_B1-O0",
+  "step": "step6",
+  "method": "B1-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.021276595744680882,
+  "ci95": [
+   -0.06382978723404265,
+   0.0
+  ],
+  "p": 0.31731050786291415,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_B2-O0",
+  "step": "step6",
+  "method": "B2-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -25.230761364942026,
+  "ci95": [
+   -26.25509421350162,
+   -24.21655354996967
+  ],
+  "p": 3.8853646391776985e-18,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_M5O3@1s-O0",
+  "step": "step6",
+  "method": "M5O3@1s-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.742357431531365,
+  "ci95": [
+   4.334950898467062,
+   5.155636797650956
+  ],
+  "p": 1.185443301800793e-16,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_M5O3+@1s-O0",
+  "step": "step6",
+  "method": "M5O3+@1s-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.464165374460611,
+  "ci95": [
+   4.0456953321086315,
+   4.885129997753055
+  ],
+  "p": 1.1820542665944342e-16,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_M5O3+@1s-M5O3@1s",
+  "step": "step6",
+  "method": "M5O3+@1s-M5O3@1s",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.278192057070753,
+  "ci95": [
+   -0.5664684507907841,
+   0.01659506296440645
+  ],
+  "p": 0.06118665810189532,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_B1-O3+",
+  "step": "step6",
+  "method": "B1-O3+",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -3.74914401421086,
+  "ci95": [
+   -4.126660313332592,
+   -3.375043435621368
+  ],
+  "p": 7.936834751497398e-16,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_B2-O3+",
+  "step": "step6",
+  "method": "B2-O3+",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -28.958628783408212,
+  "ci95": [
+   -29.94319896262561,
+   -27.99913821184034
+  ],
+  "p": 3.879450116150747e-18,
+  "family": "step6 descriptive"
+ },
+ {
+  "id": "s6_sim_A1",
+  "step": "step6",
+  "method": "A1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 9.039218956705012,
+  "ci95": [
+   8.549336826549153,
+   9.529101086860871
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_A2",
+  "step": "step6",
+  "method": "A2",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 20.957345865686655,
+  "ci95": [
+   20.31089879541592,
+   21.60379293595739
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_B1",
+  "step": "step6",
+  "method": "B1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 0.9918011251868508,
+  "ci95": [
+   0.7552977885056373,
+   1.2283044618680643
+  ],
+  "p": 0.0009765625,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_O3_O0",
+  "step": "step6",
+  "method": "O3_O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 9.050993668974513,
+  "ci95": [
+   8.544680018983811,
+   9.557307318965215
+  ],
+  "p": 0.0009765625,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_O3p_O0",
+  "step": "step6",
+  "method": "O3p_O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 10.042794794161363,
+  "ci95": [
+   9.49359178989642,
+   10.591997798426306
+  ],
+  "p": 0.0009765625,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_B1_O0",
+  "step": "step6",
+  "method": "B1_O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 0.011774712269502219,
+  "ci95": [
+   -0.019717331086153568,
+   0.043266755625158006
+  ],
+  "p": 0.34375,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_B2_O0",
+  "step": "step6",
+  "method": "B2_O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": -11.906352196712145,
+  "ci95": [
+   -12.826362993056655,
+   -10.986341400367635
+  ],
+  "p": 1.0,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_M5_O0",
+  "step": "step6",
+  "method": "M5_O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 10.069418947369126,
+  "ci95": [
+   9.574064064432587,
+   10.564773830305665
+  ],
+  "p": 0.0009765625,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_M5p_M5",
+  "step": "step6",
+  "method": "M5p_M5",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 1.1407565192596536,
+  "ci95": [
+   0.8378833537325185,
+   1.4436296847867887
+  ],
+  "p": 0.0009765625,
+  "p_holm": null,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6_sim_A3",
+  "step": "step6",
+  "method": "A3",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 10.057644235099623,
+  "ci95": [
+   9.576896564536732,
+   10.538391905662515
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.0029296875,
+  "family": "step6 sim"
+ },
+ {
+  "id": "s6b_6bA",
+  "step": "step6b",
+  "method": "6bA",
+  "reference": "see step6b_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.8649088319354075,
+  "ci95": [
+   3.478126673871667,
+   4.277135096863882
+  ],
+  "p": 3.9699322679433427e-16,
+  "p_holm": 1.587972907177337e-15,
+  "verdict": "confirmed",
+  "family": "step6b"
+ },
+ {
+  "id": "s6b_6bB",
+  "step": "step6b",
+  "method": "6bB",
+  "reference": "see step6b_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -1.610573624078871,
+  "ci95": [
+   -1.9679285648569824,
+   -1.2704956973328152
+  ],
+  "p": 0.9999999858252746,
+  "p_holm": 1.0,
+  "verdict": "rejected",
+  "family": "step6b"
+ },
+ {
+  "id": "s6b_6bC",
+  "step": "step6b",
+  "method": "6bC",
+  "reference": "see step6b_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 2.076743915312741,
+  "ci95": [
+   1.7741789847922413,
+   2.3851315741722434
+  ],
+  "p": 1.1843890648702508e-10,
+  "p_holm": 3.553167194610752e-10,
+  "verdict": "confirmed",
+  "family": "step6b"
+ },
+ {
+  "id": "s6b_6bD",
+  "step": "step6b",
+  "method": "6bD",
+  "reference": "see step6b_plan",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -0.7141601348542876,
+  "ci95": [
+   -1.0025840512811963,
+   -0.43661194643874646
+  ],
+  "p": 0.9987900277793899,
+  "p_holm": 1.0,
+  "verdict": "rejected",
+  "family": "step6b"
+ },
+ {
+  "id": "s6b_O1-O0",
+  "step": "step6b",
+  "method": "O1-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.24766029071418427,
+  "ci95": [
+   -0.1350861268848773,
+   0.654231507266196
+  ],
+  "p": 0.3607148125749402,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_O2-O0",
+  "step": "step6b",
+  "method": "O2-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 1.6170511842396067,
+  "ci95": [
+   1.2731502618386796,
+   1.9509839250605587
+  ],
+  "p": 5.038773417984198e-10,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_O3-O0",
+  "step": "step6b",
+  "method": "O3-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 3.8683674647303032,
+  "ci95": [
+   3.515650019967426,
+   4.252715990896793
+  ],
+  "p": 5.42689535116398e-16,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_B1'-O0",
+  "step": "step6b",
+  "method": "B1'-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 0.0034586327948954443,
+  "ci95": [
+   -0.06519811902559369,
+   0.07647981451172936
+  ],
+  "p": 1.0,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_B2'-O0",
+  "step": "step6b",
+  "method": "B2'-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 5.478941088809173,
+  "ci95": [
+   5.060175612171286,
+   5.902459400221257
+  ],
+  "p": 1.18600903098354e-16,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_B2'-0.2-O0",
+  "step": "step6b",
+  "method": "B2'-0.2-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.78286248188867,
+  "ci95": [
+   4.343890748980859,
+   5.243997644433082
+  ],
+  "p": 3.710858593538385e-16,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_B2 (naive)-O0",
+  "step": "step6b",
+  "method": "B2 (naive)-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": -25.230761364942026,
+  "ci95": [
+   -26.253148211805875,
+   -24.220700448630833
+  ],
+  "p": 3.8853646391776985e-18,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_M5O3@1s-O0",
+  "step": "step6b",
+  "method": "M5O3@1s-O0",
+  "reference": "O0",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled",
+  "n": 100,
+  "mean_diff_pp": 4.791807980981914,
+  "ci95": [
+   4.3733875806594495,
+   5.198703893387072
+  ],
+  "p": 8.102103879623942e-17,
+  "family": "step6b descriptive"
+ },
+ {
+  "id": "s6b_sim_6bA",
+  "step": "step6b",
+  "method": "6bA",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 9.02825347551215,
+  "ci95": [
+   8.525017910730057,
+   9.531489040294243
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.00390625,
+  "family": "step6b sim"
+ },
+ {
+  "id": "s6b_sim_6bB",
+  "step": "step6b",
+  "method": "6bB",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": -2.7165662554820473,
+  "ci95": [
+   -3.0145177605549613,
+   -2.4186147504091333
+  ],
+  "p": 1.0,
+  "p_holm": 1.0,
+  "family": "step6b sim"
+ },
+ {
+  "id": "s6b_sim_6bC",
+  "step": "step6b",
+  "method": "6bC",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": 5.5568446371321185,
+  "ci95": [
+   5.248577456001794,
+   5.865111818262443
+  ],
+  "p": 0.0009765625,
+  "p_holm": 0.00390625,
+  "family": "step6b sim"
+ },
+ {
+  "id": "s6b_sim_6bD",
+  "step": "step6b",
+  "method": "6bD",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "simulator, 10 seeds",
+  "scope": "pooled",
+  "n": 10,
+  "mean_diff_pp": -1.6910931005883367,
+  "ci95": [
+   -2.0065564411508197,
+   -1.375629760025854
+  ],
+  "p": 1.0,
+  "p_holm": 1.0,
+  "family": "step6b sim"
+ },
+ {
+  "id": "s6c_L0-O0_rep1_K20000",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 1",
+  "n": 100,
+  "mean_diff_pp": -0.6020846769132424,
+  "ci95": [
+   -0.9892776186552216,
+   -0.1911449960080399
+  ],
+  "p": 0.019520403566617495,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "repeat 1 = step 5b",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep1_K20000",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 1",
+  "n": 100,
+  "mean_diff_pp": 0.04847991385747963,
+  "ci95": [
+   -0.17758768830875107,
+   0.27159437992261787
+  ],
+  "p": 0.4502857195195604,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "repeat 1 = step 5b",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_rep2_K20000",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 2",
+  "n": 100,
+  "mean_diff_pp": -0.8549426884380651,
+  "ci95": [
+   -1.3002762585367273,
+   -0.37143462189681453
+  ],
+  "p": 0.0013561870299259964,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep2_K20000",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 2",
+  "n": 100,
+  "mean_diff_pp": 0.17250311065662247,
+  "ci95": [
+   -0.06904905880293394,
+   0.41767929028747725
+  ],
+  "p": 0.06994061882299334,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_rep3_K20000",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 3",
+  "n": 100,
+  "mean_diff_pp": -0.6507747124594917,
+  "ci95": [
+   -1.0658812559236477,
+   -0.2146417160400284
+  ],
+  "p": 0.005211950026062772,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep3_K20000",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "repeat 3",
+  "n": 100,
+  "mean_diff_pp": 0.039794157126003864,
+  "ci95": [
+   -0.1630634399426077,
+   0.2406673043617776
+  ],
+  "p": 0.43711510924987773,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_pooled_K20000",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled 3 repeats",
+  "n": 100,
+  "mean_diff_pp": -0.7026006926035994,
+  "ci95": [
+   -1.0807211922258542,
+   -0.30082411798448255
+  ],
+  "p": 0.0016156944840788948,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "all 100 frames available in all 3 repeats",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_pooled_K20000",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "K20000 (LS)",
+  "dataset": "authors",
+  "scope": "pooled 3 repeats",
+  "n": 100,
+  "mean_diff_pp": 0.08692572721336812,
+  "ci95": [
+   -0.07025479173328178,
+   0.24923113889706608
+  ],
+  "p": 0.17208576163672074,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "all 100 frames available in all 3 repeats",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_rep1_E_erg",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 1",
+  "n": 100,
+  "mean_diff_pp": -0.6915665815609069,
+  "ci95": [
+   -1.117235283898004,
+   -0.24938486899562465
+  ],
+  "p": 0.007381978804759956,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "repeat 1 = step 5b",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep1_E_erg",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 1",
+  "n": 100,
+  "mean_diff_pp": 0.1497867983765385,
+  "ci95": [
+   -0.02996161163146072,
+   0.3201258184900215
+  ],
+  "p": 0.13359637853535944,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "repeat 1 = step 5b",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_rep2_E_erg",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 2",
+  "n": 100,
+  "mean_diff_pp": -0.9241361396335386,
+  "ci95": [
+   -1.412460801814325,
+   -0.4056815110720405
+  ],
+  "p": 0.0007531792029417527,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep2_E_erg",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 2",
+  "n": 100,
+  "mean_diff_pp": 0.203767241969191,
+  "ci95": [
+   -0.002949547001787886,
+   0.42022109381386197
+  ],
+  "p": 0.07298530585422275,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_rep3_E_erg",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 3",
+  "n": 100,
+  "mean_diff_pp": -0.7204967048811808,
+  "ci95": [
+   -1.1749080714982902,
+   -0.2535616466473598
+  ],
+  "p": 0.0035883720634806815,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_rep3_E_erg",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "repeat 3",
+  "n": 100,
+  "mean_diff_pp": 0.0500694050803512,
+  "ci95": [
+   -0.12383512456490307,
+   0.22854165373226273
+  ],
+  "p": 0.43321566959065705,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "",
+  "changed": false
+ },
+ {
+  "id": "s6c_L0-O0_pooled_E_erg",
+  "step": "step6c",
+  "method": "L0-O0",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled 3 repeats",
+  "n": 100,
+  "mean_diff_pp": -0.7787331420252083,
+  "ci95": [
+   -1.2010146433853843,
+   -0.33647792429672724
+  ],
+  "p": 0.0008855695302775866,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "all 100 frames available in all 3 repeats",
+  "changed": false
+ },
+ {
+  "id": "s6c_L1-C1_pooled_E_erg",
+  "step": "step6c",
+  "method": "L1-C1",
+  "reference": "",
+  "evaluator": "E_erg (LS)",
+  "dataset": "authors",
+  "scope": "pooled 3 repeats",
+  "n": 100,
+  "mean_diff_pp": 0.13454114847536014,
+  "ci95": [
+   0.00048503271379471326,
+   0.2760584621902098
+  ],
+  "p": 0.055040239814969395,
+  "p_holm": null,
+  "family": "step6c descriptive",
+  "note": "all 100 frames available in all 3 repeats",
+  "changed": false
+ }
+]

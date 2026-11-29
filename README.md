@@ -1,0 +1,89 @@
+# Verification, Not Intelligence: Exact Queue-Aware Evaluation Drives LLM-Assisted Resource Allocation in Multi-UAV IoV
+
+Code, analysis plans and stored results for the paper. The analysis re-examines the pipeline of
+Ji et al. (arXiv:2605.04436) in steps 1 to 7.
+
+## Requirements
+
+- Python 3.11 and `pip install -r requirements.txt`.
+- The authors' code in `paper_code/` (see `get_authors_code.md`).
+- Steps 5b and 6c call an LLM API. They read `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` and `LLM_PROVIDER`
+  from the environment. No other step uses the network.
+
+## Folders
+
+| path | contents |
+|---|---|
+| `PLANS.md` | the seven analysis plans, with hashes and the limits of their dates |
+| `DEVIATIONS.md` | every recorded deviation, plus problems found in the later audit |
+| `analysis/step1_*` | audit of the stored results (exploratory, no plan) |
+| `analysis/step2/` | first comparison of proposers (exploratory, no plan) |
+| `analysis/step3/` | ergodic evaluators, held-out check, V2V |
+| `analysis/step4/` | queue-aware offloading (O1-O3) and the simulator `uavmec` |
+| `analysis/step5/` | budgets, anytime curve, energy cap |
+| `analysis/step5b/` | LLM arms L0, L1, L2 and controls |
+| `analysis/step6/` | baselines, exact instances, scalability |
+| `analysis/step6b/` | fair baselines, harder exact instances, rate-model sensitivity |
+| `analysis/step6c/` | two more repeats of the LLM arms, including all interrupted attempts |
+| `analysis/step7/` | structured versus generic search (R-off, SA, O3 from O0) |
+| `scripts/` | number macros and figures of the paper |
+| `paper_inputs/` | `numbers.tex`, `numbers_extra.tex`, `refs.bib` and `supplement.tex` of the TMC version |
+
+Each step folder holds its run scripts (`stepN_*.py`), its plan and summary, logs and the stored per-frame rows.
+The `*_stats.py` scripts read only the stored rows, so every table can be rebuilt without re-running the methods.
+
+## Reproducing the tables
+
+| table | run | statistics |
+|---|---|---|
+| main results (published frames and simulator) | `analysis/step6b/step6b_test.py authors`, `... sim` | `analysis/step6b/step6b_stats.py` |
+| exact instances (MILP) | `analysis/step6b/step6b_b3.py` | `analysis/step6b/step6b_stats.py` |
+| structured versus random search | `analysis/step7/step7_train.py`, `step7_test.py authors`, `... sim` | `analysis/step7/step7_stats.py` |
+| LLM proposers and their repeats | `analysis/step5b/step5b_run.py`, `step5b_l0.py`, `analysis/step6c/step6c_run.py` | `step5b_stats.py`, `step6c_stats.py` |
+| rounding in the reference pipeline | `analysis/step1_compare.py` | written by the same script (`step1_results.json`) |
+
+The differences and intervals of the paper are collected in table files. `step5_stats.py` writes
+`analysis/step5/paper_tables.md`; `step5b_stats.py`, `step6_stats.py` and `step6b_stats.py` each add their rows to the
+previous file (`paper_tables_v2.md` to `paper_tables_v4.md`).
+`analysis/step6c/paper_tables_v5.md` (v4 plus the step-6c rows) and `analysis/step7/paper_tables_v6.md` (v5 plus the
+step-7 rows) were assembled from the outputs of `step6c_stats.py` and `step7_stats.py`. Then
+
+```bash
+python scripts/gen_numbers.py analysis/step6c/paper_tables_v5.md numbers.tex
+```
+
+gives `paper_inputs/numbers.tex` (identical apart from line endings). The absolute values of the main table are typed
+into `gen_numbers.py` from `analysis/step6b/step6b_results.json`.
+
+Values in `numbers_extra.tex` that are not produced by `gen_numbers.py` come from the summary outputs of the analysis
+scripts in `analysis/`.
+
+## Reproducing the figures
+
+Run from the repository root after `mkdir figures`:
+
+```bash
+python scripts/make_figs.py    # fig_anytime, fig_scalability
+python scripts/make_figs2.py   # fig_pareto, fig_missred, fig_energy, fig_llm, fig_ratemodel, fig_structure
+```
+
+Both scripts use numbers typed in from the summaries and table files; the source is named next to each block.
+The figures in `analysis/step5/figures`, `analysis/step6/figures` and `analysis/step6b/figures` are written by the
+`*_stats.py` script of that step.
+
+## Known limits
+
+- The package was not re-run end to end.
+- The simulator episodes (`analysis/step4/uavmec/data`, about 295 MB) are left out. Regenerate them with
+  `python scripts/gen_episodes.py authors_like 2` inside `analysis/step4/uavmec`.
+- `scripts/gen_numbers.py` says v4 in the header it writes, but `numbers.tex` is reproduced from v5. If a table row
+  does not parse, it silently reuses the previous row's values.
+- LLM answers are not reproducible (temperature 0.7, no seed).
+
+## Changes to copies
+
+- In run logs, absolute local paths were replaced (2 files): `analysis/step4/step4_b.log`, `analysis/step6c/step6c_run.log`.
+- An OpenRouter key-management id inside saved error messages was redacted in the source logs before packaging.
+- Not included: the virtual environment, API keys, the authors' repository, and `analysis/step6/authors_eval_copy.py`
+  (see `get_authors_code.md`: it copies their glue code and their repository has no licence). Everything else runs
+  without it; only `analysis/step6/step6_audit.py` needs it, and that audit's stored outputs are included.

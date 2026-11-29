@@ -1,0 +1,287 @@
+{
+ "fields": {
+  "keys": [
+   "frame",
+   "veh_positions",
+   "uav_positions",
+   "task_loads",
+   "v2u_connection_matrix",
+   "V2I_rates",
+   "V2U_rates",
+   "power_matrix",
+   "per_vehicle_delay",
+   "per_vehicle_energy",
+   "per_vehicle_comp_energy",
+   "per_vehicle_trans_energy",
+   "total_delay",
+   "total_energy",
+   "uav_flight_energies",
+   "total_uav_flight_energy",
+   "uav_radii",
+   "v2i_abs",
+   "v2i_fast_fading",
+   "v2u_pathloss",
+   "v2u_fast_fading",
+   "detailed_allocation",
+   "Qi",
+   "Qu"
+  ],
+  "has_direction": false,
+  "has_velocity": false,
+  "has_per_vehicle_cycles": false,
+  "constants": {
+   "cycles_per_bit": 1000,
+   "f_local": 500000000.0,
+   "f_uav": 5000000000.0,
+   "f_bs": 9000000000.0,
+   "fc_hz": 2400000000.0
+  },
+  "task_values": [
+   0.0,
+   0.5,
+   1.0,
+   2.0
+  ]
+ },
+ "channel_separation": {
+  "v2u_pathloss_recompute_max_err_dB": 0.0,
+  "v2u_has_shadowing_in_code": false,
+  "v2i_abs_is": "PathLoss + Shadow; Shadow is not saved separately",
+  "v2i_shadow_residual": {
+   "mean": 0.22294919982206324,
+   "std": 8.046193689925513,
+   "authors_std": 8
+  },
+  "v2i_shadow_frame_to_frame_corr": 0.7698655690089213,
+  "saved_rate_reproduction_max_err_Mbps": {
+   "v2i": 0.0,
+   "v2u": 1e-10
+  }
+ },
+ "mobility": {
+  "share_unknown_direction": 0.1808,
+  "max_step_m": 33.46274226697554,
+  "frames_are_consecutive_1s": "step 10-15 m/s from main code; see max_step_m and share_unknown_direction"
+ },
+ "idle_by_load": {
+  "30": {
+   "idle_per_frame": [
+    9,
+    13,
+    11,
+    18,
+    13,
+    9,
+    9,
+    9,
+    10,
+    16,
+    13,
+    10,
+    15,
+    12,
+    14,
+    14,
+    11,
+    12,
+    13,
+    12
+   ],
+   "idle_mean": 12.15,
+   "idle_min": 9,
+   "idle_max": 18,
+   "same_direction_idle_within": {
+    "50": 0.20607661822985468,
+    "100": 0.6842800528401585,
+    "150": 1.095112285336856
+   },
+   "with_contact_check": {
+    "100": 0.6750330250990753,
+    "150": 1.0937912813738442
+   },
+   "loaded_with_no_helper_share": {
+    "100": 0.5680317040951123,
+    "150": 0.41611624834874505
+   }
+  },
+  "35": {
+   "idle_per_frame": [
+    7,
+    11,
+    8,
+    11,
+    10,
+    9,
+    7,
+    7,
+    10,
+    12,
+    11,
+    9,
+    8,
+    7,
+    7,
+    5,
+    9,
+    10,
+    7,
+    6
+   ],
+   "idle_mean": 8.55,
+   "idle_min": 5,
+   "idle_max": 12,
+   "same_direction_idle_within": {
+    "50": 0.19782870928829915,
+    "100": 0.49336550060313633,
+    "150": 0.7623642943305187
+   },
+   "with_contact_check": {
+    "100": 0.4897466827503016,
+    "150": 0.7575392038600723
+   },
+   "loaded_with_no_helper_share": {
+    "100": 0.6429433051869723,
+    "150": 0.5295536791314838
+   }
+  },
+  "40": {
+   "idle_per_frame": [
+    6,
+    7,
+    11,
+    5,
+    6,
+    6,
+    8,
+    12,
+    4,
+    8,
+    6,
+    3,
+    6,
+    5,
+    9,
+    7,
+    6,
+    6,
+    7,
+    4
+   ],
+   "idle_mean": 6.6,
+   "idle_min": 3,
+   "idle_max": 12,
+   "same_direction_idle_within": {
+    "50": 0.15668202764976957,
+    "100": 0.5011520737327189,
+    "150": 0.7891705069124424
+   },
+   "with_contact_check": {
+    "100": 0.4976958525345622,
+    "150": 0.7880184331797235
+   },
+   "loaded_with_no_helper_share": {
+    "100": 0.6509216589861752,
+    "150": 0.521889400921659
+   }
+  },
+  "45": {
+   "idle_per_frame": [
+    6,
+    5,
+    5,
+    3,
+    6,
+    6,
+    3,
+    5,
+    4,
+    1,
+    4,
+    6,
+    7,
+    7,
+    4,
+    7,
+    4,
+    9,
+    7,
+    7
+   ],
+   "idle_mean": 5.3,
+   "idle_min": 1,
+   "idle_max": 9,
+   "same_direction_idle_within": {
+    "50": 0.11521252796420582,
+    "100": 0.354586129753915,
+    "150": 0.5559284116331096
+   },
+   "with_contact_check": {
+    "100": 0.3512304250559284,
+    "150": 0.5536912751677853
+   },
+   "loaded_with_no_helper_share": {
+    "100": 0.7248322147651006,
+    "150": 0.6085011185682326
+   }
+  },
+  "50": {
+   "idle_per_frame": [
+    0,
+    3,
+    2,
+    1,
+    1,
+    3,
+    4,
+    0,
+    1,
+    2,
+    5,
+    4,
+    3,
+    2,
+    4,
+    6,
+    2,
+    3,
+    1,
+    5
+   ],
+   "idle_mean": 2.6,
+   "idle_min": 0,
+   "idle_max": 6,
+   "same_direction_idle_within": {
+    "50": 0.0770042194092827,
+    "100": 0.19831223628691982,
+    "150": 0.2890295358649789
+   },
+   "with_contact_check": {
+    "100": 0.19725738396624473,
+    "150": 0.2879746835443038
+   },
+   "loaded_with_no_helper_share": {
+    "100": 0.820675105485232,
+    "150": 0.7584388185654009
+   }
+  }
+ },
+ "erg_monte_carlo": {
+  "rayleigh_authors_sign": {
+   "max_rel_err": 0.21774365551989275,
+   "mean_rel_err": 0.0665992250936309
+  },
+  "rayleigh_physical_sign": {
+   "max_rel_err": 0.04923732923312647,
+   "mean_rel_err": 0.03384509066101575
+  },
+  "rician_authors_sign": {
+   "max_rel_err": 0.05382960621688534,
+   "mean_rel_err": 0.02663729543320415
+  },
+  "rician_physical_sign": {
+   "max_rel_err": 0.05501353962889761,
+   "mean_rel_err": 0.029626249432227754
+  }
+ },
+ "extended_lp_max_err": 0.0
+}

@@ -1,0 +1,35 @@
+\documentclass[10pt,journal,compsoc]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage[ruled,linesnumbered]{algorithm2e}
+\usepackage[nocompress]{cite}
+\usepackage{xcolor}
+\usepackage{xr-hyper}
+\usepackage[hidelinks]{hyperref}
+\externaldocument[M-]{main}%
+\input{numbers}
+\input{numbers_extra}
+\newcommand{\Bp}{B2$'$}
+\renewcommand{\thesection}{S-\Roman{section}}
+\renewcommand{\thetable}{S-\Roman{table}}
+\renewcommand{\thealgocf}{S\arabic{algocf}}
+
+\begin{document}
+\title{Supplementary Material for ``Verification, Not Intelligence: Exact
+Queue-Aware Evaluation Drives LLM-Assisted Resource Allocation in
+Multi-UAV IoV''}
+\author{Alireza~Ghomi and Behnam~Barzegar}
+\maketitle
+
+\section{Algorithms}\label{app:algorithms}
+Algorithm~\ref{alg:eval} lists the exact queue-aware evaluator of
+Section~\ref{M-sec:method} of the main paper, Algorithm~\ref{alg:b2} the
+greedy scan \Bp, Algorithm~\ref{alg:m5o3} the time-limited joint search
+M5O3@$T$, and Algorithm~\ref{alg:roff} the random-move baselines R-off and
+SA of Section~\ref{M-sec:methods} of the main paper.
+
+\input{sections/supp_algorithms}
+
+\input{sections/appendix}
+
+\end{document}
