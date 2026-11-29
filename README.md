@@ -66,6 +66,14 @@ reference evaluation path with the stored fading realization ($E_\mathrm{auth}$)
 difference to O0, M5O3@1s − B2′ (0.2) and M5O3@1s − B2′ (0.1) on the published frames and the simulator, L1 − C1 per
 LLM run and pooled with 95% and 90% intervals, and L1 − M3 and C1 − M3.
 
+`analysis/step6b/review3_checks.py` (needs `paper_code/`, about 15 minutes) writes `analysis/step6b/review3_checks.json`:
+the LLM allocations of the reference work's saved outputs and of our re-run (L0, run 1) completed with the reference LP
+and with the O chain, L1 replayed from its stored responses with and without the final O chain, the contribution of the
+search phase (L1, C1 and M3 minus O3), the share of frames below, equal to and above O0, O0 under the three evaluators
+and when decided on the stored fading, B2′ under E_erg and K20000, and decisions taken with link rates perturbed by up
+to ±10% and ±20%. The raw LLM responses are stored in the `*_calls.jsonl` files of `analysis/step5b` and
+`analysis/step6c/rep2`, `rep3`.
+
 ## Reproducing the figures
 
 Run from the repository root after `mkdir figures`:
