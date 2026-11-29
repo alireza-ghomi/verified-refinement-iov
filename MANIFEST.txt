@@ -3,7 +3,7 @@
 504c8fbabafb1f65b199afd5338d8ac422224c22388df4f9ec16bd15f3d7e57f       21121  DEVIATIONS.md
 7be817d24981a369279a866623671c05372ac85e6df3f0135215126e7f723fde        1281  LICENSE
 abce53aa0c3824e7746b7f4b6977a8dc6aa0f783feabb8be2892195f92d20a9c        1502  PLANS.md
-f41f929c66d947855cf74cc4367747a764af1fda7b64585a3d36f6cc2f438cc8        5160  README.md
+f24aae5f918be8624ce1bd9f93e0e3fd552e4496e5acf21d9b28ca79823ecd10        5192  README.md
 2c07f57e1cd2aa53749c3f38971154cc0000067162c2015e5106def20a9fbfc3      224312  analysis/authors_manifest_before.json
 8ac86877e92f52e6b670a0d560bbe9bd77cd674f19d78074de93c450bbeb5fe5        1338  analysis/manifest_authors.py
 749af3bdc195415e366e3363423f2307cd497d844c2eea963a9fbc31c7ca6757         731  analysis/requirements_step1_freeze.txt
@@ -307,7 +307,7 @@ c1a3d6f55f4225692beeeb32011d122ab83f1d249deec4c76d4e34d3d727aa39      218477  au
 572eb3c0ef86350c22ee9e0ed275ec1ad9834f6d7ba15fd19e93b2b472d82e8d       24378  paper_inputs/numbers.tex
 451e8119eca194d2e4c5c105448b4a50314bc23849bd5045f9a8476b93e59c45        7245  paper_inputs/numbers_extra.tex
 bacd85c9f50197f26f9d3686fac7b55d01b759f27ab7ef84588b9008520d2c1f       14254  paper_inputs/refs.bib
-65fbabcba57b6a345ce67f5f6c09ec86c9690edb8c18281fc816bd9f59a83e44        1186  paper_inputs/supplement.tex
+463042355729271929b680c89d4a3a4a5fff89d5427c71db7ced322e19143f7f        1269  paper_inputs/supplement.tex
 6cc61c3fc96e212c4ca0201532071dadc947b6a9c4fa6074639380ba575b145f          77  requirements.txt
 1cbbb0a569b0a0a29f61b90653c2d46e46779fd75e1aa1f03dd122e9a23e8cc7        2546  scripts/gen_numbers.py
 10721d6398d1c37525601e66006d5833173b8853935c2beaa0d524b407db14b8        3122  scripts/make_figs.py

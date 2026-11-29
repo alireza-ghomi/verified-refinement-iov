@@ -1,4 +1,4 @@
-# Verification, Not Intelligence: Exact Queue-Aware Evaluation Drives LLM-Assisted Resource Allocation in Multi-UAV IoV
+# Verification, Not Intelligence: Exact Queue-Aware Evaluation Drives Large Language Model-Assisted Resource Allocation in Multi-UAV Vehicular Networks
 
 Code, analysis plans and stored results for the paper. The analysis re-examines the pipeline of
 Ji et al. (arXiv:2605.04436) in steps 1 to 7.
