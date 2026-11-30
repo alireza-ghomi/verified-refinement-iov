@@ -19,7 +19,7 @@
 Success is over loaded vehicles, in percent; differences in percentage points. Paired intervals: circular block
 bootstrap (blocks of 5 frames within each load, 10000 resamples, as step6b_stats.boot), seed given in each entry.
 Needs the reference code in paper_code/ (get_authors_code.md). Run from any folder; paths are relative to analysis/.
-Writes review3_checks.json next to this file. Run time about 15 minutes, most of it in part 6.
+Writes exploratory_checks_a.json next to this file. Run time about 15 minutes, most of it in part 6.
 """
 import copy
 import json
@@ -284,7 +284,7 @@ def main():
     out["frames_vs_O0"]["max_abs_diff_O0_step5b_vs_step6b"] = o0_same
     out["rate_errors"] = part_rate_errors()
     out["run_time_s"] = time.perf_counter() - t0
-    json.dump(out, open(HERE / "review3_checks.json", "w", encoding="utf-8"), indent=1)
+    json.dump(out, open(HERE / "exploratory_checks_a.json", "w", encoding="utf-8"), indent=1)
     print(json.dumps(out["llm_allocations_with_o_chain"]["rebuild_check_max_abs_diff"]))
     print("run time %.0f s" % out["run_time_s"])
 

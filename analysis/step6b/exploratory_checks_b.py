@@ -19,7 +19,7 @@
 Every rebuilt baseline is checked against its stored row. Paired intervals on the published frames: circular block
 bootstrap (blocks of 5 frames within each load, 10000 resamples), seed given in each entry; simulator and scalability:
 t interval over seeds. Needs paper_code/ and the simulator episodes in analysis/step4/uavmec/data (see README).
-Usage: review4_checks.py [--limit k]   (k frames per load, slots and one seed, for a timing run; writes *_probe.json)
+Usage: exploratory_checks_b.py [--limit k]   (k frames per load, slots and one seed, for a timing run; writes *_probe.json)
 """
 import json
 import sys
@@ -422,7 +422,7 @@ def main():
         timing[name] = time.perf_counter() - t0
         print(f"{name}: {timing[name]:.0f} s", flush=True)
     out["run_time_s"] = dict(timing, total=time.perf_counter() - t_all)
-    name = "review4_checks.json" if LIMIT is None else "review4_checks_probe.json"
+    name = "exploratory_checks_b.json" if LIMIT is None else "exploratory_checks_b_probe.json"
     json.dump(out, open(HERE / name, "w", encoding="utf-8"), indent=1)
     print("written", name)
 

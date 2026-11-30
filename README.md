@@ -60,32 +60,40 @@ into `gen_numbers.py` from `analysis/step6b/step6b_results.json`.
 Values in `numbers_extra.tex` that are not produced by `gen_numbers.py` come from the summary outputs of the analysis
 scripts in `analysis/`.
 
-`analysis/step6b/additional_checks.py` computes, from the stored rows only, the paired comparisons that the step
-scripts do not write and writes them to `analysis/step6b/additional_checks.json` with the run date: success under the
-reference evaluation path with the stored fading realization ($E_\mathrm{auth}$) for every step-6b method and its
-difference to O0, M5O3@1s − B2′ (0.2) and M5O3@1s − B2′ (0.1) on the published frames and the simulator, L1 − C1 per
-LLM run and pooled with 95% and 90% intervals, and L1 − M3 and C1 − M3.
+## Exploratory analyses added after the planned experiments
 
-`analysis/step6b/review3_checks.py` (needs `paper_code/`, about 15 minutes) writes `analysis/step6b/review3_checks.json`:
-the LLM allocations of the reference work's saved outputs and of our re-run (L0, run 1) completed with the reference LP
-and with the O chain, L1 replayed from its stored responses with and without the final O chain, the contribution of the
-search phase (L1, C1 and M3 minus O3), the share of frames below, equal to and above O0, O0 under the three evaluators
-and when decided on the stored fading, B2′ under E_erg and K20000, and decisions taken with link rates perturbed by up
-to ±10% and ±20%. The raw LLM responses are stored in the `*_calls.jsonl` files of `analysis/step5b` and
-`analysis/step6c/rep2`, `rep3`.
+The scripts below were written after the planned (registered) experiments of steps 1 to 7. They use the stored rows,
+the stored LLM responses and the same code paths; they run no new LLM call. Each writes its output next to itself with
+the run date. Those that rebuild decisions check them against the stored rows and record the check in the output.
 
-`analysis/step6b/review4_checks.py` (needs `paper_code/` and the simulator episodes, about 80 minutes) writes
-`analysis/step6b/review4_checks.json`: the number K of fading draws in the decision evaluator (50 to 1000) for O3,
-B2′ (0.2) and M5O3@1s, the evaluation budget of C1 and M3 (5 to 40), completion times and the margin to the deadline
-under K20000 for the methods of the main table, the E_auth table, B2′ under the energy cap ε = 0 on the published frames
-and the simulator, and t intervals over seeds for the scalability runs together with B2′ (0.2) for N = 30, 50 and 100.
-`--limit k` runs k frames per load for a timing estimate.
+- `analysis/step6b/additional_checks.py` → `additional_checks.json`, from the stored rows only: success under the
+  reference evaluation path with the stored fading realization ($E_\mathrm{auth}$) for every step-6b method and its
+  difference to O0, M5O3@1s − B2′ (0.2) and M5O3@1s − B2′ (0.1) on the published frames and the simulator, L1 − C1 per
+  LLM run and pooled with 95% and 90% intervals, and L1 − M3 and C1 − M3.
+- `analysis/step6b/exploratory_checks_a.py` → `exploratory_checks_a.json` (needs `paper_code/`, about 15 minutes): the
+  LLM allocations of the reference work's saved outputs and of our re-run (L0, run 1) completed with the reference LP
+  and with the O chain, L1 replayed from its stored responses with and without the final O chain, the contribution of
+  the search phase (L1, C1 and M3 minus O3), the share of frames below, equal to and above O0, O0 under the three
+  evaluators and when decided on the stored fading, B2′ under E_erg and K20000, and decisions taken with link rates
+  perturbed by up to ±10% and ±20%. The raw LLM responses are stored in the `*_calls.jsonl` files of `analysis/step5b`
+  and `analysis/step6c/rep2`, `rep3`.
+- `analysis/step6b/exploratory_checks_b.py` → `exploratory_checks_b.json` (needs `paper_code/` and the simulator
+  episodes, about 80 minutes): the number K of fading draws in the decision evaluator (50 to 1000) for O3, B2′ (0.2)
+  and M5O3@1s, the evaluation budget of C1 and M3 (5 to 40), completion times and the margin to the deadline under
+  K20000 for the methods of the main table, the E_auth table, B2′ under the energy cap ε = 0 on the published frames
+  and the simulator, and t intervals over seeds for the scalability runs together with B2′ (0.2) for N = 30, 50 and
+  100. The decision times of the K part include the held-out scoring; `exploratory_checks_c.py` measures them without it.
+- `analysis/step6b/exploratory_checks_c.py` → `exploratory_checks_c.json` (same requirements, about 70 minutes):
+  success when the decision time is taken from the deadline, C1 and M3 with every candidate scored by the full O3
+  chain (budget 30), results per load, frames below O0 under E_auth, the rate perturbation against O0 decided with
+  the same perturbed rates, decision times per K without the held-out scoring, and completion-time bands of O0 and B1′.
+- `analysis/step6b/mechanism_check.py` → `mechanism_check.json` (same requirements, about one hour): O3 and B2′ (0.2)
+  run unchanged except for the function that scores candidates during the search, which is either the completion-time
+  model of the reference LP with its fixed queue estimates, a model in which each server finishes all its work before
+  returning any result (no order), or the exact FIFO evaluator. The decisions are scored with K20000 (and E_auth on the
+  published frames) on the 100 published frames and the 10 simulator test seeds.
 
-`analysis/step6b/mechanism_check.py` (same requirements, about one hour) writes `analysis/step6b/mechanism_check.json`:
-O3 and B2′ (0.2) run unchanged except for the function that scores candidates during the search, which is either the
-completion-time model of the reference LP with its fixed queue estimates, a model in which each server finishes all its
-work before returning any result (no order), or the exact FIFO evaluator. The decisions are scored with K20000 (and
-E_auth on the published frames) on the 100 published frames and the 10 simulator test seeds.
+`--limit k` runs k frames per load (and k slots of one seed on the simulator) for a timing estimate.
 
 ## Reproducing the figures
 

@@ -49,7 +49,7 @@ S={"O1":(90.89,81.38),"B1$'$":(90.65,80.27),"O2":(92.26,83.74),"O3":(94.52,89.30
 S0=(90.65,80.24)
 names=list(S); y=np.arange(len(names)); bh=0.36
 fig,ax=plt.subplots(figsize=(W,2.0)); ax.grid(True,axis="x")
-for k,(lab,c,off) in enumerate([("Published frames",BLUE,-bh/2-0.02),("Independent simulator",ORANGE,bh/2+0.02)]):
+for k,(lab,c,off) in enumerate([("Published frames",BLUE,-bh/2-0.02),("Re-implemented simulator",ORANGE,bh/2+0.02)]):
     v=[100*(1-(100-S[n][k])/(100-S0[k])) for n in names]
     ax.barh(y+off,v,height=bh,color=c,label=lab,edgecolor="white",linewidth=0.6)
     for yy,vv in zip(y+off,v):
