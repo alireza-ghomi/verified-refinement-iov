@@ -81,6 +81,12 @@ under K20000 for the methods of the main table, the E_auth table, B2′ under th
 and the simulator, and t intervals over seeds for the scalability runs together with B2′ (0.2) for N = 30, 50 and 100.
 `--limit k` runs k frames per load for a timing estimate.
 
+`analysis/step6b/mechanism_check.py` (same requirements, about one hour) writes `analysis/step6b/mechanism_check.json`:
+O3 and B2′ (0.2) run unchanged except for the function that scores candidates during the search, which is either the
+completion-time model of the reference LP with its fixed queue estimates, a model in which each server finishes all its
+work before returning any result (no order), or the exact FIFO evaluator. The decisions are scored with K20000 (and
+E_auth on the published frames) on the 100 published frames and the 10 simulator test seeds.
+
 ## Reproducing the figures
 
 Run from the repository root after `mkdir figures`:
