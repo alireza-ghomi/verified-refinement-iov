@@ -74,6 +74,13 @@ and when decided on the stored fading, B2′ under E_erg and K20000, and decisio
 to ±10% and ±20%. The raw LLM responses are stored in the `*_calls.jsonl` files of `analysis/step5b` and
 `analysis/step6c/rep2`, `rep3`.
 
+`analysis/step6b/review4_checks.py` (needs `paper_code/` and the simulator episodes, about 80 minutes) writes
+`analysis/step6b/review4_checks.json`: the number K of fading draws in the decision evaluator (50 to 1000) for O3,
+B2′ (0.2) and M5O3@1s, the evaluation budget of C1 and M3 (5 to 40), completion times and the margin to the deadline
+under K20000 for the methods of the main table, the E_auth table, B2′ under the energy cap ε = 0 on the published frames
+and the simulator, and t intervals over seeds for the scalability runs together with B2′ (0.2) for N = 30, 50 and 100.
+`--limit k` runs k frames per load for a timing estimate.
+
 ## Reproducing the figures
 
 Run from the repository root after `mkdir figures`:
