@@ -221,8 +221,8 @@ c651923ecbe10168535ad2f58532d7e2eb9582749ec237905538c145ad569131       18336  an
 40b8298058716235b677a9fa9dca0bb99c5ee7f77da7d716c54b04ebd80c6f9a       16063  analysis/step6b/exploratory_checks_c.py
 47fa41a6016a0cad287d421a14a7c56182f491080072ba42931ee31734b721dd       13831  analysis/step6b/exploratory_checks_d.json
 96b53174ba822ec8fef55df943955b06232799110957bd8aec46c4827451ec51       16071  analysis/step6b/exploratory_checks_d.py
-c16d35474349bb56728e3b42c36fc9c02dea6905ee7f22073998bb10cfc19737       12420  analysis/step6b/exploratory_checks_e.json
-a6db52a396b5a6a866ce30c3b15e48ab6a52d68df4cc22982854e7944fbb567e       16254  analysis/step6b/exploratory_checks_e.py
+cb65914e55c5df42dd2d93cca9c3501aa17465c68c1a1761690680f08fcf4ea9       12760  analysis/step6b/exploratory_checks_e.json
+f8e356111c8a65956152fe969d7aa32c19981209b92b260562b57daa5b720080       17664  analysis/step6b/exploratory_checks_e.py
 0f5fd5659f3e430169906970a960480caa4b2be1b3ce00a1384bdab1d7e81ce6       15873  analysis/step6b/figures/fig_baselines.pdf
 84208461840fac3294953ec556ab39dc3852529b2a1e3ef4b68f5ba256d18843       33957  analysis/step6b/figures/fig_baselines.png
 609cf1bfb6d202093291b4a91de5dcb88f51c2dd91b1a24eacdae7bb63a5567c       13339  analysis/step6b/figures/fig_gap_exact_hard.pdf

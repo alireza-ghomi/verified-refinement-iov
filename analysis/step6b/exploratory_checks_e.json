@@ -506,5 +506,25 @@
   ],
   "note": "one-sided; block sign-flip: 100000 random sign patterns over blocks of 5 consecutive frames within each load; bootstrap: share of block-bootstrap means of the centred differences at or above the observed mean"
  },
- "run_time_s": 1006.8914732999983
+ "run_time_s": 1006.8914732999983,
+ "proposer_intervals_published": {
+  "C1 - O0": {
+   "n": 100,
+   "mean": 4.13866263106406,
+   "ci95": [
+    3.7374225369714327,
+    4.54866912362343
+   ],
+   "seed": 41
+  },
+  "M3 - O0": {
+   "n": 100,
+   "mean": 4.266548910245486,
+   "ci95": [
+    3.8864735446248377,
+    4.645349664055657
+   ],
+   "seed": 42
+  }
+ }
 }

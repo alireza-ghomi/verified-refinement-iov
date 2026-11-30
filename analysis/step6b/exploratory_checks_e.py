@@ -13,6 +13,8 @@
   5. Planned hypotheses (families 6b, 5b and 7) with p-values from a block sign-flip permutation test and from the
      block bootstrap (blocks of 5 consecutive frames within each load; seed sign flips on the simulator), with Holm's
      correction within each family.
+  6. (--proposers) C1 - O0 and M3 - O0 on the published frames with block-bootstrap intervals (seeds 41 and 42),
+     added to the existing output.
 Run from any folder; needs paper_code/ and analysis/step4/uavmec/data. Writes exploratory_checks_e.json next to this file.
 Usage: exploratory_checks_e.py [--limit k]
 """
@@ -318,7 +320,37 @@ def part_pvalues():
     return out
 
 
+def part_proposer_intervals():
+    """C1 - O0 and M3 - O0 on the published frames (step5b rows, K20000; C1 averaged over its five seeds per frame),
+    block bootstrap with fixed seeds 41 (C1) and 42 (M3)."""
+    rows = jl(A / "step5b" / "step5b_rows.jsonl")
+
+    def per_frame(m):
+        out = {}
+        for r in rows:
+            if r["method"] == m:
+                out.setdefault((r["load"], r["frame"]), []).append(r["K20000"]["success_loaded"])
+        return {k: float(np.mean(v)) for k, v in out.items()}
+
+    o0 = per_frame("O0")
+    out = {}
+    for m, seed in (("C1", 41), ("M3", 42)):
+        a = per_frame(m)
+        keys = sorted(set(a) & set(o0))
+        d = np.array([a[k] - o0[k] for k in keys]) * 100
+        bm = boot(keys, d, seed)
+        out[f"{m} - O0"] = dict(n=len(keys), mean=float(d.mean()), ci95=[float(x) for x in np.percentile(bm, [2.5, 97.5])], seed=seed)
+    return out
+
+
 def main():
+    if "--proposers" in sys.argv:
+        path = HERE / "exploratory_checks_e.json"
+        out = json.load(open(path, encoding="utf-8"))
+        out["proposer_intervals_published"] = part_proposer_intervals()
+        json.dump(out, open(path, "w", encoding="utf-8"), indent=1)
+        print(json.dumps(out["proposer_intervals_published"]))
+        return
     s2._block_network()
     t0 = time.perf_counter()
     out = dict(run=time.strftime("%Y-%m-%d %H:%M"), limit=LIMIT, unit="success over loaded vehicles in percent, differences in pp")
