@@ -87,6 +87,9 @@ the run date. Those that rebuild decisions check them against the stored rows an
   success when the decision time is taken from the deadline, C1 and M3 with every candidate scored by the full O3
   chain (budget 30), results per load, frames below O0 under E_auth, the rate perturbation against O0 decided with
   the same perturbed rates, decision times per K without the held-out scoring, and completion-time bands of O0 and B1′.
+- `analysis/step6b/exploratory_checks_d.py` → `exploratory_checks_d.json` (same requirements, about 70 minutes; the
+  time-capped part runs with `--tcap`): Decision computed within the slot: deadline-aware decisions with a shortened
+  deadline, including O3 with a time cap.
 - `analysis/step6b/mechanism_check.py` → `mechanism_check.json` (same requirements, about one hour): O3 and B2′ (0.2)
   run unchanged except for the function that scores candidates during the search, which is either the completion-time
   model of the reference LP with its fixed queue estimates, a model in which each server finishes all its work before
