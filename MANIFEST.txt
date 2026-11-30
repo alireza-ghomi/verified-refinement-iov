@@ -3,7 +3,7 @@
 d44238075719b301699a12d8b0a1984d0f26aa035b9871d926803bc94af7bfae       18980  DEVIATIONS.md
 392ff15ace5419796ed055c689528be38ebfbed5ff6cb4c5d312dc762130689c        1332  LICENSE
 06e148232a1e6a43cf0b3ddbeda1b8359b6af69b913701d3e358a9bb7c44b4d5        2683  PLANS.md
-5b85f173d5ccded8c128321d4e8e5018b88879715ac25eab38a21ffc3b410540        9021  README.md
+c38027535a3168428ad79aff7cc4532e1c4f0b6ce6b547921f12fd1481202318        9346  README.md
 2c07f57e1cd2aa53749c3f38971154cc0000067162c2015e5106def20a9fbfc3      224312  analysis/authors_manifest_before.json
 8ac86877e92f52e6b670a0d560bbe9bd77cd674f19d78074de93c450bbeb5fe5        1338  analysis/manifest_authors.py
 749af3bdc195415e366e3363423f2307cd497d844c2eea963a9fbc31c7ca6757         731  analysis/requirements_step1_freeze.txt
@@ -221,6 +221,8 @@ c651923ecbe10168535ad2f58532d7e2eb9582749ec237905538c145ad569131       18336  an
 40b8298058716235b677a9fa9dca0bb99c5ee7f77da7d716c54b04ebd80c6f9a       16063  analysis/step6b/exploratory_checks_c.py
 47fa41a6016a0cad287d421a14a7c56182f491080072ba42931ee31734b721dd       13831  analysis/step6b/exploratory_checks_d.json
 96b53174ba822ec8fef55df943955b06232799110957bd8aec46c4827451ec51       16071  analysis/step6b/exploratory_checks_d.py
+c16d35474349bb56728e3b42c36fc9c02dea6905ee7f22073998bb10cfc19737       12420  analysis/step6b/exploratory_checks_e.json
+a6db52a396b5a6a866ce30c3b15e48ab6a52d68df4cc22982854e7944fbb567e       16254  analysis/step6b/exploratory_checks_e.py
 0f5fd5659f3e430169906970a960480caa4b2be1b3ce00a1384bdab1d7e81ce6       15873  analysis/step6b/figures/fig_baselines.pdf
 84208461840fac3294953ec556ab39dc3852529b2a1e3ef4b68f5ba256d18843       33957  analysis/step6b/figures/fig_baselines.png
 609cf1bfb6d202093291b4a91de5dcb88f51c2dd91b1a24eacdae7bb63a5567c       13339  analysis/step6b/figures/fig_gap_exact_hard.pdf

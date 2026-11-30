@@ -90,6 +90,9 @@ the run date. Those that rebuild decisions check them against the stored rows an
 - `analysis/step6b/exploratory_checks_d.py` → `exploratory_checks_d.json` (same requirements, about 70 minutes; the
   time-capped part runs with `--tcap`): Decision computed within the slot: deadline-aware decisions with a shortened
   deadline, including O3 with a time cap.
+- `analysis/step6b/exploratory_checks_e.py` → `exploratory_checks_e.json` (same requirements, about 20 minutes):
+  Boundary check of the within-slot comparison, LP with a 1.0-s delay bound, confidence intervals for the robustness
+  checks, block-bootstrap p-values and vehicle-level comparison of the two evaluation paths.
 - `analysis/step6b/mechanism_check.py` → `mechanism_check.json` (same requirements, about one hour): O3 and B2′ (0.2)
   run unchanged except for the function that scores candidates during the search, which is either the completion-time
   model of the reference LP with its fixed queue estimates, a model in which each server finishes all its work before
