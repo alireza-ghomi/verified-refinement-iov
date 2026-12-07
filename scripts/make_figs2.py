@@ -75,7 +75,7 @@ for n,e,s,g,(dx,dy) in E:
     ax.annotate(n,(e,s),xytext=(dx,dy),textcoords="offset points",fontsize=7.2,
                 ha="right" if dx<0 else "left",color=INK)
 ax.set_xlim(1125,1275); ax.set_ylim(90,96.7)
-ax.set_xlabel("Energy per slot (units of the reference model)"); ax.set_ylabel("Success rate (%)")
+ax.set_xlabel("Energy per slot (J)"); ax.set_ylabel("Success rate (%)")
 hh=[plt.Line2D([],[],ls="none",marker=m,color=c,mec="white",ms=5,label=l) for m,c,l in
    [("^",GRAY,"LP queue model"),("o",BLUE,"Verified, uncapped"),("D",AQUA,"Verified, energy cap")]]
 ax.legend(handles=hh,loc="lower right",frameon=False)
