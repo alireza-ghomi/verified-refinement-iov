@@ -1,0 +1,12 @@
+{
+ "failed_authors": 76,
+ "failed_ext": 76,
+ "failed_fast": 76,
+ "frames_failed_differ_ext": 0,
+ "frames_failed_differ_fast": 0,
+ "meanJ": [
+  32.34552441523676,
+  32.34552441523676,
+  32.330501999506694
+ ]
+}

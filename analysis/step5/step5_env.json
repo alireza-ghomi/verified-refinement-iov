@@ -1,0 +1,8 @@
+{
+ "cpu": "Intel64 Family 6 Model 60 Stepping 3, GenuineIntel",
+ "python": "3.11.9",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "highs": "1.15.1",
+ "lp_fallbacks": 0
+}

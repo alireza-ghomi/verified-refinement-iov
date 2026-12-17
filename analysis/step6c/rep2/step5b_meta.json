@@ -1,0 +1,14 @@
+{
+ "calls": 200,
+ "failed_calls": 0,
+ "cost_usd": 0.059676190000000004,
+ "models_returned": [
+  "qwen/qwen3-235b-a22b-2507"
+ ],
+ "providers_returned": [
+  "DeepInfra"
+ ],
+ "requested_provider_pinned": true,
+ "no_thinking_flag_used": false,
+ "aborted": null
+}

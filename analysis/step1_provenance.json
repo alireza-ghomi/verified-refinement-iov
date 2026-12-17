@@ -1,0 +1,1097 @@
+{
+ "pairs": {
+  "30": {
+   "counts": {
+    "frames": 20,
+    "eligible": 18,
+    "acted": 18,
+    "acted_not_eligible": 0,
+    "eligible_not_acted": 0,
+    "receivers_total": 20,
+    "receivers_in_failed": 20,
+    "donors_total": 33,
+    "donors_in_rich": 33,
+    "power_changed_veh": 25,
+    "power_changed_in_failed": 22,
+    "power_up": 30,
+    "power_down": 2,
+    "acted_and_fallback_like": 2,
+    "donor_left_empty": 0
+   },
+   "top_new_power": [
+    [
+     18.0,
+     10
+    ],
+    [
+     15.0,
+     8
+    ],
+    [
+     20.0,
+     8
+    ],
+    [
+     12.0,
+     2
+    ],
+    [
+     23.0,
+     2
+    ]
+   ],
+   "per_frame": [
+    {
+     "frame": 0,
+     "failed": 1,
+     "rich": 9,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 1,
+     "failed": 2,
+     "rich": 12,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 2,
+     "failed": 1,
+     "rich": 11,
+     "rb_moved": 1,
+     "power_changed": 2
+    },
+    {
+     "frame": 3,
+     "failed": 3,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 3
+    },
+    {
+     "frame": 4,
+     "failed": 1,
+     "rich": 9,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 5,
+     "failed": 1,
+     "rich": 11,
+     "rb_moved": 1,
+     "power_changed": 1
+    },
+    {
+     "frame": 6,
+     "failed": 0,
+     "rich": 11,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 7,
+     "failed": 0,
+     "rich": 8,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 8,
+     "failed": 1,
+     "rich": 10,
+     "rb_moved": 1,
+     "power_changed": 1
+    },
+    {
+     "frame": 9,
+     "failed": 1,
+     "rich": 9,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 10,
+     "failed": 1,
+     "rich": 12,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 11,
+     "failed": 1,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 12,
+     "failed": 1,
+     "rich": 10,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 13,
+     "failed": 2,
+     "rich": 8,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 14,
+     "failed": 1,
+     "rich": 12,
+     "rb_moved": 4,
+     "power_changed": 1
+    },
+    {
+     "frame": 15,
+     "failed": 1,
+     "rich": 13,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 16,
+     "failed": 1,
+     "rich": 10,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 17,
+     "failed": 1,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 18,
+     "failed": 1,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 19,
+     "failed": 1,
+     "rich": 6,
+     "rb_moved": 3,
+     "power_changed": 2
+    }
+   ]
+  },
+  "35": {
+   "counts": {
+    "frames": 20,
+    "eligible": 20,
+    "acted": 19,
+    "acted_not_eligible": 0,
+    "eligible_not_acted": 1,
+    "receivers_total": 39,
+    "receivers_in_failed": 39,
+    "donors_total": 44,
+    "donors_in_rich": 44,
+    "power_changed_veh": 36,
+    "power_changed_in_failed": 36,
+    "power_up": 42,
+    "power_down": 2,
+    "acted_and_fallback_like": 3,
+    "donor_left_empty": 0
+   },
+   "top_new_power": [
+    [
+     18.0,
+     18
+    ],
+    [
+     20.0,
+     10
+    ],
+    [
+     15.0,
+     9
+    ],
+    [
+     21.0,
+     3
+    ],
+    [
+     23.0,
+     2
+    ]
+   ],
+   "per_frame": [
+    {
+     "frame": 0,
+     "failed": 2,
+     "rich": 8,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 1,
+     "failed": 2,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 2,
+     "failed": 3,
+     "rich": 7,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 3,
+     "failed": 2,
+     "rich": 8,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 4,
+     "failed": 1,
+     "rich": 7,
+     "rb_moved": 1,
+     "power_changed": 1
+    },
+    {
+     "frame": 5,
+     "failed": 3,
+     "rich": 9,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 6,
+     "failed": 3,
+     "rich": 7,
+     "rb_moved": 5,
+     "power_changed": 3
+    },
+    {
+     "frame": 7,
+     "failed": 3,
+     "rich": 11,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 8,
+     "failed": 3,
+     "rich": 11,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 9,
+     "failed": 2,
+     "rich": 7,
+     "rb_moved": 3,
+     "power_changed": 0
+    },
+    {
+     "frame": 10,
+     "failed": 1,
+     "rich": 9,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 11,
+     "failed": 2,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 12,
+     "failed": 1,
+     "rich": 7,
+     "rb_moved": 1,
+     "power_changed": 1
+    },
+    {
+     "frame": 13,
+     "failed": 2,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 14,
+     "failed": 2,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 15,
+     "failed": 4,
+     "rich": 7,
+     "rb_moved": 5,
+     "power_changed": 4
+    },
+    {
+     "frame": 16,
+     "failed": 2,
+     "rich": 9,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 17,
+     "failed": 1,
+     "rich": 12,
+     "rb_moved": 0,
+     "power_changed": 1
+    },
+    {
+     "frame": 18,
+     "failed": 2,
+     "rich": 11,
+     "rb_moved": 2,
+     "power_changed": 2
+    },
+    {
+     "frame": 19,
+     "failed": 2,
+     "rich": 9,
+     "rb_moved": 3,
+     "power_changed": 2
+    }
+   ]
+  },
+  "40": {
+   "counts": {
+    "frames": 20,
+    "eligible": 20,
+    "acted": 19,
+    "acted_not_eligible": 0,
+    "eligible_not_acted": 1,
+    "receivers_total": 58,
+    "receivers_in_failed": 58,
+    "donors_total": 58,
+    "donors_in_rich": 58,
+    "power_changed_veh": 51,
+    "power_changed_in_failed": 51,
+    "power_up": 53,
+    "power_down": 2,
+    "acted_and_fallback_like": 0,
+    "donor_left_empty": 0
+   },
+   "top_new_power": [
+    [
+     18.0,
+     26
+    ],
+    [
+     20.0,
+     16
+    ],
+    [
+     15.0,
+     7
+    ],
+    [
+     21.0,
+     3
+    ],
+    [
+     23.0,
+     2
+    ]
+   ],
+   "per_frame": [
+    {
+     "frame": 0,
+     "failed": 1,
+     "rich": 8,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 1,
+     "failed": 3,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 2,
+     "failed": 3,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 3,
+     "failed": 3,
+     "rich": 9,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 4,
+     "failed": 3,
+     "rich": 7,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 5,
+     "failed": 3,
+     "rich": 6,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 6,
+     "failed": 3,
+     "rich": 10,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 7,
+     "failed": 4,
+     "rich": 7,
+     "rb_moved": 5,
+     "power_changed": 3
+    },
+    {
+     "frame": 8,
+     "failed": 5,
+     "rich": 9,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 9,
+     "failed": 3,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 10,
+     "failed": 3,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 11,
+     "failed": 3,
+     "rich": 7,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 12,
+     "failed": 3,
+     "rich": 8,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 13,
+     "failed": 4,
+     "rich": 8,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 14,
+     "failed": 5,
+     "rich": 8,
+     "rb_moved": 4,
+     "power_changed": 3
+    },
+    {
+     "frame": 15,
+     "failed": 4,
+     "rich": 6,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 16,
+     "failed": 4,
+     "rich": 9,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 17,
+     "failed": 1,
+     "rich": 7,
+     "rb_moved": 2,
+     "power_changed": 1
+    },
+    {
+     "frame": 18,
+     "failed": 3,
+     "rich": 2,
+     "rb_moved": 3,
+     "power_changed": 2
+    },
+    {
+     "frame": 19,
+     "failed": 3,
+     "rich": 6,
+     "rb_moved": 0,
+     "power_changed": 0
+    }
+   ]
+  },
+  "45": {
+   "counts": {
+    "frames": 20,
+    "eligible": 20,
+    "acted": 19,
+    "acted_not_eligible": 0,
+    "eligible_not_acted": 1,
+    "receivers_total": 71,
+    "receivers_in_failed": 71,
+    "donors_total": 68,
+    "donors_in_rich": 68,
+    "power_changed_veh": 72,
+    "power_changed_in_failed": 72,
+    "power_up": 69,
+    "power_down": 3,
+    "acted_and_fallback_like": 0,
+    "donor_left_empty": 0
+   },
+   "top_new_power": [
+    [
+     18.0,
+     35
+    ],
+    [
+     20.0,
+     14
+    ],
+    [
+     15.0,
+     9
+    ],
+    [
+     21.0,
+     5
+    ],
+    [
+     16.0,
+     5
+    ]
+   ],
+   "per_frame": [
+    {
+     "frame": 0,
+     "failed": 5,
+     "rich": 7,
+     "rb_moved": 4,
+     "power_changed": 5
+    },
+    {
+     "frame": 1,
+     "failed": 6,
+     "rich": 6,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 2,
+     "failed": 5,
+     "rich": 7,
+     "rb_moved": 3,
+     "power_changed": 4
+    },
+    {
+     "frame": 3,
+     "failed": 5,
+     "rich": 9,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 4,
+     "failed": 6,
+     "rich": 4,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 5,
+     "failed": 4,
+     "rich": 4,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 6,
+     "failed": 7,
+     "rich": 8,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 7,
+     "failed": 4,
+     "rich": 8,
+     "rb_moved": 4,
+     "power_changed": 3
+    },
+    {
+     "frame": 8,
+     "failed": 7,
+     "rich": 7,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 9,
+     "failed": 6,
+     "rich": 7,
+     "rb_moved": 4,
+     "power_changed": 3
+    },
+    {
+     "frame": 10,
+     "failed": 5,
+     "rich": 6,
+     "rb_moved": 5,
+     "power_changed": 5
+    },
+    {
+     "frame": 11,
+     "failed": 5,
+     "rich": 5,
+     "rb_moved": 4,
+     "power_changed": 3
+    },
+    {
+     "frame": 12,
+     "failed": 5,
+     "rich": 4,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 13,
+     "failed": 6,
+     "rich": 4,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 14,
+     "failed": 5,
+     "rich": 2,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 15,
+     "failed": 4,
+     "rich": 7,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 16,
+     "failed": 4,
+     "rich": 6,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 17,
+     "failed": 10,
+     "rich": 2,
+     "rb_moved": 3,
+     "power_changed": 4
+    },
+    {
+     "frame": 18,
+     "failed": 8,
+     "rich": 3,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 19,
+     "failed": 6,
+     "rich": 4,
+     "rb_moved": 0,
+     "power_changed": 0
+    }
+   ]
+  },
+  "50": {
+   "counts": {
+    "frames": 20,
+    "eligible": 18,
+    "acted": 14,
+    "acted_not_eligible": 0,
+    "eligible_not_acted": 4,
+    "receivers_total": 53,
+    "receivers_in_failed": 53,
+    "donors_total": 40,
+    "donors_in_rich": 40,
+    "power_changed_veh": 52,
+    "power_changed_in_failed": 52,
+    "power_up": 49,
+    "power_down": 4,
+    "acted_and_fallback_like": 0,
+    "donor_left_empty": 0
+   },
+   "top_new_power": [
+    [
+     18.0,
+     24
+    ],
+    [
+     20.0,
+     11
+    ],
+    [
+     21.0,
+     4
+    ],
+    [
+     16.0,
+     4
+    ],
+    [
+     23.0,
+     4
+    ]
+   ],
+   "per_frame": [
+    {
+     "frame": 0,
+     "failed": 6,
+     "rich": 5,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 1,
+     "failed": 8,
+     "rich": 6,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 2,
+     "failed": 7,
+     "rich": 4,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 3,
+     "failed": 8,
+     "rich": 5,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 4,
+     "failed": 8,
+     "rich": 5,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 5,
+     "failed": 7,
+     "rich": 8,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 6,
+     "failed": 8,
+     "rich": 5,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 7,
+     "failed": 8,
+     "rich": 6,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 8,
+     "failed": 7,
+     "rich": 5,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 9,
+     "failed": 7,
+     "rich": 6,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 10,
+     "failed": 10,
+     "rich": 3,
+     "rb_moved": 5,
+     "power_changed": 4
+    },
+    {
+     "frame": 11,
+     "failed": 8,
+     "rich": 3,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 12,
+     "failed": 8,
+     "rich": 2,
+     "rb_moved": 4,
+     "power_changed": 3
+    },
+    {
+     "frame": 13,
+     "failed": 10,
+     "rich": 1,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 14,
+     "failed": 10,
+     "rich": 2,
+     "rb_moved": 4,
+     "power_changed": 4
+    },
+    {
+     "frame": 15,
+     "failed": 8,
+     "rich": 3,
+     "rb_moved": 3,
+     "power_changed": 3
+    },
+    {
+     "frame": 16,
+     "failed": 14,
+     "rich": 3,
+     "rb_moved": 5,
+     "power_changed": 5
+    },
+    {
+     "frame": 17,
+     "failed": 10,
+     "rich": 0,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 18,
+     "failed": 6,
+     "rich": 0,
+     "rb_moved": 0,
+     "power_changed": 0
+    },
+    {
+     "frame": 19,
+     "failed": 11,
+     "rich": 1,
+     "rb_moved": 3,
+     "power_changed": 3
+    }
+   ]
+  }
+ },
+ "prompts": [
+  {
+   "file": "prompt_load30_frame0.txt",
+   "failed_prompt": 1,
+   "failed_baseline": 1,
+   "rich_prompt": 9,
+   "rich_baseline": 9,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load30_frame1.txt",
+   "failed_prompt": 2,
+   "failed_baseline": 2,
+   "rich_prompt": 12,
+   "rich_baseline": 12,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load30_frame2.txt",
+   "failed_prompt": 1,
+   "failed_baseline": 1,
+   "rich_prompt": 11,
+   "rich_baseline": 11,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load35_frame0.txt",
+   "failed_prompt": 2,
+   "failed_baseline": 2,
+   "rich_prompt": 8,
+   "rich_baseline": 8,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load35_frame1.txt",
+   "failed_prompt": 2,
+   "failed_baseline": 2,
+   "rich_prompt": 11,
+   "rich_baseline": 11,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load35_frame2.txt",
+   "failed_prompt": 3,
+   "failed_baseline": 3,
+   "rich_prompt": 7,
+   "rich_baseline": 7,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load40_frame0.txt",
+   "failed_prompt": 1,
+   "failed_baseline": 1,
+   "rich_prompt": 8,
+   "rich_baseline": 8,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load40_frame1.txt",
+   "failed_prompt": 3,
+   "failed_baseline": 3,
+   "rich_prompt": 8,
+   "rich_baseline": 8,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load40_frame2.txt",
+   "failed_prompt": 3,
+   "failed_baseline": 3,
+   "rich_prompt": 8,
+   "rich_baseline": 8,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load45_frame0.txt",
+   "failed_prompt": 5,
+   "failed_baseline": 5,
+   "rich_prompt": 7,
+   "rich_baseline": 7,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load45_frame1.txt",
+   "failed_prompt": 6,
+   "failed_baseline": 6,
+   "rich_prompt": 6,
+   "rich_baseline": 6,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load45_frame2.txt",
+   "failed_prompt": 5,
+   "failed_baseline": 5,
+   "rich_prompt": 7,
+   "rich_baseline": 7,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load50_frame0.txt",
+   "failed_prompt": 6,
+   "failed_baseline": 6,
+   "rich_prompt": 5,
+   "rich_baseline": 5,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load50_frame1.txt",
+   "failed_prompt": 8,
+   "failed_baseline": 8,
+   "rich_prompt": 6,
+   "rich_baseline": 6,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  },
+  {
+   "file": "prompt_load50_frame2.txt",
+   "failed_prompt": 7,
+   "failed_baseline": 7,
+   "rich_prompt": 4,
+   "rich_baseline": 4,
+   "failed_same": true,
+   "rich_same": true,
+   "delays_match": true
+  }
+ ],
+ "unsuffixed_optimized": {
+  "same_tl_as_cvx50": 0,
+  "same_tl_as_opt50": 0,
+  "keys": [
+   "frame",
+   "veh_positions",
+   "uav_positions",
+   "task_loads",
+   "v2u_connection_matrix",
+   "V2I_rates",
+   "V2U_rates",
+   "power_matrix",
+   "per_vehicle_delay",
+   "per_vehicle_energy",
+   "per_vehicle_comp_energy",
+   "per_vehicle_trans_energy",
+   "total_delay",
+   "total_energy",
+   "uav_radii",
+   "v2i_abs",
+   "v2i_fast_fading",
+   "v2u_pathloss",
+   "v2u_fast_fading",
+   "detailed_allocation"
+  ]
+ }
+}

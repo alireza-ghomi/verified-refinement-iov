@@ -1,0 +1,10 @@
+{
+ "calls": 20,
+ "failed_calls": 10,
+ "cost_usd": 0.0,
+ "models_returned": [],
+ "providers_returned": [],
+ "requested_provider_pinned": true,
+ "no_thinking_flag_used": false,
+ "aborted": "more than 5% of calls failed"
+}

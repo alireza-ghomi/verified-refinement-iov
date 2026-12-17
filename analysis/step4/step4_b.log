@@ -1,0 +1,46 @@
+[1/50] s0 L50 1157s elapsed=1162s
+[2/50] s0 L45 1267s elapsed=1271s
+[3/50] s0 L30 1293s elapsed=1297s
+[4/50] s0 L40 1310s elapsed=1315s
+[5/50] s1 L30 1332s elapsed=1336s
+[6/50] s0 L35 1344s elapsed=1348s
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\process.py", line 261, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step4\step4_b.py", line 163, in work
+    rows += process(seed, load, slot, raw, st, best)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step4\step4_b.py", line 109, in process
+    ld, _ = r3.least_damage(f, ctx, dec, s0, 2)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step3\step3_run.py", line 76, in least_damage
+    res = c.evaluate_v2v(f, c.remove_rbs(start, chosen + [r]), dec, ctx, [], [], "lp")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step3\step3_common.py", line 258, in evaluate_v2v
+    res = measure_v2v(f, st, ri, ru, rs, *solve_ext(f, st, ri, ru, rs, f.qi, f.qu))
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step4\step4_b.py", line 34, in _fast_lp
+    return f.fast_lp.solve(st, ri, ru, rs, qi, qu)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\Desktop\uav-project\analysis\step3\step3_fast.py", line 180, in solve
+    raise ValueError("fast LP not optimal: " + h.modelStatusToString(h.getModelStatus()))
+ValueError: fast LP not optimal: Unknown
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<home>\Desktop\uav-project\analysis\step4\step4_b.py", line 187, in <module>
+    main()
+  File "<home>\Desktop\uav-project\analysis\step4\step4_b.py", line 179, in main
+    seed, load, rows, dt = fut.result()
+                           ^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "<home>\AppData\Local\Programs\Python\Python311\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+ValueError: fast LP not optimal: Unknown

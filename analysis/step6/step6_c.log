@@ -1,0 +1,14 @@
+30 3 heuristic 203s
+30 5 heuristic 141s
+30 8 heuristic 134s
+50 3 heuristic 296s
+50 5 heuristic 314s
+50 5 ddpg 314s
+50 8 heuristic 308s
+75 3 heuristic 313s
+75 5 heuristic 275s
+75 8 heuristic 226s
+100 3 heuristic 186s
+100 5 heuristic 208s
+100 8 heuristic 239s
+c=0 secs=3160

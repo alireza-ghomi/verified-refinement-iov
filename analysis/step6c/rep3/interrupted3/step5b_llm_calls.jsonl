@@ -1,0 +1,20 @@
+{"tag": "L30f0r0", "attempt": 1, "ok": false, "latency_s": 1.4331476999795996, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f0r0", "attempt": 2, "ok": false, "latency_s": 1.4026303999708034, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f1r0", "attempt": 1, "ok": false, "latency_s": 1.3311088999616913, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f1r0", "attempt": 2, "ok": false, "latency_s": 1.2085842000087723, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f2r0", "attempt": 1, "ok": false, "latency_s": 1.3267712999950163, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f2r0", "attempt": 2, "ok": false, "latency_s": 1.359227999986615, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f3r0", "attempt": 1, "ok": false, "latency_s": 1.3064228000002913, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f3r0", "attempt": 2, "ok": false, "latency_s": 1.4266885000397451, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f4r0", "attempt": 1, "ok": false, "latency_s": 1.2629488999955356, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f4r0", "attempt": 2, "ok": false, "latency_s": 1.3009893000125885, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f5r0", "attempt": 1, "ok": false, "latency_s": 1.3708093999885023, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f5r0", "attempt": 2, "ok": false, "latency_s": 1.4202115000225604, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f6r0", "attempt": 1, "ok": false, "latency_s": 1.340867499995511, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f6r0", "attempt": 2, "ok": false, "latency_s": 1.3516993999946862, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f7r0", "attempt": 1, "ok": false, "latency_s": 1.2454911000095308, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f7r0", "attempt": 2, "ok": false, "latency_s": 1.241361400054302, "error": "APIConnectionError: Connection error."}
+{"tag": "L30f8r0", "attempt": 1, "ok": false, "latency_s": 3.0538992999936454, "error": "PermissionDeniedError: Error code: 403"}
+{"tag": "L30f8r0", "attempt": 2, "ok": false, "latency_s": 0.45595289999619126, "error": "PermissionDeniedError: Error code: 403"}
+{"tag": "L30f9r0", "attempt": 1, "ok": false, "latency_s": 0.25853539997478947, "error": "PermissionDeniedError: Error code: 403"}
+{"tag": "L30f9r0", "attempt": 2, "ok": false, "latency_s": 0.3931451999815181, "error": "PermissionDeniedError: Error code: 403"}

@@ -1,0 +1,19 @@
+{
+ "n": 30,
+ "median_s": 1.0003356999950483,
+ "p95_s": 1.00222947998991,
+ "max_s": 1.002404300001217,
+ "max_overrun_ms": 2.4043000012170523,
+ "frames_over_1s": 21,
+ "frames": [
+  [
+   0,
+   3,
+   6,
+   9,
+   12,
+   15
+  ]
+ ],
+ "note": "true elapsed time; step6b_test.py stores min(elapsed, 1.0)"
+}
